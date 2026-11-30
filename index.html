@@ -1076,7 +1076,7 @@
   .ftm-scroll::-webkit-scrollbar-thumb{background:#8DAE1E;border-radius:999px;border:3px solid #D4F25A}
   .ftm-scroll::-webkit-scrollbar-thumb:hover{background:#6F8C12}
   @media (min-width:900px){
-    .ftm .qz-card{width:min(1000px,100%)}
+    .ftm .qz-card{width:min(1000px,100%);min-height:min(585px,calc(100dvh - 32px))}   /* same height on both steps */
     #ftmForm:not([hidden]){display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:start}
     .ftm-side{position:sticky;top:0}
     .ftm-main .ftm-q:first-child{margin-top:4px}
@@ -1086,16 +1086,14 @@
     .ftm .ftm-main .ftm-q.ftm-q-sub{margin:8px 0 6px}
     .ftm .ftm-main .qz-actions{margin-top:16px}
     .ftm .ftm-hero{margin-bottom:18px}
-    .ftm .ftm-side .ftm-filled{margin:6px 0 0}
     .ftm .qz-card #ftmTitle{margin-bottom:6px}
-    .ftm .ftm-main .ftm-filled{margin:0 0 6px}
     .ftm .ftm-main .ftm-step .ftm-q:first-child{margin-top:4px}
   }
   .ftm .ask-meta i{background:var(--coral)}
   .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
-  .ftm-say{align-self:center;margin:0 0 30px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .ftm-say{align-self:center;margin:0 0 22px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
   .ftm-say .ftm-bubble{margin:0}
-  .ftm .ftm-anon{margin:0 0 0 4px;font:700 13px/1.35 var(--sans);color:var(--text)}
+  .ftm .ftm-anon{margin:0 0 0 4px;font:400 13px/1.4 var(--sans);color:var(--text-muted)}
   .ftm-heart{width:1.05em;height:1.05em;fill:var(--cobalt);vertical-align:-.17em;margin-left:.1em}
   [data-theme="dark"] .ftm-heart{fill:var(--chartreuse)}
   .ftm .ftm-q-sub{margin-top:4px}
@@ -1122,11 +1120,33 @@
   .ftm-input{margin-top:8px}
   .ftm-select:focus-visible,.ftm-input:focus-visible,.ftm .qz-textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .ftm .qz-textarea{min-height:130px}
-  .ftm .qz-hint,.ftm .ftm-filled{font-size:13px;line-height:1.45}
+  .ftm .qz-hint{font-size:13px;line-height:1.45}
   .ftm #ftmHint:empty{display:none}
-  .ftm-filled{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 12px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--cobalt);font-size:13px;color:var(--text-muted)}
-  [data-theme="dark"] .ftm-filled{border-color:var(--chartreuse)}
-  .ftm-filled[hidden]{display:none}
+  /* "i" next to question 1: hover or focus shows what was pre-filled (tip opens below, so the scroll area never clips it) */
+  .ftm-info{position:relative;display:inline-flex;vertical-align:-3px;margin-left:6px}
+  .ftm-info[hidden]{display:none}
+  .ftm-info-btn{all:unset;box-sizing:border-box;cursor:help;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--cobalt)}
+  [data-theme="dark"] .ftm-info-btn{color:var(--chartreuse)}
+  .ftm-info-btn svg{width:18px;height:18px}
+  .ftm-info-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm-tip{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,-4px);z-index:3;width:max-content;max-width:240px;
+    padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--paper);font:500 13px/1.4 var(--sans);letter-spacing:0;
+    box-shadow:3px 3px 0 var(--coral);opacity:0;pointer-events:none;transition:opacity .15s, transform .15s}
+  [data-theme="dark"] .ftm-tip{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--cobalt)}
+  .ftm-tip::after{content:"";position:absolute;left:50%;bottom:100%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--ink)}
+  [data-theme="dark"] .ftm-tip::after{border-bottom-color:var(--paper)}
+  .ftm-info:hover .ftm-tip,.ftm-info-btn:focus-visible + .ftm-tip{opacity:1;transform:translate(-50%,0)}
+  /* thank-you screen: the peace-sign Monie hops in, the bubble pops */
+  .ftm-done{max-width:560px;margin:0 auto;padding:8px 0 4px;text-align:center}
+  .ftm-done-hero{justify-content:center;margin:0 0 34px}
+  .ftm-done .ftm-say{margin-bottom:60px}
+  .ftm-done .qz-actions{justify-content:center}
+  .ftm-peace{animation:ftmHop 1.1s cubic-bezier(.34,1.56,.64,1) both, ftmBob 2.2s ease-in-out 1.1s infinite}
+  .ftm-done .ftm-bubble{animation:ftmPop .5s cubic-bezier(.34,1.56,.64,1) .35s both}
+  @keyframes ftmHop{0%{opacity:0;transform:translateY(40px) scale(.85)}60%{opacity:1;transform:translateY(-10px) scale(1.02)}100%{transform:none}}
+  @keyframes ftmBob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+  @keyframes ftmPop{0%{opacity:0;transform:scale(.6) rotate(-10deg)}100%{opacity:1;transform:rotate(-3deg)}}
+  @media (prefers-reduced-motion:reduce){ .ftm-peace,.ftm-done .ftm-bubble{animation:none} }
   @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} }
 </style>
 <style>
@@ -1556,11 +1576,10 @@
       </div>
       <h2 id="ftmTitle">Feed the map!</h2>
       <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support <svg class="ftm-heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg></p>
-      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you told us. Edit anything.</p>
       </div>
       <div class="ftm-main">
       <div class="ftm-step" id="ftmStep1">
-      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?</label>
+      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?<span class="ftm-info" id="ftmFilled" hidden><button class="ftm-info-btn" type="button" aria-label="About the filled-in answers" aria-describedby="ftmFilledTip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg></button><span class="ftm-tip" role="tooltip" id="ftmFilledTip">We filled in what you told us. Edit anything.</span></span></label>
       <div class="combo" id="ftmPlaceCombo" data-mode="single">
         <div class="combo-field">
           <span class="combo-input-wrap"><span class="combo-ghost" aria-hidden="true"></span><input class="combo-input" id="ftmPlaceInput" type="text" role="combobox" aria-expanded="false" aria-controls="ftmPlaceList" aria-autocomplete="both" aria-labelledby="ftmPlaceLabel" placeholder="Start typing a city or state…" autocomplete="off" spellcheck="false"></span>
@@ -1568,8 +1587,8 @@
         <ul class="combo-list" id="ftmPlaceList" role="listbox" hidden></ul>
       </div>
 
-      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and refrain from negativity.</small></label>
-      <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: There are so many tech jobs here! It's competitive but networking here is great. And roles seem to pay slightly more than other cities."></textarea>
+      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></label>
+      <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
       <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
       <label class="ftm-q ftm-q-sub" for="ftmType">Comment type <span class="opt">(optional)</span></label>
       <div class="ftm-select-wrap"><select class="ftm-select" id="ftmType">
@@ -1607,9 +1626,15 @@
       </div>
     </section>
     <section id="ftmDone" hidden>
-      <h2 tabindex="-1" id="ftmDoneTitle">thanks for the tea!</h2>
+      <div class="ftm-done">
+      <div class="ftm-hero ftm-done-hero">
+        <img class="ftm-monie ftm-peace" src="images/monie-work/peace.svg" alt="Monie the fox kitty in a suit, grinning and throwing up a peace sign" width="240" height="220">
+        <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">thanks for the tea!</p></div>
+      </div>
+      <h2 class="sr-only" tabindex="-1" id="ftmDoneTitle">thanks for the tea!</h2>
       <p id="ftmDoneText">Your comment is in. Every one makes the map a little smarter for the next person thinking about a move.</p>
       <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmAgain">Add another</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      </div>
     </section>
     </div>
   </div>
