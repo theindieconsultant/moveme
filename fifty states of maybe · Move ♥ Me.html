@@ -990,17 +990,24 @@
   .dance-who.dance-full{width:min(300px,62%);aspect-ratio:180/236;transform:translateX(-60%)}
   .dance-who.dance-full::before{left:16%;right:16%;bottom:4%;top:auto;aspect-ratio:1;opacity:1}
   .dance-who.dance-full .dance-move img{clip-path:none}
-  .qz-meet .dance-say{font-size:clamp(15px,2vw,18px);font-weight:500}
-  .qz-meet .dance-say b{font-weight:600}
-  .qz-meet .dance-bub{max-width:min(360px,64%)}
-  @media (max-width:520px){ .qz-meet .dance-bub{max-width:84%} .dance-who.dance-full{width:68%} }
+  /* screen 11: the face dances centered, the animal's text sits underneath (no bubble) */
+  .qz-meet .dance-stage{height:clamp(220px,34vh,280px)}
+  .qz-meet .dance-who{width:min(230px,58%);animation-name:dancePopC}
+  .meet-say{margin:18px auto 0;max-width:470px;text-align:center;font-family:var(--sans);font-weight:500;font-size:clamp(15px,1.9vw,17px);line-height:1.55;color:var(--text);animation:meetIn .7s ease-out .35s both}
+  .meet-say b{font-weight:700;background:#D4F25A;color:#1B1B2F;border-radius:6px;padding:0 4px}
+  @keyframes dancePopC{0%{transform:translate(-50%,120px) scale(.5);opacity:0}60%{transform:translate(-50%,-18px) scale(1.04);opacity:1}100%{transform:translate(-50%,0)}}
+  @keyframes meetIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* screen 10: the whole animal sits left, the bubble top-right, so it no longer covers the character */
+  .dance-who.dance-full{left:33%;width:min(280px,46%)}
+  .qz-dance:not(.qz-meet) .dance-bub{max-width:min(300px,46%)}
+  @media (max-width:520px){ .dance-who.dance-full{left:30%;width:50%} .qz-dance:not(.qz-meet) .dance-bub{max-width:50%} .qz-dance:not(.qz-meet) .dance-say{font-size:15px;padding:11px 13px} }
 
   @keyframes dancePop{0%{transform:translate(-58%,120px) scale(.5);opacity:0}60%{transform:translate(-58%,-18px) scale(1.04);opacity:1}100%{transform:translate(-58%,0)}}
   @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-14px) rotate(-6deg)}30%{transform:translateY(0) rotate(0) scaleY(.96)}45%{transform:translateY(-14px) rotate(6deg)}60%{transform:translateY(0) rotate(0) scaleY(.96)}75%{transform:translateX(-8px) rotate(-3deg)}90%{transform:translateX(8px) rotate(3deg)}}
   @keyframes danceBub{0%,40%{transform:scale(0);opacity:0}75%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
   @keyframes danceConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(520deg);opacity:0}}
   @media (max-width:520px){ .dance-bub{max-width:78%} .dance-who{width:76%} }
-  @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i{animation:none !important} .dance-who{transform:translateX(-58%)} .dance-who.dance-full{transform:translateX(-60%)} }
+  @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i,.meet-say{animation:none !important} .qz-meet .dance-who{transform:translateX(-50%)} .dance-who{transform:translateX(-58%)} .dance-who.dance-full{transform:translateX(-60%)} }
 </style>
 <style>
   /* ===== Stained-glass exploration ===== */
@@ -1284,8 +1291,8 @@
       <div class="dance-stage">
         <div class="dance-conf" id="meetConf" aria-hidden="true"></div>
         <div class="dance-who"><div class="dance-move"><img id="meetImg" alt=""></div></div>
-        <div class="dance-bub"><p class="dance-say" id="meetSay" role="status"></p></div>
       </div>
+      <p class="meet-say" id="meetSay" role="status"></p>
       <div class="dance-actions"><button class="btn btn-primary" type="button" id="meetGo">Next <span class="arr" aria-hidden="true">→</span></button></div>
     </section>
 
@@ -2199,7 +2206,7 @@ let step = 0, lastFocusQz = null;
 const LAST = 6;
 const FULL_FLOW = [1, 2, 3, 4, 5, 7, 11, 9, 10, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 11, 9, 10, 6];   // 11 = their animal's face dances in the circle with what it says about them   // 9 = industry right after the animal, 10 = the animal dances and confirms (love flow only)   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
 let FLOW = FULL_FLOW;
-const curFlow = () => FLOW.filter(s => A.reason !== "jobs" || (s !== 7 && s !== 9 && s !== 10 && s !== 11));
+const curFlow = () => A.reason === "jobs" ? FLOW.filter(s => s !== 5) : FLOW;   // both flows pick an animal; jobs asks its industry on 9, right after the animal
 // one saved result per journey (love / jobs); older single "mm-quiz" saves are read as their own journey
 function getRes(reason){
   let r = LS.get("mm-quiz-" + reason);
@@ -2529,8 +2536,8 @@ nextBtn.addEventListener("click", () => {
   if (step !== FL[FL.length - 1]) return show(FL[FL.indexOf(step) + 1]);
   // all done
   const jobs = A.reason === "jobs";
-  if (!jobs && A.animal) LS.set("mm-animal", A.animal);
-  const result = { reason: A.reason, scene: A.scene, sign: jobs ? null : A.sign, animal: jobs ? null : A.animal, industries: A.industries, industryOther: A.industryOther,
+  if (A.animal) LS.set("mm-animal", A.animal);
+  const result = { reason: A.reason, scene: A.scene, sign: jobs ? null : A.sign, animal: A.animal, industries: A.industries, industryOther: A.industryOther,
     places: A.places, age: A.age, home: A.home, comment: A.comment, at: new Date().toISOString() };
   setRes(A.reason, result);
   sendAnswers(result);
@@ -2591,7 +2598,7 @@ const MONIE_OTHER = [{"slug": "other-pro-blazer", "label": "work look"}, {"slug"
 const MONIE_JOBS = [{"slug": "care-home-health-aide", "label": "home health aide", "re": "home ?health|caregiv|care ?giver|personal care aide|\\bcna\\b|nursing (assistant|aide)|elder ?care|hospice aide"}, {"slug": "care-medical-assistant", "label": "medical assistant", "re": "medical assist|phlebotom|dental (assist|hygien)|\\bmedical tech|patient care tech|\\bpct\\b|\\bema?t\\b"}, {"slug": "care-pharmacist", "label": "pharmacist", "re": "pharma"}, {"slug": "care-vet-tech", "label": "vet tech", "re": "\\bvet\\b|vet ?tech|veterinar|animal|groom|\\bpets?\\b|kennel|dog walk|zookeep"}, {"slug": "retail-fast-food", "label": "fast food crew", "re": "fast ?food|drive.?thr|crew member|line cook|fry cook|food prep|counter (worker|staff)"}, {"slug": "retail-barista", "label": "barista", "re": "barista|coffee|\\bcaf[eé]"}, {"slug": "retail-bartender", "label": "bartender", "re": "bartend|mixolog|sommelier|\\bbar ?(back|staff|manager)|brew(er|ery)|winery"}, {"slug": "retail-cashier", "label": "cashier", "re": "cashier|checkout|teller"}, {"slug": "retail-stocker", "label": "stocker", "re": "stocker|stock (clerk|associate)|shelf|merchandis|inventory|order fill"}, {"slug": "retail-retail-associate", "label": "retail associate", "re": "retail|sales ?(associate|clerk|floor)|salesperson|store (associate|clerk|manager)|boutique|shop (assistant|keeper)"}, {"slug": "move-warehouse", "label": "warehouse associate", "re": "warehouse|forklift|fulfil?ment|picker|packer|freight|loader|\\bmovers?\\b|shipping (and|&) receiving|dock worker"}, {"slug": "move-truck-driver", "label": "truck driver", "re": "truck|\\bcdl\\b|haul|bus driver|delivery driver|rideshare|uber|lyft|\\bdriver"}, {"slug": "building-janitor", "label": "custodian", "re": "custodian|janitor|maintenance (worker|tech)|porter"}, {"slug": "building-housekeeper", "label": "housekeeper", "re": "housekeep|\\bmaid\\b|cleaning|cleaner|house ?clean"}, {"slug": "building-landscaper", "label": "landscaper", "re": "landscap|garden|lawn|groundskeep|arborist|nursery|farm|ranch|agricultur|florist"}, {"slug": "building-security", "label": "security guard", "re": "security|guard|bouncer|loss prevention"}, {"slug": "office-customer-service", "label": "customer service rep", "re": "customer (service|support|success|care)|call cent(er|re)|support (rep|agent|specialist)|\\bcsr\\b|help ?desk"}, {"slug": "office-office-admin", "label": "office admin", "re": "admin|receptionist|secretar|office (manager|clerk|assistant)|clerk|data entry|executive assistant|bookkeep|scheduler|front desk"}, {"slug": "safety-police", "label": "police officer", "re": "police|\\bcop\\b|sheriff|deputy|law enforcement|detective|trooper|corrections|parole|probation"}, {"slug": "safety-firefighter", "label": "firefighter", "re": "fire ?fight|fireman|firewom|fire (department|service)|smoke ?jump"}, {"slug": "making-assembler", "label": "factory assembler", "re": "factory|assembl|manufactur|machinist|weld|production (worker|line|tech)|fabricat|\\bcnc\\b|plant (worker|operator)|quality (control|inspector)"}, {"slug": "making-mechanic", "label": "auto mechanic", "re": "mechanic|\\bauto\\b|automotive|technician|repair|hvac|diesel|body shop|tire"}, {"slug": "people-hairstylist", "label": "hairstylist", "re": "hair|stylist|barber|cosmetolog|\\bnails?\\b|esthetic|makeup|\\bsalon|beauty|\\bspa\\b|massage|tattoo"}, {"slug": "people-fitness-trainer", "label": "fitness trainer", "re": "fitness|personal trainer|\\btrainer|yoga|pilates|\\bgym\\b|crossfit|athletic|dance instructor|swim instructor"}, {"slug": "people-child-care", "label": "child care worker", "re": "child ?care|daycare|day care|nanny|babysit|preschool|au pair|early childhood|childminder"}, {"slug": "people-counselor", "label": "counselor", "re": "counsel|therap|social work|case manag|psycholog|mental health|life coach|chaplain|pastor|minister|clergy|youth work"}, {"slug": "legal-lawyer", "label": "lawyer", "re": "lawyer|attorney|paralegal|legal|\\blaw\\b|judge|notary|court"}, {"slug": "legal-realtor", "label": "real estate agent", "re": "real ?estate|realtor|broker|property (manag|agent)|leasing|mortgage"}].map(j => ({ ...j, re: new RegExp(j.re, "i") }));
 const MONIE_IND_WORDS = [["Healthcare", "nurs|doctor|physician|surgeon|dentist|paramedic|\\bemt\\b|medic|clinic|hospital|health"], ["Education", "teach|professor|tutor|educat|school|lectur|librar|instructor|coach"], ["Tech & software", "software|develop|engineer|programm|coder|\\bit\\b|tech|data|cyber|web|\\bai\\b|devops"], ["Finance & business", "bank|account|financ|analyst|consult|\\bceo\\b|founder|entrepreneur|business|insur|invest|\\bhr\\b|human resources|recruit|manager"], ["Creative & design", "design|artist|\\bart\\b|paint|photograph|illustrat|writer|author|music|actor|film|video|animat|architect|craft"], ["Retail & hospitality", "chef|\\bcook|baker|pastry|restaurant|server|waiter|waitress|host|hotel|hospitality|catering|kitchen|food"], ["Trades & construction", "construct|carpent|electric|plumb|roof|mason|contractor|builder|handyman|paint(er|ing) contractor"], ["Government & nonprofit", "government|nonprofit|non-profit|civil serv|public serv|ranger|volunteer|military|army|navy|air force|marine|postal|mail carrier|city hall"], ["Marketing & media", "market|journal|reporter|media|\\bpr\\b|public relations|social media|content|influencer|advertis|brand|copywrit|editor|podcast"], ["Science & research", "scien|research|\\blab\\b|chemist|biolog|physic|geolog|astronom|ecolog|environment"], ["Transportation & logistics", "pilot|flight attendant|aviation|airline|logistic|courier|train|rail|conductor|dispatch|supply chain|captain|sailor"]].map(([k, r]) => [k, new RegExp(r, "i")]);
 function userAnimal(){   // picked in the love quiz; until then a stable pick so the avatar never looks like Monie
-  const L = getRes("love"), a = (L && L.animal) || LS.get("mm-animal");
+  const L = getRes("love"), J = getRes("jobs"), a = (L && L.animal) || (J && J.animal) || LS.get("mm-animal");
   if (a && ANIMALS.some(x => x[0] === a)) return a;
   return null;
 }
@@ -2621,7 +2628,7 @@ function startMeet(){
   img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing";
   document.getElementById("meetSay").innerHTML = ANIMAL_TEXT[a] || "";
   danceConfetti("meetConf");
-  replayDance('.qz-meet .dance-who,.qz-meet .dance-move,.qz-meet .dance-bub');
+  replayDance('.qz-meet .dance-who,.qz-meet .dance-move,.qz-meet .meet-say');
 }
 document.getElementById("meetGo").addEventListener("click", () => { const FL = curFlow(); show(FL[FL.indexOf(11) + 1]); });
 // step 10: the picked animal, full body and dressed for the industry they just chose, dances and confirms sign + industry
@@ -2630,7 +2637,7 @@ function startDance(){
   img.src = AV_BASE + a + "/full/" + (mon ? mon.slug : "base-A") + ".svg";
   img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing, full body";
   const inds = industryLabels(A), art = n => /^[aeiou]/i.test(n) ? "an" : "a";
-  document.getElementById("danceSay").innerHTML = `You vibe with <b>${esc(ANIMAL_PLURAL[a] || animalName(a))}</b>.${A.sign ? ` You’re ${art(A.sign)} <b>${esc(A.sign)}</b>` : " You"}${inds.length ? ` who works in <b>${esc(listText(inds))}</b>` : ""}.`;
+  document.getElementById("danceSay").innerHTML = `You vibe with <b>${esc(ANIMAL_PLURAL[a] || animalName(a))}</b>.` + (A.sign && A.reason !== "jobs" ? ` You’re ${art(A.sign)} <b>${esc(A.sign)}</b>${inds.length ? ` who works in <b>${esc(listText(inds))}</b>` : ""}.` : inds.length ? ` You work in <b>${esc(listText(inds))}</b>.` : "");
   const FL = curFlow(), nxt = FL[FL.indexOf(10) + 1];
   document.getElementById("danceGo").innerHTML = (nxt === 8 ? "Add current city" : "Continue") + ' <span class="arr" aria-hidden="true">→</span>';
   danceConfetti("danceConf");
