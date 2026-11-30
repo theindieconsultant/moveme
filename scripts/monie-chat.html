@@ -55,6 +55,16 @@
   .about p{font-size:clamp(16px,1.6vw,17px);line-height:1.7;color:var(--text-muted);margin:0 0 18px}
   .about p.eyebrow{font-size:12px;line-height:1.3;color:var(--text-subtle);margin:0 0 8px}
   .about p.strong{color:var(--text);font-weight:500}
+  /* about portrait: looping stained-glass video that fades into the page */
+  .about-art{float:right;width:min(56%,375px);margin:-12px -32px 8px 8px;shape-outside:ellipse(42% 50%)}
+  .about-art .vid{display:block;width:100%;height:auto;aspect-ratio:540/676;
+    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%);
+            mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%)}
+  .about-art .vid-dark{display:none}
+  [data-theme="dark"] .about-art .vid-light{display:none}
+  [data-theme="dark"] .about-art .vid-dark{display:block}
+  .about .btn-cta{clear:both}
+  @media (max-width:560px){ .about-art{float:none;width:min(100%,400px);margin:-8px auto 12px} }
   .btn-cta{background:var(--cobalt);color:#fff;text-decoration:none;padding:14px 20px;margin-top:8px}
   .btn-cta:hover{background:#1F36D6}
   [data-theme="dark"] .btn-cta:hover{background:#4A62FF}
@@ -998,9 +1008,10 @@
   @keyframes dancePopC{0%{transform:translate(-50%,120px) scale(.5);opacity:0}60%{transform:translate(-50%,-18px) scale(1.04);opacity:1}100%{transform:translate(-50%,0)}}
   @keyframes meetIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   /* screen 10: the whole animal sits left, the bubble top-right, so it no longer covers the character */
-  .dance-who.dance-full{left:33%;width:min(280px,46%)}
-  .qz-dance:not(.qz-meet) .dance-bub{max-width:min(300px,46%)}
-  @media (max-width:520px){ .dance-who.dance-full{left:30%;width:50%} .qz-dance:not(.qz-meet) .dance-bub{max-width:50%} .qz-dance:not(.qz-meet) .dance-say{font-size:15px;padding:11px 13px} }
+  .qz-dance:not(.qz-meet) .dance-stage{height:clamp(360px,58vh,460px)}
+  .dance-who.dance-full{left:50%;width:min(340px,66%)}
+  .qz-dance:not(.qz-meet) .dance-bub{max-width:min(290px,42%)}
+  @media (max-width:520px){ .dance-who.dance-full{width:78%} .qz-dance:not(.qz-meet) .dance-bub{max-width:52%} .qz-dance:not(.qz-meet) .dance-say{font-size:15px;padding:11px 13px} }
 
   @keyframes dancePop{0%{transform:translate(-58%,120px) scale(.5);opacity:0}60%{transform:translate(-58%,-18px) scale(1.04);opacity:1}100%{transform:translate(-58%,0)}}
   @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-14px) rotate(-6deg)}30%{transform:translateY(0) rotate(0) scaleY(.96)}45%{transform:translateY(-14px) rotate(6deg)}60%{transform:translateY(0) rotate(0) scaleY(.96)}75%{transform:translateX(-8px) rotate(-3deg)}90%{transform:translateX(8px) rotate(3deg)}}
@@ -1046,6 +1057,9 @@
 <main class="about" id="about" hidden>
   <p class="eyebrow">About Move ♥ Me</p>
   <h1>for love, for work, or <span class="hl">both</span>.</h1>
+  <figure class="about-art">
+    <video class="vid vid-light" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-light-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-light.webm" type="video/webm"><source src="assets/about/about-heatherlee-light.mp4" type="video/mp4"></video><video class="vid vid-dark" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-dark-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-dark.webm" type="video/webm"><source src="assets/about/about-heatherlee-dark.mp4" type="video/mp4"></video>
+  </figure>
   <p>This experience is for those who want to find love, or a job, or maybe both. Studies probably show that people are willing to move for love, or move for a job. And now more than ever, I’m willing to bet people are getting a bit more desperate, a lot more bold. I don’t need to see the research to know people in America <i>will</i> move to a new state to start a relationship, or start a new job. Heck, mid-career job switchers, divorcees, recent widowers, and workaholics finally looking to settle down, are all just as likely to jump state borders.</p>
   <p>We love love, we love our careers. But both the dating scene and job market are uncertain at the moment (iykyk)..</p>
   <p>This tool was created for the curious love seekers and career builders. The ones who’d actually book a trip for a date, or a job interview, or both.</p>
@@ -3917,5 +3931,6 @@ load();
     .observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>(function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(m&&m.matches){document.querySelectorAll('.about-art video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}})();</script>
 </body>
 </html>

@@ -1008,9 +1008,10 @@
   @keyframes dancePopC{0%{transform:translate(-50%,120px) scale(.5);opacity:0}60%{transform:translate(-50%,-18px) scale(1.04);opacity:1}100%{transform:translate(-50%,0)}}
   @keyframes meetIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   /* screen 10: the whole animal sits left, the bubble top-right, so it no longer covers the character */
-  .dance-who.dance-full{left:33%;width:min(280px,46%)}
-  .qz-dance:not(.qz-meet) .dance-bub{max-width:min(300px,46%)}
-  @media (max-width:520px){ .dance-who.dance-full{left:30%;width:50%} .qz-dance:not(.qz-meet) .dance-bub{max-width:50%} .qz-dance:not(.qz-meet) .dance-say{font-size:15px;padding:11px 13px} }
+  .qz-dance:not(.qz-meet) .dance-stage{height:clamp(360px,58vh,460px)}
+  .dance-who.dance-full{left:50%;width:min(340px,66%)}
+  .qz-dance:not(.qz-meet) .dance-bub{max-width:min(290px,42%)}
+  @media (max-width:520px){ .dance-who.dance-full{width:78%} .qz-dance:not(.qz-meet) .dance-bub{max-width:52%} .qz-dance:not(.qz-meet) .dance-say{font-size:15px;padding:11px 13px} }
 
   @keyframes dancePop{0%{transform:translate(-58%,120px) scale(.5);opacity:0}60%{transform:translate(-58%,-18px) scale(1.04);opacity:1}100%{transform:translate(-58%,0)}}
   @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-14px) rotate(-6deg)}30%{transform:translateY(0) rotate(0) scaleY(.96)}45%{transform:translateY(-14px) rotate(6deg)}60%{transform:translateY(0) rotate(0) scaleY(.96)}75%{transform:translateX(-8px) rotate(-3deg)}90%{transform:translateX(8px) rotate(3deg)}}
