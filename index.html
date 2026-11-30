@@ -1034,17 +1034,42 @@
 
   /* ---------- + Feed the Map: header button + popup ---------- */
   .site-brand{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;min-width:0}
-  .feed-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font:700 15px/1 var(--sans);color:var(--ink);background:var(--coral);
-    border:2px solid var(--border);border-radius:12px;padding:10px 16px 10px 12px;box-shadow:3px 3px 0 var(--shadow);transition:transform .15s, box-shadow .15s}
-  .feed-btn .plus{font:700 20px/1 var(--display);margin-top:-2px}
-  .feed-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+  .feed-btn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;font:700 12px/1 var(--sans);color:var(--text);background:transparent;
+    border:2px solid var(--border);border-radius:9px;padding:7px 12px 7px 9px;box-shadow:2px 2px 0 var(--shadow);transition:transform .15s, box-shadow .15s, background .15s, color .15s}
+  .feed-btn .plus{font:700 15px/1 var(--display);margin-top:-1px}
+  .feed-btn:hover,.feed-btn:focus-visible{background:var(--coral);color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--shadow)}
   .feed-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
   .feed-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
   /* phones: logo + Feed the Map on the first line; the menu and "work in progress" share the second */
   @media (max-width:760px){ .site .site-nav{width:auto;flex:1 1 auto;order:2} .site .wip{order:3} }
-  @media (max-width:420px){ .feed-btn{font-size:13px;padding:8px 11px 8px 9px} .feed-btn .plus{font-size:17px} }
+  @media (hover:none){ .feed-btn:active{background:var(--coral);color:var(--ink)} }
 
-  .ftm .qz-card{width:min(620px,100%)}
+  .ftm .qz-card{width:min(620px,100%);display:flex;flex-direction:column;overflow:hidden;padding-right:12px}
+  .ftm .qz-top{padding-right:16px;flex:0 0 auto}
+  /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
+  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 4px 0}
+  /* Firefox: standard properties. Chrome/Safari use the rounded ::-webkit-scrollbar styles below */
+  @supports not selector(::-webkit-scrollbar){ .ftm-scroll{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
+  .ftm-scroll::-webkit-scrollbar-button{display:none;height:0}
+  .ftm-scroll::-webkit-scrollbar{width:12px}
+  .ftm-scroll::-webkit-scrollbar-track{background:#D4F25A;border-radius:999px;margin:4px 0 8px}
+  .ftm-scroll::-webkit-scrollbar-thumb{background:#8DAE1E;border-radius:999px;border:3px solid #D4F25A}
+  .ftm-scroll::-webkit-scrollbar-thumb:hover{background:#6F8C12}
+  @media (min-width:900px){
+    .ftm .qz-card{width:min(1000px,100%)}
+    #ftmForm:not([hidden]){display:grid;grid-template-columns:330px 1fr;gap:0 40px;align-items:start}
+    .ftm-side{position:sticky;top:0}
+    .ftm-main .ftm-q:first-child{margin-top:4px}
+    /* compact spacing so the whole form fits on a laptop screen without scrolling */
+    .ftm .qz-card{padding-top:18px;padding-bottom:12px}
+    .ftm .qz-top{margin-bottom:0;min-height:38px}
+    .ftm .ftm-main .ftm-q{margin:10px 0 6px}
+    .ftm .ftm-main .qz-textarea{min-height:76px;height:76px}
+    .ftm .ftm-main .count{margin-top:0;line-height:1.3}
+    .ftm .ftm-main .qz-actions{margin-top:12px}
+    .ftm .ftm-main .qz-hint{margin-top:4px}
+    .ftm .ftm-intro{font-size:14.5px !important;line-height:1.55}
+  }
   .ftm .ask-meta i{background:var(--coral)}
   .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
   /* the SVG has room around her; negative margins trim it so she's drawn 172px tall */
@@ -1075,6 +1100,7 @@
   .ftm-select:focus-visible,.ftm-input:focus-visible,.ftm .qz-textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .ftm .qz-textarea{min-height:130px}
   .ftm .qz-hint,.ftm .ftm-filled{font-size:13px;line-height:1.45}
+  .ftm #ftmHint:empty{display:none}
   .ftm-filled{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 12px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--cobalt);font-size:13px;color:var(--text-muted)}
   [data-theme="dark"] .ftm-filled{border-color:var(--chartreuse)}
   .ftm-filled[hidden]{display:none}
@@ -1498,7 +1524,9 @@
   <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="ftmTitle" aria-describedby="ftmIntro">
     <div class="qz-top"><span class="ask-meta"><i aria-hidden="true"></i>feed the map</span>
       <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <div class="ftm-scroll">
     <section id="ftmForm">
+      <div class="ftm-side">
       <div class="ftm-hero">
         <img class="ftm-monie" src="images/monie-work/fin.svg" alt="Monie the fox kitty in a suit and tie, holding a briefcase" width="240" height="220">
         <p class="ftm-bubble" aria-hidden="true">you got the tea?</p>
@@ -1506,6 +1534,9 @@
       <h2 id="ftmTitle">Feed the map!</h2>
       <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support &lt;3.</p>
       <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you already told us. Change anything you like.</p>
+      <p class="qz-hint ftm-anon">Anonymous: no names or emails needed.</p>
+      </div>
+      <div class="ftm-main">
 
       <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?</label>
       <div class="combo" id="ftmPlaceCombo" data-mode="single">
@@ -1533,10 +1564,11 @@
       <label class="sr-only" for="ftmIndOther">Your industry</label>
       <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
 
-      <p class="qz-hint" id="ftmHint">Anonymous: no names or emails needed.</p>
+      <p class="qz-hint" id="ftmHint" aria-live="polite"></p>
       <div class="qz-actions">
         <button class="btn btn-ghost" type="button" data-close>Cancel</button>
         <button class="btn btn-primary" type="button" id="ftmSend" aria-disabled="true" title="Answer all four to submit">Submit <span class="arr" aria-hidden="true">→</span></button>
+      </div>
       </div>
     </section>
     <section id="ftmDone" hidden>
@@ -1544,6 +1576,7 @@
       <p id="ftmDoneText">Your comment is in. Every one makes the map a little smarter for the next person thinking about a move.</p>
       <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmAgain">Add another</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
     </section>
+    </div>
   </div>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -3431,6 +3464,7 @@ function resetFtm(){
     if (k.ind === "Other") { ftmIndOther.hidden = false; ftmIndOther.value = k.indOther; }
   }
   document.getElementById("ftmFilled").hidden = !F.prefilled.length;
+  document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmCount").textContent = "0 / 1000";
   document.getElementById("ftmForm").hidden = false; document.getElementById("ftmDone").hidden = true;
   paintLong(); syncFtm();
@@ -3460,7 +3494,7 @@ ftmSend.addEventListener("click", () => {
   };
   try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
   window.__ftmLast = payload;
-  document.getElementById("ftmHint").textContent = "Anonymous: no names or emails needed.";
+  document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmDoneText").textContent = `Your comment about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
   document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
   setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
