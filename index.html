@@ -3610,7 +3610,7 @@ ftmSend.addEventListener("click", () => {
   .mc-fine{margin:0;padding:0 12px 10px;background:var(--surface);text-align:center;font-size:11.5px;color:var(--text-subtle)}
   .mc-fab:focus-visible,.mc-panel :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .mc-fab .mc-dot{width:26px;height:26px;border-radius:50%;background:var(--chartreuse);color:var(--ink);display:grid;place-items:center;font-size:15px}
-  .mc-panel{position:fixed;right:24px;bottom:122px;z-index:61;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 150px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;font-family:var(--sans)}
+  .mc-panel{position:fixed;right:24px;bottom:122px;z-index:61;width:min(400px,calc(100vw - 24px));height:min(75vh,calc(100vh - 150px));height:min(75dvh,calc(100dvh - 150px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;font-family:var(--sans)}
   .mc-panel[hidden]{display:none}
   .mc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--cobalt);color:#fff}
   .mc-head b{font:700 17px/1.1 var(--display)}
@@ -3650,7 +3650,7 @@ ftmSend.addEventListener("click", () => {
   .mc-topics a{color:var(--text-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb, var(--text-subtle) 45%, transparent)}
   .mc-topics a:hover{color:var(--text);text-decoration-color:var(--coral)}
   .mc-chips:empty{display:none}
-  @media (max-width:520px){.mc-panel{right:12px;bottom:96px;height:min(560px,calc(100vh - 120px))}.mc-fab{right:12px;bottom:12px;font-size:20px;padding:9px 22px 9px 9px;gap:10px}.mc-av{width:48px;height:48px}}
+  @media (max-width:520px){.mc-panel{right:12px;bottom:96px;height:min(75vh,calc(100vh - 110px));height:min(75dvh,calc(100dvh - 110px))}.mc-fab{right:12px;bottom:12px;font-size:20px;padding:9px 22px 9px 9px;gap:10px}.mc-av{width:48px;height:48px}}
   @media (prefers-reduced-motion:reduce){.mc-fab,.mc-fab:hover{animation:none;transform:none}}
   .mc-tips{display:none}
   @media (min-width:761px){
@@ -3662,7 +3662,7 @@ ftmSend.addEventListener("click", () => {
   @keyframes mcBounce{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-8px)}16%{transform:translateY(0)}22%{transform:translateY(-3px)}28%{transform:translateY(0)}}
   body.chatting .mc-fab{display:none}
   /* --- chat: full-width panel that rises from the bottom and pushes the map up --- */
-  :root{--chat-h:clamp(410px,52vh,520px)}
+  :root{--chat-h:75vh;--chat-h:75dvh}
   body.chatting{padding-bottom:var(--chat-h)}
   body.chatting #mapView footer{visibility:hidden}
   #mapView .stage{transition:max-width .45s cubic-bezier(.22,1,.36,1)}
@@ -3682,7 +3682,14 @@ ftmSend.addEventListener("click", () => {
   .mc-th{margin:6px 0 5px;font-weight:700;color:var(--text-subtle)}
   .mc-topics ul{margin:0 0 8px;padding-left:16px;display:flex;flex-direction:column;gap:5px}
   .mc-topics li::marker{color:var(--text-subtle)}
+  .mc-topics{display:flex;flex-direction:column}
+  .mc-zen{display:block;margin:auto 0 0 auto;padding-top:14px;width:100%;max-width:200px;pointer-events:none}
+  .mc-zen img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 0 rgba(27,27,47,.04))}
+  [data-theme="dark"] .mc-zen img{filter:drop-shadow(2px 0 0 #F5F1E8) drop-shadow(-2px 0 0 #F5F1E8) drop-shadow(0 2px 0 #F5F1E8) drop-shadow(0 -2px 0 #F5F1E8) drop-shadow(4px 4px 0 #2F4BFF)}
   }
+  @media (min-width:761px) and (max-height:620px){ .mc-zen{max-width:140px} }
+  @media (min-width:761px) and (max-height:520px){ .mc-zen{display:none} }
+  @media (max-width:760px){ .mc-zen{display:none} }
   @media (prefers-reduced-motion:reduce){ .mc-panel{animation:none} #mapView .stage{transition:none} }
   /* phones: the floating card, with the body flattened so quick answers sit between the reply buttons and the message box */
   @media (max-width:760px){ .mc-body,.mc-main{display:contents} .mc-log{order:1} .mc-chips{order:2} .mc-topics{order:3} .mc-form{order:4} .mc-fine{order:5} }
@@ -3999,7 +4006,13 @@ function renderTopics(){
   const group = (h, keys) => `<p class="mc-th">${h}</p><ul>${keys.map(k => `<li><a href="#" data-topic="${k}">${TOPIC_Q[k]}</a></li>`).join("")}</ul>`;
   const love = group("For Love:", ["dates", "singles", "family", "married", "horoscope"]), jobs = group("For Jobs:", ["pay", "hiring", "fortune500", "business"]);
   topicsEl.innerHTML = MODE === "career" ? jobs + love : love + jobs;
+  topicsEl.appendChild(zenEl);
 }
+// Monie lounging on her meditation cushion under the quick links, sipping tea
+const zenEl = document.createElement("div"); zenEl.className = "mc-zen";
+const zenImg = new Image(); zenImg.decoding = "async"; zenImg.loading = "lazy";
+zenImg.src = "images/zen/monie.svg"; zenImg.alt = "Monie lounging on a meditation cushion with a cup of tea"; zenImg.width = 218; zenImg.height = 204;
+zenEl.appendChild(zenImg);
 function load(){
   if (!loading) loading = fetch(FEED_URL, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => feed = j).catch(() => null);
   return loading;
