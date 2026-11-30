@@ -1044,10 +1044,17 @@
   @media (max-width:760px){ .site .site-nav{width:auto;flex:1 1 auto;order:2} .site .wip{order:3} }
   @media (hover:none){ .feed-btn:active{background:var(--coral);color:var(--ink)} }
 
-  .ftm .qz-card{width:min(620px,100%);display:flex;flex-direction:column;overflow:hidden;padding-right:12px}
-  .ftm .qz-top{padding-right:16px;flex:0 0 auto}
+  /* roomy padding: 48px around (22px on phones). The scroll area keeps a fixed 12px scrollbar lane plus 4px,
+     and the top bar gets the same 16px, so inputs end exactly where the close button ends */
+  .ftm .qz-card{width:min(620px,100%);display:flex;flex-direction:column;overflow:hidden;padding:40px 32px 40px 48px}
+  .ftm .qz-top{padding-right:16px;flex:0 0 auto;margin-bottom:8px}
+  .ftm-step-label{letter-spacing:.12em}
+  .ftm-step[hidden]{display:none}
+  .ftm .qz-actions .btn[hidden]{display:none}
+  @media (max-width:899px){ #ftmForm.step2 .ftm-side{display:none} }
+  @media (max-width:560px){ .ftm .qz-card{padding:22px 10px 20px 22px} }
   /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
-  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 4px 0}
+  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-gutter:stable}
   /* Firefox: standard properties. Chrome/Safari use the rounded ::-webkit-scrollbar styles below */
   @supports not selector(::-webkit-scrollbar){ .ftm-scroll{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
   .ftm-scroll::-webkit-scrollbar-button{display:none;height:0}
@@ -1057,18 +1064,12 @@
   .ftm-scroll::-webkit-scrollbar-thumb:hover{background:#6F8C12}
   @media (min-width:900px){
     .ftm .qz-card{width:min(1000px,100%)}
-    #ftmForm:not([hidden]){display:grid;grid-template-columns:330px 1fr;gap:0 40px;align-items:start}
+    #ftmForm:not([hidden]){display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:start}
     .ftm-side{position:sticky;top:0}
     .ftm-main .ftm-q:first-child{margin-top:4px}
-    /* compact spacing so the whole form fits on a laptop screen without scrolling */
-    .ftm .qz-card{padding-top:18px;padding-bottom:12px}
-    .ftm .qz-top{margin-bottom:0;min-height:38px}
-    .ftm .ftm-main .ftm-q{margin:10px 0 6px}
-    .ftm .ftm-main .qz-textarea{min-height:76px;height:76px}
-    .ftm .ftm-main .count{margin-top:0;line-height:1.3}
-    .ftm .ftm-main .qz-actions{margin-top:12px}
-    .ftm .ftm-main .qz-hint{margin-top:4px}
-    .ftm .ftm-intro{font-size:14.5px !important;line-height:1.55}
+    .ftm .ftm-main .qz-textarea{min-height:104px}
+    .ftm .ftm-main .ftm-filled{margin:0 0 6px}
+    .ftm .ftm-main .ftm-step .ftm-q:first-child{margin-top:4px}
   }
   .ftm .ask-meta i{background:var(--coral)}
   .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
@@ -1522,7 +1523,7 @@
 <div class="qz ask ftm" id="ftmModal" hidden>
   <div class="qz-bg" data-close></div>
   <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="ftmTitle" aria-describedby="ftmIntro">
-    <div class="qz-top"><span class="ask-meta"><i aria-hidden="true"></i>feed the map</span>
+    <div class="qz-top"><span class="ask-meta"><i aria-hidden="true"></i>feed the map<span class="ftm-step-label" id="ftmStepLabel"> · step 1 of 2</span></span>
       <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <div class="ftm-scroll">
     <section id="ftmForm">
@@ -1533,11 +1534,11 @@
       </div>
       <h2 id="ftmTitle">Feed the map!</h2>
       <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support &lt;3.</p>
-      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you already told us. Change anything you like.</p>
       <p class="qz-hint ftm-anon">Anonymous: no names or emails needed.</p>
       </div>
       <div class="ftm-main">
-
+      <div class="ftm-step" id="ftmStep1">
+      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you already told us. Change anything you like.</p>
       <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?</label>
       <div class="combo" id="ftmPlaceCombo" data-mode="single">
         <div class="combo-field">
@@ -1549,7 +1550,8 @@
       <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and refrain from negativity.</small></label>
       <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: There are so many tech jobs here! It's competitive but networking here is great. And roles seem to pay slightly more than other cities."></textarea>
       <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
-
+      </div>
+      <div class="ftm-step" id="ftmStep2" hidden>
       <p class="ftm-q" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</p>
       <div class="ftm-pills" role="radiogroup" aria-labelledby="ftmLongLabel" id="ftmLong">
         <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="Less than 1 year">less than 1 year</button>
@@ -1563,11 +1565,14 @@
       <div class="ftm-select-wrap"><select class="ftm-select" id="ftmInd"><option value="">Choose an industry…</option></select></div>
       <label class="sr-only" for="ftmIndOther">Your industry</label>
       <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
+      </div>
 
       <p class="qz-hint" id="ftmHint" aria-live="polite"></p>
       <div class="qz-actions">
-        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
-        <button class="btn btn-primary" type="button" id="ftmSend" aria-disabled="true" title="Answer all four to submit">Submit <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-ghost" type="button" data-close id="ftmCancel">Cancel</button>
+        <button class="btn btn-ghost" type="button" id="ftmBack" hidden><span class="arr" aria-hidden="true">←</span> Back</button>
+        <button class="btn btn-primary" type="button" id="ftmNext" aria-disabled="true">Next <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary" type="button" id="ftmSend" aria-disabled="true" hidden>Submit <span class="arr" aria-hidden="true">→</span></button>
       </div>
       </div>
     </section>
@@ -3397,7 +3402,8 @@ btn.addEventListener("click", () => {
 // the current script spots placeType "feed", saves it to the Feed the Map Sheet and emails Heatherlee.
 const ftmM = document.getElementById("ftmModal"), ftm = popup(ftmM);
 const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmInd = document.getElementById("ftmInd"), ftmIndOther = document.getElementById("ftmIndOther");
-const F = { place: null, long: "", prefilled: [] };
+const F = { place: null, long: "", prefilled: [], step: 1 };
+const ftmNext = document.getElementById("ftmNext"), ftmBack = document.getElementById("ftmBack"), ftmCancel = document.getElementById("ftmCancel");
 ftmInd.insertAdjacentHTML("beforeend", INDUSTRIES.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
 const ftmPlace = makeCombo(document.getElementById("ftmPlaceCombo"), {
   multi: false,
@@ -3433,17 +3439,32 @@ ftmInd.addEventListener("change", () => { ftmIndOther.hidden = ftmInd.value !== 
 ftmIndOther.addEventListener("input", syncFtm);
 ftmText.addEventListener("input", () => { document.getElementById("ftmCount").textContent = `${ftmText.value.length} / 1000`; syncFtm(); });
 const ftmIndustry = () => ftmInd.value === "Other" ? (ftmIndOther.value.trim() || "Other") : ftmInd.value;
-function ftmMissing(){
+function ftmMissing(step){
   const m = [];
-  if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 10) m.push("a comment (10+ characters)");
-  if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry");
+  if (step !== 2) { if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 10) m.push("a comment (10+ characters)"); }
+  if (step !== 1) { if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry"); }
   return m;
 }
 function syncFtm(){
-  const m = ftmMissing();
-  ftmSend.setAttribute("aria-disabled", String(!!m.length));
-  ftmSend.title = m.length ? "Still needed: " + m.join(", ") : "";
+  const m1 = ftmMissing(1), m2 = ftmMissing(2);
+  ftmNext.setAttribute("aria-disabled", String(!!m1.length)); ftmNext.title = m1.length ? "Still needed: " + m1.join(", ") : "";
+  ftmSend.setAttribute("aria-disabled", String(!!(m1.length || m2.length))); ftmSend.title = m2.length ? "Still needed: " + m2.join(", ") : "";
 }
+function ftmShowStep(n, focus = true){
+  F.step = n; document.getElementById("ftmForm").classList.toggle("step2", n === 2);
+  document.getElementById("ftmStep1").hidden = n !== 1; document.getElementById("ftmStep2").hidden = n !== 2;
+  ftmCancel.hidden = n !== 1; ftmNext.hidden = n !== 1; ftmBack.hidden = n !== 2; ftmSend.hidden = n !== 2;
+  document.getElementById("ftmStepLabel").textContent = ` · step ${n} of 2`;
+  document.getElementById("ftmHint").textContent = "";
+  document.querySelector("#ftmModal .ftm-scroll").scrollTop = 0;
+  if (focus) setTimeout(() => (n === 2 ? (ftmLong.querySelector('.ftm-pill[tabindex="0"]')) : (F.place ? ftmText : ftmPlace.input)).focus({ preventScroll: true }), 40);
+}
+ftmNext.addEventListener("click", () => {
+  const m = ftmMissing(1);
+  if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
+  ftmShowStep(2);
+});
+ftmBack.addEventListener("click", () => ftmShowStep(1));
 // what they already told the quiz or Monie: where they live now and their industry (this map's journey first)
 function ftmKnown(){
   const rs = [getRes(modeReason()), getRes(otherReason(modeReason()))].filter(Boolean);
@@ -3467,7 +3488,7 @@ function resetFtm(){
   document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmCount").textContent = "0 / 1000";
   document.getElementById("ftmForm").hidden = false; document.getElementById("ftmDone").hidden = true;
-  paintLong(); syncFtm();
+  paintLong(); syncFtm(); ftmShowStep(1, false);
 }
 function openFtm(from){
   resetFtm(); ftm.open(from);
@@ -3483,7 +3504,8 @@ ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects 
   else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
 }, true);
 ftmSend.addEventListener("click", () => {
-  const m = ftmMissing();
+  if (ftmMissing(1).length) { ftmShowStep(1); return; }
+  const m = ftmMissing(2);
   if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
   const comment = ftmText.value.trim().slice(0, 1000), industry = ftmIndustry();
   const payload = {
@@ -3497,6 +3519,7 @@ ftmSend.addEventListener("click", () => {
   document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmDoneText").textContent = `Your comment about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
   document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
+  document.getElementById("ftmStepLabel").textContent = "";
   setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
 });
 </script>
