@@ -995,6 +995,23 @@
   @media (max-width:560px){ .celeb-who{width:72%;left:-4%} .celeb-bub{left:30%;top:2%} }
   @media (prefers-reduced-motion:reduce){ .celeb-who,.celeb-hop,.celeb-bub,.celeb-conf i{animation:none !important} }
 </style>
+<style>
+  /* ===== Stained-glass exploration ===== */
+  .map .c0 .fill{fill:url(#mmg-0)} .map .c1 .fill{fill:url(#mmg-1)} .map .c2 .fill{fill:url(#mmg-2)} .map .c3 .fill{fill:url(#mmg-3)} .map .c4 .fill{fill:url(#mmg-4)}
+  .map .st.c0:hover .fill,.map .st.c0.on .fill{fill:url(#mmg-0h)} .map .st.c1:hover .fill,.map .st.c1.on .fill{fill:url(#mmg-1h)}
+  .map .st.c2:hover .fill,.map .st.c2.on .fill{fill:url(#mmg-2h)} .map .st.c3:hover .fill,.map .st.c3.on .fill{fill:url(#mmg-3h)}
+  .map .st.c4:hover .fill,.map .st.c4.on .fill{fill:url(#mmg-4h)}
+  /* the facets carry the hover now, so the graffiti overlay stays off */
+  .map .grf{display:none}
+  /* age cards */
+  .age-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .age-opt{font:600 16px/1 var(--display);padding:16px 6px;border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;
+    box-shadow:3px 3px 0 var(--shadow);transition:transform .15s,background .15s,box-shadow .15s}
+  .age-opt:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+  .age-opt[aria-checked="true"]{background:var(--chartreuse);color:var(--ink)}
+  .age-opt:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  @media (max-width:520px){ .age-pick{grid-template-columns:repeat(3,1fr)} .age-opt{font-size:15px;padding:14px 4px} }
+</style>
 </head>
 <body>
 <script>
@@ -1201,17 +1218,19 @@
       <p class="qz-hint">Pick as many as you like, or skip ahead. A few letters is enough.</p>
     </section>
 
-    <!-- 4 · age + where now -->
+    <!-- 4 · age -->
     <section class="qz-screen" data-step="4" hidden>
-      <h2 id="qzTitle4">a little about you</h2>
-      <label class="qz-q" for="ageSelect" style="display:block;margin-top:0">a. what is your age?</label>
-      <select class="qz-select" id="ageSelect">
-        <option value="">Choose your age range</option>
-      </select>
-      <p class="qz-q" id="homeLabel">b. where in the world do you live now?</p>
+      <h2 id="qzTitle4">what is your age?</h2>
+      <div class="age-pick" id="ageGroup" role="radiogroup" aria-labelledby="qzTitle4"></div>
+    </section>
+
+    <!-- 8 · where now (just before the optional comments) -->
+    <section class="qz-screen" data-step="8" hidden>
+      <h2 id="qzTitle8">where in the world do you live now?</h2>
+      <p class="qz-q" id="homeLabel" hidden>where in the world do you live now?</p>
       <div class="combo" id="homeCombo" data-mode="single">
         <div class="combo-field">
-          <span class="combo-input-wrap"><span class="combo-ghost" id="homeGhost" aria-hidden="true"></span><input class="combo-input" id="homeInput" type="text" role="combobox" aria-expanded="false" aria-controls="homeList" aria-autocomplete="both" aria-labelledby="homeLabel" placeholder="Start typing your city…" autocomplete="off" spellcheck="false"></span>
+          <span class="combo-input-wrap"><span class="combo-ghost" id="homeGhost" aria-hidden="true"></span><input class="combo-input" id="homeInput" type="text" role="combobox" aria-expanded="false" aria-controls="homeList" aria-autocomplete="both" aria-labelledby="qzTitle8" placeholder="Start typing your city…" autocomplete="off" spellcheck="false"></span>
         </div>
         <ul class="combo-list" id="homeList" role="listbox" hidden></ul>
       </div>
@@ -2154,7 +2173,7 @@ const screens = [...qz.querySelectorAll(".qz-screen")];
 const nextBtn = document.getElementById("qzNext"), backBtn = document.getElementById("qzBack");
 let step = 0, lastFocusQz = null;
 const LAST = 6;
-const FULL_FLOW = [1, 2, 3, 4, 5, 7, 6], SHORT_FLOW = [1, 2, 5, 7, 6];   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
+const FULL_FLOW = [1, 2, 3, 4, 5, 7, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 6];   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
 let FLOW = FULL_FLOW;
 const curFlow = () => FLOW.filter(s => s !== 7 || A.reason !== "jobs");
 // one saved result per journey (love / jobs); older single "mm-quiz" saves are read as their own journey
@@ -2171,8 +2190,15 @@ const blank = () => ({ reason: null, scene: null, places: [], age: "", sign: nul
 let A = blank();
 
 // --- build static pieces
-const ageSel = document.getElementById("ageSelect");
-for (let a = 20; a < 100; a += 5) { const o = document.createElement("option"); o.value = `${a}–${a + 4}`; o.textContent = `${a}–${a + 4}`; ageSel.appendChild(o); }
+// age: a grid of cards (was a dropdown). ageSel keeps the old select-like interface for the rest of the code
+const ageGroup = document.getElementById("ageGroup");
+for (let a = 20; a < 100; a += 5) ageGroup.insertAdjacentHTML("beforeend", `<button class="age-opt" type="button" role="radio" aria-checked="false" data-val="${a}–${a + 4}">${a}–${a + 4}</button>`);
+const ageSel = {
+  get value(){ return A.age; },
+  set value(v){ ageGroup.querySelectorAll(".age-opt").forEach(b => b.setAttribute("aria-checked", String(!!v && b.dataset.val === v))); },
+  focus(o){ (ageGroup.querySelector('[aria-checked="true"]') || ageGroup.querySelector(".age-opt")).focus(o); }
+};
+ageGroup.addEventListener("click", e => { const b = e.target.closest(".age-opt"); if (!b) return; A.age = b.dataset.val; ageSel.value = A.age; validate(); });
 document.getElementById("signPick").innerHTML = SIGN_INFO.map(([n, d]) =>
   `<button class="zopt" type="button" role="radio" aria-checked="false" data-sign="${n}">${zIcon(n, "twotone", "coral")}<b>${n}</b><small>${d}</small></button>`).join("");
 
@@ -2305,12 +2331,12 @@ document.getElementById("signPick").addEventListener("click", e => {
   document.querySelectorAll("#signPick .zopt").forEach(x => x.setAttribute("aria-checked", x === b)); validate();
 });
 // radio groups: arrow keys move the choice
-[document.getElementById("reasonGroup"), document.getElementById("sceneGroup"), document.getElementById("signPick"), document.getElementById("animalGroup")].forEach(g => g.addEventListener("keydown", e => {
+[document.getElementById("reasonGroup"), document.getElementById("sceneGroup"), document.getElementById("signPick"), document.getElementById("animalGroup"), document.getElementById("ageGroup")].forEach(g => g.addEventListener("keydown", e => {
   const opts = [...g.querySelectorAll('[role="radio"]')], i = opts.indexOf(document.activeElement); if (i < 0) return;
   const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
   e.preventDefault(); const n = opts[(i + d + opts.length) % opts.length]; n.focus(); n.click();
 }));
-ageSel.addEventListener("change", () => { A.age = ageSel.value; validate(); });
+
 document.getElementById("qzComment").addEventListener("input", e => { A.comment = e.target.value; });
 
 // --- send completed answers to the Move ♥ Me Google Sheet (Apps Script web app)
@@ -2342,7 +2368,8 @@ function valid(s){
   if (s === 1) return !!A.reason;
   if (s === 2) return !!A.scene;
   if (s === 7) return !!A.animal;
-  if (s === 4) return !!(A.age && A.home);   // age and home city are both required
+  if (s === 4) return !!A.age;    // age required
+  if (s === 8) return !!A.home;   // home city required
   if (s === 5) return A.reason === "jobs"
     ? !!(A.industries.length && (!A.industries.includes("Other") || A.industryOther.trim()))
     : !!A.sign;
@@ -2377,7 +2404,7 @@ function show(s, dir = 1){
   qzCard.scrollTop = 0;
   const first = s === 0 ? document.getElementById("qzStart") : s === 1 ? qz.querySelector('.qz-choice[aria-checked="true"]') || qz.querySelector(".qz-choice")
     : s === 2 ? qz.querySelector('#sceneGroup [aria-checked="true"]') || qz.querySelector("#sceneGroup .qz-choice")
-    : s === 3 ? null : s === 4 ? ageSel : s === 5 ? (A.reason === "jobs" ? qz.querySelector("#indPick .zopt") : qz.querySelector('#signPick [aria-checked="true"]') || qz.querySelector("#signPick .zopt"))
+    : s === 3 ? null : s === 4 ? ageSel : s === 8 ? home.input : s === 5 ? (A.reason === "jobs" ? qz.querySelector("#indPick .zopt") : qz.querySelector('#signPick [aria-checked="true"]') || qz.querySelector("#signPick .zopt"))
     : s === 7 ? (qz.querySelector('#animalGroup [aria-checked="true"]') || qz.querySelector("#animalGroup .qz-choice"))
     : document.getElementById("qzComment");
   if (s === 3) places.close();   // the state/city list starts closed; it opens when you type or tap the field
@@ -2391,6 +2418,17 @@ function resetQuiz(){
   document.getElementById("indOther").value = ""; document.getElementById("indOtherWrap").hidden = true;
   renderChips(); places.close(); home.close();
 }
+// put a saved result back on every screen so a retake can edit it
+function fillQuiz(r){
+  Object.assign(A, { reason: r.reason || null, scene: r.scene || null, places: (r.places || []).slice(), age: r.age || "", sign: r.sign || null,
+    animal: r.animal || LS.get("mm-animal") || null, industries: (r.industries || []).slice(), industryOther: r.industryOther || "", home: r.home || "", comment: r.comment || "" });
+  const mark = (sel, v) => qz.querySelectorAll(sel).forEach(x => x.setAttribute("aria-checked", String(x.dataset.val === v)));
+  mark("#reasonGroup .qz-choice", A.reason); mark("#sceneGroup .qz-choice", A.scene); mark("#animalGroup .qz-choice", A.animal);
+  qz.querySelectorAll("#signPick .zopt").forEach(x => x.setAttribute("aria-checked", String(x.dataset.sign === A.sign)));
+  qz.querySelectorAll("#indPick .zopt").forEach(x => x.setAttribute("aria-pressed", String(A.industries.includes(x.dataset.ind))));
+  document.getElementById("indOther").value = A.industryOther; document.getElementById("indOtherWrap").hidden = !A.industries.includes("Other");
+  ageSel.value = A.age; home.input.value = A.home; document.getElementById("qzComment").value = A.comment; renderChips();
+}
 function openQuiz(opts = {}){
   resetQuiz();
   FLOW = FULL_FLOW;
@@ -2401,7 +2439,13 @@ function openQuiz(opts = {}){
   document.body.classList.add("qz-open");
   LS.set("mm-quiz-seen", true);
   const reason = modeReason(), prev = opts.full ? null : getRes(otherReason(reason));
-  if (prev && !getRes(reason)) {
+  if (opts.retake) {
+    // retake: skip the welcome, land on question 2 with everything they answered before already filled in
+    const mine = getRes(reason), other = getRes(otherReason(reason));
+    fillQuiz(mine || Object.assign({}, other || {}, { reason, sign: null, industries: [], industryOther: "", comment: "" }));
+    A.reason = reason; qz.querySelectorAll("#reasonGroup .qz-choice").forEach(x => x.setAttribute("aria-checked", String(x.dataset.val === reason)));
+    show(2);
+  } else if (prev && !getRes(reason)) {
     // second journey: skip the intro, pre-pick this map's journey and the earlier scenery answer,
     // and reuse places / age / home so they only answer the sign-or-industry and comments screens
     FLOW = SHORT_FLOW;
@@ -2605,7 +2649,7 @@ showResult = r => {
   document.getElementById("ctaNew").hidden = has; document.getElementById("ctaDone").hidden = !has;
   renderCard();
 };
-document.getElementById("retakeLink").addEventListener("click", e => { e.preventDefault(); delRes(modeReason()); showResult(null); openQuiz({ full: true }); });
+document.getElementById("retakeLink").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });   // answers stay saved until they finish again
 refreshResult();
 // "quick convo" / "continue the convo" open the floating Monie chat
 ["chatLink", "convoLink"].forEach(id => document.getElementById(id).addEventListener("click", e => {
@@ -3721,5 +3765,85 @@ load();
 </script>
 <!-- ============ /Monie chat ============ -->
 
+<script>
+// ===== Stained-glass exploration: faceted low-poly fills for the states and the sheet / popup icons =====
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const rng = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const probe = document.createElement("i");
+  function rgbOf(c){   // any CSS color → [r,g,b]
+    probe.style.color = ""; probe.style.color = c; document.body.appendChild(probe);
+    const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g) || [0, 0, 0]; probe.remove();
+    return m.slice(0, 3).map(Number);
+  }
+  // nudge a color lighter (+) or darker (−), keeping its hue so facets read as one pane of glass
+  const shade = ([r, g, b], a) => { const t = a > 0 ? 255 : 0, k = Math.abs(a);
+    return "#" + [r, g, b].map(v => Math.round(v + (t - v) * k).toString(16).padStart(2, "0")).join(""); };
+  const lum = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+  // one seamless tile of jittered triangles; every value repeats with period n so the tile wraps without seams
+  function facetTile(size, n, seed, rgb, spread){
+    const R = rng(seed), c = size / n, J = [], D = [], S = [];
+    for (let i = 0; i < n; i++){ J[i] = []; D[i] = []; S[i] = [];
+      for (let j = 0; j < n; j++){ J[i][j] = [(R() - .5) * c * .72, (R() - .5) * c * .72]; D[i][j] = R() < .5; S[i][j] = [R(), R()]; } }
+    const pt = (i, j) => { const q = J[((i % n) + n) % n][((j % n) + n) % n]; return [i * c + q[0], j * c + q[1]]; };
+    // light pane (white / paper) gets gentler facets than a saturated one
+    const k = lum(rgb) > .9 ? spread * .45 : spread;
+    const tone = v => shade(rgb, (v - .5) * 2 * k + (v > .82 ? k * .5 : 0));
+    let out = "";
+    for (let i = -1; i <= n; i++) for (let j = -1; j <= n; j++){
+      const a = pt(i, j), b = pt(i + 1, j), d = pt(i, j + 1), e = pt(i + 1, j + 1);
+      const m = ((i % n) + n) % n, o = ((j % n) + n) % n, s = S[m][o];
+      const T = D[m][o] ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]];
+      T.forEach((t, x) => { const f = tone(s[x]); out += `<polygon points="${t.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="${f}" stroke="${f}" stroke-width="${(size / n / 40).toFixed(2)}" stroke-linejoin="round"/>`; });   // matching stroke hides hairline seams
+    }
+    return out;
+  }
+
+  // hidden defs shared by every inline SVG on the page
+  const host = document.createElementNS(NS, "svg");
+  host.setAttribute("aria-hidden", "true"); host.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  const defs = document.createElementNS(NS, "defs"); host.appendChild(defs); document.body.appendChild(host);
+  function pattern(id, size, n, seed, color, spread){
+    let p = document.getElementById(id);
+    if (!p){ p = document.createElementNS(NS, "pattern"); p.id = id; p.setAttribute("patternUnits", "userSpaceOnUse"); defs.appendChild(p); }
+    p.setAttribute("width", size); p.setAttribute("height", size);
+    p.innerHTML = facetTile(size, n, seed, rgbOf(color), spread);
+  }
+  const tileURI = (color, seed) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 120 120" width="120" height="120">${facetTile(120, 3, seed, rgbOf(color), .12)}</svg>`)}")`;
+
+  // states: five map colors, a calm version at rest and a livelier one on hover / selection
+  function buildMap(){
+    const cs = getComputedStyle(document.documentElement);
+    for (let i = 0; i < 5; i++){
+      const col = cs.getPropertyValue("--f" + i).trim() || "#fff";
+      pattern("mmg-" + i, 132, 3, 101 + i * 17, col, .11);
+      pattern("mmg-" + i + "h", 132, 3, 101 + i * 17, col, .24);
+    }
+  }
+  // icons: facets for the colors the illustrations use
+  const ICON = { "#F5F1E8": "paper", "#FFFFFF": "white", "#D4F25A": "lime", "#2F4BFF": "blue", "#FF8A65": "coral", "#E9C46A": "gold" };
+  function buildIcons(){ Object.entries(ICON).forEach(([hex, name], i) => pattern("mmi-" + name, 30, 3, 300 + i * 7, hex, name === "paper" || name === "white" ? .2 : .2)); }
+
+  function glassify(root){
+    (root || document).querySelectorAll(".stk .art:not(.zod)").forEach((art, n) => {
+      art.querySelectorAll("svg [fill]").forEach(el => {
+        const f = (el.getAttribute("fill") || "").toUpperCase(), name = ICON[f];
+        if (name) el.setAttribute("fill", `url(#mmi-${name})`);
+      });
+      const bg = getComputedStyle(art).backgroundColor;
+      if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) && art.dataset.glassBg !== bg){
+        art.style.backgroundImage = tileURI(bg, 500 + n * 13); art.style.backgroundSize = "120px 120px"; art.dataset.glassBg = bg;
+      }
+    });
+  }
+
+  buildMap(); buildIcons(); glassify();
+  new MutationObserver(() => { buildMap(); document.querySelectorAll(".stk .art").forEach(a => delete a.dataset.glassBg); glassify(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(nd => nd.nodeType === 1 && glassify(nd.parentElement || nd))))
+    .observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
