@@ -967,33 +967,31 @@
 
   /* love quiz: animal picker */
   .qz-choices.animals{grid-template-columns:repeat(3,1fr);gap:12px}
-  .qz-choice.animal{padding:14px 10px 16px}
-  .qz-choice.animal img{display:block;width:100%;height:150px;object-fit:contain;margin:0 auto 8px}
-  .qz-choice.animal small{font-size:12px;line-height:1.35}
-  @media (max-width:520px){ .qz-choice.animal img{height:110px} .qz-choice.animal small{display:none} }
-  /* results card: animal portrait fills the circle, ears and hair break the top edge */
-  .you-av.is-monie.is-animal img{left:-12%;top:-20%;width:124%;height:auto}
-  /* quiz finished celebration */
-  .celeb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center}
-  .celeb[hidden]{display:none}
-  .celeb-bg{position:absolute;inset:0;background:rgba(19,18,29,.5)}
-  .celeb-stage{position:relative;width:min(720px,94vw);height:min(560px,86vh)}
-  .celeb-who{position:absolute;left:2%;bottom:0;width:58%;height:88%;animation:celebPop .9s cubic-bezier(.2,.8,.3,1.2) both}
-  .celeb-hop{width:100%;height:100%;animation:celebHop 1.4s ease-in-out .9s infinite;transform-origin:50% 92%}
-  .celeb-hop img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 5px 0 #1B1B2F)}
-  [data-theme="dark"] .celeb-hop img{filter:drop-shadow(2px 0 0 #F5F1E8) drop-shadow(-2px 0 0 #F5F1E8) drop-shadow(0 2px 0 #F5F1E8) drop-shadow(0 -2px 0 #F5F1E8) drop-shadow(5px 5px 0 #2F4BFF)}
-  .celeb-bub{position:absolute;left:46%;top:4%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;animation:celebBub 1.3s ease-out both;transform-origin:10% 100%}
-  .celeb-say{position:relative;margin:0;background:#fff;color:#1B1B2F;border:2px solid #1B1B2F;border-radius:22px;box-shadow:5px 5px 0 #1B1B2F;padding:16px 22px;font-family:var(--display);font-weight:600;font-size:clamp(20px,3.4vw,28px);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
-  .celeb-say::after{content:"";position:absolute;left:-14px;bottom:-16px;width:30px;height:24px;background:#fff;border-left:2px solid #1B1B2F;border-bottom:2px solid #1B1B2F;transform:skewX(-30deg) rotate(8deg);border-bottom-left-radius:6px}
-  .celeb-close{all:unset;box-sizing:border-box;cursor:pointer;margin-left:20px;height:46px;padding:0 22px;border-radius:12px;border:2px solid #1B1B2F;background:#D4F25A;color:#1B1B2F;font-weight:700;font-size:16px;box-shadow:3px 3px 0 #1B1B2F;display:inline-flex;align-items:center}
-  .celeb-close:focus-visible{outline:2px solid #2F4BFF;outline-offset:3px}
-  .celeb-conf i{position:absolute;left:30%;top:60%;width:10px;height:14px;border-radius:2px;border:1.5px solid #1B1B2F;animation:celebConf 1.8s ease-out both}
-  @keyframes celebPop{0%{transform:translateY(160px) scale(.5);opacity:0}55%{transform:translateY(-30px) scale(1.05);opacity:1}75%{transform:translateY(8px) scale(.98)}100%{transform:none}}
-  @keyframes celebHop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
-  @keyframes celebBub{0%,45%{transform:scale(0);opacity:0}75%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
-  @keyframes celebConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
-  @media (max-width:560px){ .celeb-who{width:72%;left:-4%} .celeb-bub{left:30%;top:2%} }
-  @media (prefers-reduced-motion:reduce){ .celeb-who,.celeb-hop,.celeb-bub,.celeb-conf i{animation:none !important} }
+  .qz-choice.animal{padding:12px 8px 14px}
+  .qz-choice.animal img{display:block;width:100%;height:124px;object-fit:contain;margin:0 auto 6px}
+  @media (max-width:520px){ .qz-choices.animals{gap:8px} .qz-choice.animal img{height:84px} }
+  /* results card: the animal's head fills the 64px circle, ears / horns / hats break the top edge */
+  .you-av.is-monie.is-animal img{left:-15.5px;top:-28.6px;width:95px;height:auto;clip-path:path("M15.5 0H79.5V60.6A32 32 0 0 1 15.5 60.6Z")}
+  /* step 10: their animal dances inside the quiz card */
+  .qz-dance .dance-stage{position:relative;height:clamp(300px,52vh,400px);margin-top:4px}
+  .dance-who{position:absolute;left:50%;bottom:0;width:min(300px,70%);aspect-ratio:160/176;transform:translateX(-58%);animation:dancePop .8s cubic-bezier(.2,.8,.3,1.25) both}
+  .dance-who::before{content:"";position:absolute;left:12%;right:12%;bottom:6%;aspect-ratio:1;border-radius:50%;background:#D4F25A;border:3px solid #1B1B2F;box-shadow:5px 5px 0 #1B1B2F}
+  [data-theme="dark"] .dance-who::before{background:#2F4BFF;border-color:#F5F1E8;box-shadow:5px 5px 0 #F5F1E8}
+  .dance-move{position:relative;width:100%;height:100%;animation:dance 1.6s ease-in-out .8s infinite;transform-origin:50% 95%}
+  .dance-move img{display:block;width:100%;height:100%;clip-path:url(#danceClip)}
+  .dance-bub{position:absolute;right:0;top:0;max-width:min(330px,62%);animation:danceBub 1.1s ease-out both;transform-origin:20% 100%;z-index:2}
+  .dance-say{position:relative;margin:0;background:#fff;color:#1B1B2F;border:2px solid #1B1B2F;border-radius:20px;box-shadow:5px 5px 0 #1B1B2F;padding:14px 18px;font-family:var(--display);font-weight:600;font-size:clamp(17px,2.4vw,21px);line-height:1.3;letter-spacing:-.01em}
+  .dance-say b{background:#D4F25A;border-radius:6px;padding:0 4px;font-weight:600}
+  .qz-screen.qz-dance .dance-say,.qz-screen.qz-dance .dance-say b{color:#1B1B2F}
+  .dance-say::after{content:"";position:absolute;left:22px;bottom:-15px;width:26px;height:22px;background:#fff;border-left:2px solid #1B1B2F;border-bottom:2px solid #1B1B2F;transform:skewX(30deg) rotate(-8deg);border-bottom-left-radius:6px}
+  .dance-conf i{position:absolute;left:44%;top:56%;width:9px;height:13px;border-radius:2px;border:1.5px solid #1B1B2F;animation:danceConf 1.7s ease-out both}
+  .dance-actions{display:flex;justify-content:flex-end;margin-top:18px}
+  @keyframes dancePop{0%{transform:translate(-58%,120px) scale(.5);opacity:0}60%{transform:translate(-58%,-18px) scale(1.04);opacity:1}100%{transform:translate(-58%,0)}}
+  @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-14px) rotate(-6deg)}30%{transform:translateY(0) rotate(0) scaleY(.96)}45%{transform:translateY(-14px) rotate(6deg)}60%{transform:translateY(0) rotate(0) scaleY(.96)}75%{transform:translateX(-8px) rotate(-3deg)}90%{transform:translateX(8px) rotate(3deg)}}
+  @keyframes danceBub{0%,40%{transform:scale(0);opacity:0}75%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes danceConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(520deg);opacity:0}}
+  @media (max-width:520px){ .dance-bub{max-width:78%} .dance-who{width:76%} }
+  @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i{animation:none !important} .dance-who{transform:translateX(-58%)} }
 </style>
 <style>
   /* ===== Stained-glass exploration ===== */
@@ -1258,11 +1256,28 @@
     <section class="qz-screen" data-step="7" hidden>
       <h2 id="qzTitle7">pick which animal resonates with you the most.</h2>
       <div class="qz-choices animals" id="animalGroup" role="radiogroup" aria-labelledby="qzTitle7">
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bear"><img src="images/avatars/bear/full/base-A.svg" alt=""><b>bear</b><small>Warm, steady, a natural protector.</small></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion"><img src="images/avatars/lion/full/base-A.svg" alt=""><b>lion</b><small>Brave, big-hearted and loyal.</small></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon"><img src="images/avatars/dragon/full/base-A.svg" alt=""><b>dragon</b><small>Creative, and a little bit magic.</small></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="panda"><img src="images/avatars/panda/portrait/base-A.svg" alt=""><b>panda</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion"><img src="images/avatars/lion/portrait/base-A.svg" alt=""><b>lion</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon"><img src="images/avatars/dragon/portrait/base-A.svg" alt=""><b>dragon</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="deer"><img src="images/avatars/deer/portrait/base-A.svg" alt=""><b>deer</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bluejay"><img src="images/avatars/bluejay/portrait/base-A.svg" alt=""><b>blue jay</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dolphin"><img src="images/avatars/dolphin/portrait/base-A.svg" alt=""><b>dolphin</b></button>
       </div>
-      <p class="qz-hint">This becomes your avatar on the map. Do the career quiz too and it gets dressed for your job.</p>
+    </section>
+
+    <!-- 9 · industry (love flow: asked right after the animal; the industry block moves here) -->
+    <section class="qz-screen" data-step="9" hidden></section>
+
+    <!-- 10 · their animal dances inside the quiz card and confirms the answers -->
+    <section class="qz-screen qz-dance" data-step="10" hidden>
+      <h2 class="sr-only" id="qzTitle10">your avatar</h2>
+      <div class="dance-stage">
+        <div class="dance-conf" id="danceConf" aria-hidden="true"></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><clipPath id="danceClip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.5945H.88A.38 .3455 0 0 1 .12 .5945H0Z"/></clipPath></svg>
+        <div class="dance-who"><div class="dance-move"><img id="danceImg" alt=""></div></div>
+        <div class="dance-bub"><p class="dance-say" id="danceSay" role="status"></p></div>
+      </div>
+      <div class="dance-actions"><button class="btn btn-primary" type="button" id="danceGo">Continue <span class="arr" aria-hidden="true">→</span></button></div>
     </section>
 
     <!-- 6 · comments -->
@@ -1281,19 +1296,6 @@
   </div>
 </div>
 
-
-<!-- quiz finished: the visitor's own avatar celebrates -->
-<div class="celeb" id="celeb" hidden>
-  <div class="celeb-bg" id="celebBg"></div>
-  <div class="celeb-stage" role="dialog" aria-modal="true" aria-label="Quiz complete">
-    <div class="celeb-conf" id="celebConf" aria-hidden="true"></div>
-    <div class="celeb-who"><div class="celeb-hop"><img id="celebImg" alt=""></div></div>
-    <div class="celeb-bub">
-      <p class="celeb-say" id="celebSay">Let's explore the map</p>
-      <button class="btn celeb-close" type="button" id="celebClose">Close</button>
-    </div>
-  </div>
-</div>
 
 <!-- city hot-spot modal -->
 <div class="cm" id="cityModal" hidden>
@@ -2175,9 +2177,9 @@ const screens = [...qz.querySelectorAll(".qz-screen")];
 const nextBtn = document.getElementById("qzNext"), backBtn = document.getElementById("qzBack");
 let step = 0, lastFocusQz = null;
 const LAST = 6;
-const FULL_FLOW = [1, 2, 3, 4, 5, 7, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 6];   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
+const FULL_FLOW = [1, 2, 3, 4, 5, 7, 9, 10, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 9, 10, 6];   // 9 = industry right after the animal, 10 = the animal dances and confirms (love flow only)   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
 let FLOW = FULL_FLOW;
-const curFlow = () => FLOW.filter(s => s !== 7 || A.reason !== "jobs");
+const curFlow = () => FLOW.filter(s => A.reason !== "jobs" || (s !== 7 && s !== 9 && s !== 10));
 // one saved result per journey (love / jobs); older single "mm-quiz" saves are read as their own journey
 function getRes(reason){
   let r = LS.get("mm-quiz-" + reason);
@@ -2366,15 +2368,15 @@ function sendAnswers(r){
 }
 
 // --- flow
+const indOk = () => !!(A.industries.length && (!A.industries.includes("Other") || A.industryOther.trim()));
 function valid(s){
   if (s === 1) return !!A.reason;
   if (s === 2) return !!A.scene;
   if (s === 7) return !!A.animal;
   if (s === 4) return !!A.age;    // age required
   if (s === 8) return !!A.home;   // home city required
-  if (s === 5) return A.reason === "jobs"
-    ? !!(A.industries.length && (!A.industries.includes("Other") || A.industryOther.trim()))
-    : !!A.sign;
+  if (s === 9) return indOk();
+  if (s === 5) return A.reason === "jobs" ? indOk() : !!A.sign;
   return true;   // places (3) and comments (6) are optional
 }
 function validate(){
@@ -2386,17 +2388,20 @@ function show(s, dir = 1){
   step = s;
   screens.forEach(sc => { const on = +sc.dataset.step === s; sc.hidden = !on; sc.classList.toggle("back", on && dir < 0); if (on) { sc.style.animation = "none"; void sc.offsetWidth; sc.style.animation = ""; } });
   const q = s > 0;
-  document.getElementById("qzNav").hidden = !q;
-  document.getElementById("qzSkip").hidden = !q;
+  document.getElementById("qzNav").hidden = !q || s === 10;
+  document.getElementById("qzSkip").hidden = !q || s === 10;
   document.getElementById("qzDots").parentElement.style.visibility = q ? "visible" : "hidden";
-  const FL = curFlow(), pos = FL.indexOf(s), dots = document.getElementById("qzDots");
+  const FL = curFlow().filter(x => x !== 10), pos = FL.indexOf(s === 10 ? 9 : s), dots = document.getElementById("qzDots");
   if (dots.children.length !== FL.length) dots.innerHTML = "<i></i>".repeat(FL.length);
   [...dots.children].forEach((d, i) => { d.classList.toggle("on", i < pos); d.classList.toggle("cur", i === pos); });
   document.getElementById("qzStepLabel").textContent = q ? `${pos + 1} of ${FL.length}` : "";
-  qzCard.setAttribute("aria-labelledby", s === 5 && A.reason === "jobs" ? "indLabel" : "qzTitle" + s);
-  const jobs = A.reason === "jobs";
+  qzCard.setAttribute("aria-labelledby", (s === 5 && A.reason === "jobs") || s === 9 ? "indLabel" : "qzTitle" + s);
+  const jobs = A.reason === "jobs", indB = document.getElementById("industryBlock");
+  if (s === 9) qz.querySelector('.qz-screen[data-step="9"]').appendChild(indB);
+  else if (s === 5) document.getElementById("signBlock").after(indB);
   document.getElementById("signBlock").hidden = jobs;
-  document.getElementById("industryBlock").hidden = !jobs;
+  indB.hidden = !(jobs || s === 9);
+  if (s === 10) startDance();
   document.getElementById("commentQ").textContent = jobs
     ? "Do you want to share any comments about what career and finding jobs is like where you live?"
     : "Do you want to share any comments about what it’s like dating and finding love where you live?";
@@ -2408,6 +2413,7 @@ function show(s, dir = 1){
     : s === 2 ? qz.querySelector('#sceneGroup [aria-checked="true"]') || qz.querySelector("#sceneGroup .qz-choice")
     : s === 3 ? null : s === 4 ? ageSel : s === 8 ? home.input : s === 5 ? (A.reason === "jobs" ? qz.querySelector("#indPick .zopt") : qz.querySelector('#signPick [aria-checked="true"]') || qz.querySelector("#signPick .zopt"))
     : s === 7 ? (qz.querySelector('#animalGroup [aria-checked="true"]') || qz.querySelector("#animalGroup .qz-choice"))
+    : s === 9 ? qz.querySelector("#indPick .zopt") : s === 10 ? document.getElementById("danceGo")
     : document.getElementById("qzComment");
   if (s === 3) places.close();   // the state/city list starts closed; it opens when you type or tap the field
   setTimeout(() => first && first.focus({ preventScroll: true }), 60);
@@ -2423,7 +2429,7 @@ function resetQuiz(){
 // put a saved result back on every screen so a retake can edit it
 function fillQuiz(r){
   Object.assign(A, { reason: r.reason || null, scene: r.scene || null, places: (r.places || []).slice(), age: r.age || "", sign: r.sign || null,
-    animal: r.animal || LS.get("mm-animal") || null, industries: (r.industries || []).slice(), industryOther: r.industryOther || "", home: r.home || "", comment: r.comment || "" });
+    animal: [r.animal, LS.get("mm-animal")].find(v => ANIMALS.some(x => x[0] === v)) || null, industries: (r.industries || []).slice(), industryOther: r.industryOther || "", home: r.home || "", comment: r.comment || "" });
   const mark = (sel, v) => qz.querySelectorAll(sel).forEach(x => x.setAttribute("aria-checked", String(x.dataset.val === v)));
   mark("#reasonGroup .qz-choice", A.reason); mark("#sceneGroup .qz-choice", A.scene); mark("#animalGroup .qz-choice", A.animal);
   qz.querySelectorAll("#signPick .zopt").forEach(x => x.setAttribute("aria-checked", String(x.dataset.sign === A.sign)));
@@ -2444,14 +2450,17 @@ function openQuiz(opts = {}){
   if (opts.retake) {
     // retake: skip the welcome, land on question 2 with everything they answered before already filled in
     const mine = getRes(reason), other = getRes(otherReason(reason));
-    fillQuiz(mine || Object.assign({}, other || {}, { reason, sign: null, industries: [], industryOther: "", comment: "" }));
+    fillQuiz(mine || Object.assign({}, other || {}, { reason, sign: null, comment: "" }));
     A.reason = reason; qz.querySelectorAll("#reasonGroup .qz-choice").forEach(x => x.setAttribute("aria-checked", String(x.dataset.val === reason)));
     show(2);
   } else if (prev && !getRes(reason)) {
     // second journey: skip the intro, pre-pick this map's journey and the earlier scenery answer,
     // and reuse places / age / home so they only answer the sign-or-industry and comments screens
     FLOW = SHORT_FLOW;
-    Object.assign(A, { reason, scene: prev.scene || null, places: (prev.places || []).slice(), age: prev.age || "", home: prev.home || "" });
+    Object.assign(A, { reason, scene: prev.scene || null, places: (prev.places || []).slice(), age: prev.age || "", home: prev.home || "",
+      industries: (prev.industries || []).slice(), industryOther: prev.industryOther || "" });
+    qz.querySelectorAll("#indPick .zopt").forEach(x => x.setAttribute("aria-pressed", String(A.industries.includes(x.dataset.ind))));
+    document.getElementById("indOther").value = A.industryOther; document.getElementById("indOtherWrap").hidden = !A.industries.includes("Other");
     qz.querySelectorAll("#reasonGroup .qz-choice").forEach(x => x.setAttribute("aria-checked", x.dataset.val === reason));
     qz.querySelectorAll("#sceneGroup .qz-choice").forEach(x => x.setAttribute("aria-checked", x.dataset.val === A.scene));
     ageSel.value = A.age; home.input.value = A.home; renderChips();
@@ -2491,7 +2500,7 @@ document.getElementById("qzStart").addEventListener("click", () => show(1));
 document.getElementById("qzExplore").addEventListener("click", () => closeQuiz());
 document.getElementById("qzClose").addEventListener("click", () => closeQuiz());
 document.getElementById("qzSkip").addEventListener("click", () => closeQuiz());
-backBtn.addEventListener("click", () => { const FL = curFlow(); show(FL[Math.max(0, FL.indexOf(step) - 1)], -1); });
+backBtn.addEventListener("click", () => { const FL = curFlow(); let i = Math.max(0, FL.indexOf(step) - 1); if (FL[i] === 10) i--; show(FL[i], -1); });
 nextBtn.addEventListener("click", () => {
   if (!valid(step)) { nextBtn.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 260 }); return; }
   const FL = curFlow();
@@ -2499,7 +2508,7 @@ nextBtn.addEventListener("click", () => {
   // all done
   const jobs = A.reason === "jobs";
   if (!jobs && A.animal) LS.set("mm-animal", A.animal);
-  const result = { reason: A.reason, scene: A.scene, sign: jobs ? null : A.sign, animal: jobs ? null : A.animal, industries: jobs ? A.industries : [], industryOther: jobs ? A.industryOther : "",
+  const result = { reason: A.reason, scene: A.scene, sign: jobs ? null : A.sign, animal: jobs ? null : A.animal, industries: A.industries, industryOther: A.industryOther,
     places: A.places, age: A.age, home: A.home, comment: A.comment, at: new Date().toISOString() };
   setRes(A.reason, result);
   sendAnswers(result);
@@ -2507,7 +2516,6 @@ nextBtn.addEventListener("click", () => {
   setMode(jobs ? "career" : "love", { quiet: true });   // jobs flow lands on the Career map
   closeQuiz({ spiral: true, replayMap: true, reset: false, focus: document.getElementById("retakeLink") });
   scrollToMap();
-  setTimeout(() => celebrate(result), matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 1150);
 });
 qz.addEventListener("keydown", e => {
   if (e.key === "Escape") { e.preventDefault(); closeQuiz(); return; }
@@ -2553,8 +2561,9 @@ function refreshResult(){ showResult(getRes(modeReason())); }
 document.getElementById("quizLink").addEventListener("click", e => { e.preventDefault(); openQuiz(); });
 // Industry Monies ("Monie: character sheet + fan kits"): outfit 1 for each quiz industry, all three Other looks,
 // and the 28 "jobs we missed" for written-in answers
-// user avatars (bear / lion / dragon in 64 job outfits) live in images/avatars/<animal>/{full,portrait,circle}/<slug>.svg
-const AV_BASE = "images/avatars/", ANIMALS = [["bear", "Bear", "Warm, steady, a natural protector."], ["lion", "Lion", "Brave, big-hearted and loyal."], ["dragon", "Dragon", "Creative, and a little bit magic."]];
+// user avatars (6 animals, "Prism + Features" style, base + 64 job outfits) live in images/avatars/<animal>/portrait/<slug>.svg
+const AV_BASE = "images/avatars/", ANIMALS = [["panda", "Panda"], ["lion", "Lion"], ["dragon", "Dragon"], ["deer", "Deer"], ["bluejay", "Blue Jay"], ["dolphin", "Dolphin"]];
+const animalName = k => (ANIMALS.find(a => a[0] === k) || [k, k])[1];
 const MONIE_WORK = {"Tech & software": {"slug": "tech-developer", "label": "software developer"}, "Healthcare": {"slug": "health-doctor", "label": "doctor"}, "Education": {"slug": "edu-teacher", "label": "teacher"}, "Finance & business": {"slug": "finance-banker", "label": "banker"}, "Creative & design": {"slug": "creative-painter", "label": "painter"}, "Retail & hospitality": {"slug": "hospitality-chef", "label": "chef"}, "Trades & construction": {"slug": "trades-builder", "label": "builder"}, "Government & nonprofit": {"slug": "gov-civil-servant", "label": "civil servant"}, "Marketing & media": {"slug": "marketing-marketer", "label": "marketer"}, "Science & research": {"slug": "science-lab", "label": "lab scientist"}, "Transportation & logistics": {"slug": "transport-pilot", "label": "pilot"}}
 const MONIE_OTHER = [{"slug": "other-pro-blazer", "label": "work look"}, {"slug": "other-pro-turtleneck", "label": "work look"}, {"slug": "other-pro-vest", "label": "work look"}]
 const MONIE_JOBS = [{"slug": "care-home-health-aide", "label": "home health aide", "re": "home ?health|caregiv|care ?giver|personal care aide|\\bcna\\b|nursing (assistant|aide)|elder ?care|hospice aide"}, {"slug": "care-medical-assistant", "label": "medical assistant", "re": "medical assist|phlebotom|dental (assist|hygien)|\\bmedical tech|patient care tech|\\bpct\\b|\\bema?t\\b"}, {"slug": "care-pharmacist", "label": "pharmacist", "re": "pharma"}, {"slug": "care-vet-tech", "label": "vet tech", "re": "\\bvet\\b|vet ?tech|veterinar|animal|groom|\\bpets?\\b|kennel|dog walk|zookeep"}, {"slug": "retail-fast-food", "label": "fast food crew", "re": "fast ?food|drive.?thr|crew member|line cook|fry cook|food prep|counter (worker|staff)"}, {"slug": "retail-barista", "label": "barista", "re": "barista|coffee|\\bcaf[eé]"}, {"slug": "retail-bartender", "label": "bartender", "re": "bartend|mixolog|sommelier|\\bbar ?(back|staff|manager)|brew(er|ery)|winery"}, {"slug": "retail-cashier", "label": "cashier", "re": "cashier|checkout|teller"}, {"slug": "retail-stocker", "label": "stocker", "re": "stocker|stock (clerk|associate)|shelf|merchandis|inventory|order fill"}, {"slug": "retail-retail-associate", "label": "retail associate", "re": "retail|sales ?(associate|clerk|floor)|salesperson|store (associate|clerk|manager)|boutique|shop (assistant|keeper)"}, {"slug": "move-warehouse", "label": "warehouse associate", "re": "warehouse|forklift|fulfil?ment|picker|packer|freight|loader|\\bmovers?\\b|shipping (and|&) receiving|dock worker"}, {"slug": "move-truck-driver", "label": "truck driver", "re": "truck|\\bcdl\\b|haul|bus driver|delivery driver|rideshare|uber|lyft|\\bdriver"}, {"slug": "building-janitor", "label": "custodian", "re": "custodian|janitor|maintenance (worker|tech)|porter"}, {"slug": "building-housekeeper", "label": "housekeeper", "re": "housekeep|\\bmaid\\b|cleaning|cleaner|house ?clean"}, {"slug": "building-landscaper", "label": "landscaper", "re": "landscap|garden|lawn|groundskeep|arborist|nursery|farm|ranch|agricultur|florist"}, {"slug": "building-security", "label": "security guard", "re": "security|guard|bouncer|loss prevention"}, {"slug": "office-customer-service", "label": "customer service rep", "re": "customer (service|support|success|care)|call cent(er|re)|support (rep|agent|specialist)|\\bcsr\\b|help ?desk"}, {"slug": "office-office-admin", "label": "office admin", "re": "admin|receptionist|secretar|office (manager|clerk|assistant)|clerk|data entry|executive assistant|bookkeep|scheduler|front desk"}, {"slug": "safety-police", "label": "police officer", "re": "police|\\bcop\\b|sheriff|deputy|law enforcement|detective|trooper|corrections|parole|probation"}, {"slug": "safety-firefighter", "label": "firefighter", "re": "fire ?fight|fireman|firewom|fire (department|service)|smoke ?jump"}, {"slug": "making-assembler", "label": "factory assembler", "re": "factory|assembl|manufactur|machinist|weld|production (worker|line|tech)|fabricat|\\bcnc\\b|plant (worker|operator)|quality (control|inspector)"}, {"slug": "making-mechanic", "label": "auto mechanic", "re": "mechanic|\\bauto\\b|automotive|technician|repair|hvac|diesel|body shop|tire"}, {"slug": "people-hairstylist", "label": "hairstylist", "re": "hair|stylist|barber|cosmetolog|\\bnails?\\b|esthetic|makeup|\\bsalon|beauty|\\bspa\\b|massage|tattoo"}, {"slug": "people-fitness-trainer", "label": "fitness trainer", "re": "fitness|personal trainer|\\btrainer|yoga|pilates|\\bgym\\b|crossfit|athletic|dance instructor|swim instructor"}, {"slug": "people-child-care", "label": "child care worker", "re": "child ?care|daycare|day care|nanny|babysit|preschool|au pair|early childhood|childminder"}, {"slug": "people-counselor", "label": "counselor", "re": "counsel|therap|social work|case manag|psycholog|mental health|life coach|chaplain|pastor|minister|clergy|youth work"}, {"slug": "legal-lawyer", "label": "lawyer", "re": "lawyer|attorney|paralegal|legal|\\blaw\\b|judge|notary|court"}, {"slug": "legal-realtor", "label": "real estate agent", "re": "real ?estate|realtor|broker|property (manag|agent)|leasing|mortgage"}].map(j => ({ ...j, re: new RegExp(j.re, "i") }));
@@ -2564,7 +2573,22 @@ function userAnimal(){   // picked in the love quiz; until then a stable pick so
   if (a && ANIMALS.some(x => x[0] === a)) return a;
   return null;
 }
-function avatarSrc(kind, slug, animal){ return AV_BASE + (animal || "lion") + "/" + kind + "/" + slug + ".svg"; }
+function avatarSrc(kind, slug, animal){ return AV_BASE + (animal || "lion") + "/portrait/" + slug + ".svg"; }
+// step 10: the picked animal, dressed for the industry they just chose, dances and confirms animal + sign + industry
+function startDance(){
+  const mon = monieFor(A), img = document.getElementById("danceImg"), a = A.animal || "lion";
+  img.src = avatarSrc("portrait", mon ? mon.slug : "base-A", a);
+  img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing";
+  const inds = industryLabels(A), art = n => /^[aeiou]/i.test(n) ? "an" : "a";
+  document.getElementById("danceSay").innerHTML = `You’re ${art(animalName(a))} <b>${esc(animalName(a))}</b>${A.sign ? `, ${art(A.sign)} <b>${esc(A.sign)}</b>,` : ""} working in <b>${esc(listText(inds))}</b>.`;
+  const conf = document.getElementById("danceConf"), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
+  conf.innerHTML = Array.from({ length: 20 }, (_, i) => {
+    const t = (i / 20) * Math.PI * 2, d = 140 + (i % 5) * 30;
+    return `<i style="background:${cols[i % 4]};--dx:${Math.round(Math.cos(t) * d)}px;--dy:${Math.round(Math.sin(t) * d * .7 + 60)}px;animation-delay:${(.3 + (i % 4) * .06).toFixed(2)}s"></i>`;
+  }).join("");
+  qz.querySelectorAll(".dance-who,.dance-move,.dance-bub").forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+}
+document.getElementById("danceGo").addEventListener("click", () => { const FL = curFlow(); show(FL[FL.indexOf(10) + 1]); });
 function monieFor(J){   // the visitor's first industry; a written-in answer gets its job's Monie, else one of the "Other" looks
   const ind = J && (J.industries || [])[0];
   if (!ind) return null;
@@ -2580,36 +2604,6 @@ function monieFor(J){   // the visitor's first industry; a written-in answer get
 
 // ===== results card, plain-text links, one intro for both maps (Monie chat opens from the "quick convo" links) =====
 
-// ===== quiz finished: the visitor's avatar (animal + job) celebrates, then hands over to the map =====
-const celebEl = document.getElementById("celeb");
-let celebFocus = null;
-function celebrate(r){
-  if (!celebEl) return;
-  const J = getRes("jobs"), hasJ = !!(J && J.reason === "jobs" && (J.industries || []).length);
-  const mon = hasJ ? monieFor(J) : null;
-  let animal = (r && r.animal) || userAnimal();
-  if (!animal) { const k = mon ? mon.slug : "x"; let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; animal = ANIMALS[h % 3][0]; }
-  const img = document.getElementById("celebImg");
-  img.src = avatarSrc("full", mon ? mon.slug : "base-B", animal);
-  img.alt = "Your " + animal + " avatar celebrating";
-  const conf = document.getElementById("celebConf"), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
-  conf.innerHTML = Array.from({ length: 22 }, (_, i) => {
-    const a = (i / 22) * Math.PI * 2, d = 200 + (i % 5) * 40;
-    return `<i style="background:${cols[i % 4]};--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d * .8 + 110)}px;animation-delay:${(.35 + (i % 4) * .06).toFixed(2)}s"></i>`;
-  }).join("");
-  celebEl.querySelectorAll(".celeb-who,.celeb-bub").forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
-  celebFocus = document.activeElement;
-  celebEl.hidden = false;
-  setTimeout(() => document.getElementById("celebClose").focus({ preventScroll: true }), 60);
-}
-function closeCeleb(){
-  if (!celebEl || celebEl.hidden) return;
-  celebEl.hidden = true;
-  const f = document.getElementById("retakeLink") || celebFocus; if (f && f.focus) f.focus({ preventScroll: true });
-}
-document.getElementById("celebClose").addEventListener("click", closeCeleb);
-document.getElementById("celebBg").addEventListener("click", closeCeleb);
-celebEl.addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); if (e.key === "Escape") closeCeleb(); } });
 const listText = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1] : arr.join("");
 function renderCard(){
   const L = getRes("love"), J = getRes("jobs"), card = document.getElementById("youCard");
@@ -2631,16 +2625,16 @@ function renderCard(){
   document.body.classList.toggle("has-card", !card.hidden);
   // avatar: the Monie for their industry once they've done the jobs flow, otherwise the default face
   const avEl = document.getElementById("youAv"); if (avEl.dataset.base == null) avEl.dataset.base = avEl.innerHTML;
-  const mon = hasJ ? monieFor(J) : null, own = LS.get("mm-avatar");
+  const mon = hasJ ? monieFor(J) : (L && (L.industries || []).length ? monieFor(L) : null), own = LS.get("mm-avatar");
   let animal = userAnimal();
-  if (!animal && mon) { let h = 0; for (const ch of mon.slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0; animal = ANIMALS[h % 3][0]; }
+  if (!animal && mon) { let h = 0; for (const ch of mon.slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0; animal = ANIMALS[h % ANIMALS.length][0]; }
   const slug = mon ? mon.slug : (animal ? "base-A" : null);
   const useAv = !!slug && !(own && /^data:image\//.test(own));
   avEl.classList.toggle("is-monie", useAv); avEl.classList.toggle("is-animal", useAv);
   avEl.classList.toggle("bg-blue", !!(mon && mon.blue));
-  const aName = animal ? animal : "";
+  const aName = animal ? animalName(animal).toLowerCase() : "";
   avEl.innerHTML = own && /^data:image\//.test(own) ? `<img src="${own}" alt="">`
-    : useAv ? `<img src="${avatarSrc("portrait", slug, animal)}" alt="Your ${aName} avatar${mon ? " dressed for " + esc(J.industries[0] === "Other" ? "work" : J.industries[0].toLowerCase()) : ""}">` : avEl.dataset.base;
+    : useAv ? `<img src="${avatarSrc("portrait", slug, animal)}" alt="Your ${aName} avatar${mon ? " dressed for " + esc(((hasJ ? J : L).industries[0] === "Other") ? "work" : (hasJ ? J : L).industries[0].toLowerCase()) : ""}">` : avEl.dataset.base;
 }
 const showResultBase = showResult;
 showResult = r => {
