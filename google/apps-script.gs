@@ -18,7 +18,7 @@ const FEEDBACK_SUBJECT = 'Feedback from Move <3 Me Site';
 const LINKEDIN_SUBJECT = 'Someone added their Linkedin to Move <3 Me';
 const FEED_SHEET_ID = '13a8uqI89pNczOfBYcEevS3q3O5M-ewbiOMW8IP5rrkA';   // Moveme-FeedMap-UserGeneratedComments
 const FEED_SUBJECT = 'New Feed the Map comment on Move <3 Me';
-const FEED_HEADS = ['Timestamp', 'City / State', 'State', 'Time there', 'Industry', 'Comment', 'Map', 'Prefilled', 'Source', 'Show on map?'];
+const FEED_HEADS = ['Timestamp', 'City / State', 'State', 'Time there', 'Industry', 'Comment', 'Comment type', 'Map', 'Prefilled', 'Source', 'Show on map?'];
 
 // Visiting the web app address shows which version is live (handy after a new deployment).
 // Add ?test=linkedin-email to the address to send yourself a sample LinkedIn email (at most once every 2 minutes).
@@ -37,7 +37,7 @@ function doGet(e) {
     emailFeed({ place: 'Chicago, IL', duration: '3–5 years', industry: 'Tech & software', map: 'career', source: 'GitHub' }, 'This is a test comment. There are so many tech jobs here!', true);
     return ContentService.createTextOutput('test email sent to ' + FEEDBACK_TO);
   }
-  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map (Nov 30 2026)');
+  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map + comment type (Nov 30 2026)');
 }
 
 function doPost(e) {
@@ -262,7 +262,7 @@ function removeContact(ss, d) {
 
 
 // ---------- Feed the Map: comments about a city or state → their own Sheet + an email ----------
-// The site sends: place, state, duration, industry, comment, map, prefilled, source.
+// The site sends: place, state, duration, industry, comment, commentType, map, prefilled, source.
 // "Show on map?" is left blank for you: comments aren't shown on the site yet, so this is where you can approve them.
 function saveFeed(d) {
   const comment = clean(d.comment || String(d.text || '').replace(/^\[[^\]]*\]\s*/, ''));
@@ -280,6 +280,7 @@ function saveFeed(d) {
     if (h.includes('city') || h.includes('place') || h.includes('about')) return clean(d.place);
     if (h.includes('long') || h.includes('there') || h.includes('duration')) return clean(d.duration);
     if (h.includes('industr')) return clean(d.industry);
+    if (h.includes('type')) return clean(d.commentType);   // "Comment type": checked before "comment"
     if (h.includes('comment')) return comment;
     if (h.includes('map') && !h.includes('show')) return d.map === 'career' ? 'Career' : 'Love';
     if (h.includes('prefill')) return clean(d.prefilled);
@@ -298,6 +299,7 @@ function emailFeed(d, comment, isTest) {
     'About: ' + (clean(d.place) || '(not given)'),
     'Time there: ' + (clean(d.duration) || '(not given)'),
     'Industry: ' + (clean(d.industry) || '(not given)'),
+    'Comment type: ' + (clean(d.commentType) || '(not chosen)'),
     '',
     'Comment:',
     comment,

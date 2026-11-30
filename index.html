@@ -1067,7 +1067,7 @@
   @media (max-width:899px){ #ftmForm.step2 .ftm-side{display:none} }
   @media (max-width:560px){ .ftm .qz-card{padding:22px 10px 20px 22px} }
   /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
-  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-gutter:stable}
+  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 0 0;scrollbar-gutter:stable}
   /* Firefox: standard properties. Chrome/Safari use the rounded ::-webkit-scrollbar styles below */
   @supports not selector(::-webkit-scrollbar){ .ftm-scroll{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
   .ftm-scroll::-webkit-scrollbar-button{display:none;height:0}
@@ -1080,12 +1080,26 @@
     #ftmForm:not([hidden]){display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:start}
     .ftm-side{position:sticky;top:0}
     .ftm-main .ftm-q:first-child{margin-top:4px}
-    .ftm .ftm-main .qz-textarea{min-height:104px}
+    .ftm .ftm-main .qz-textarea{min-height:110px;height:110px;resize:none;padding-bottom:22px}
+    /* the character count sits inside the comment box, bottom right */
+    .ftm .ftm-main .count{position:relative;height:0;margin:0 14px 0 0;transform:translateY(-29px);pointer-events:none;line-height:1.2}
+    .ftm .ftm-main .ftm-q.ftm-q-sub{margin:8px 0 6px}
+    .ftm .ftm-main .qz-actions{margin-top:16px}
+    .ftm .ftm-hero{margin-bottom:18px}
+    .ftm .ftm-side .ftm-filled{margin:6px 0 0}
+    .ftm .qz-card #ftmTitle{margin-bottom:6px}
     .ftm .ftm-main .ftm-filled{margin:0 0 6px}
     .ftm .ftm-main .ftm-step .ftm-q:first-child{margin-top:4px}
   }
   .ftm .ask-meta i{background:var(--coral)}
   .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
+  .ftm-say{align-self:center;margin:0 0 30px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .ftm-say .ftm-bubble{margin:0}
+  .ftm .ftm-anon{margin:0 0 0 4px;font:700 13px/1.35 var(--sans);color:var(--text)}
+  .ftm-heart{width:1.05em;height:1.05em;fill:var(--cobalt);vertical-align:-.17em;margin-left:.1em}
+  [data-theme="dark"] .ftm-heart{fill:var(--chartreuse)}
+  .ftm .ftm-q-sub{margin-top:4px}
+  .ftm .ftm-q .opt{font:500 13px/1 var(--sans);color:var(--text-subtle);letter-spacing:0}
   /* the SVG has room around her; negative margins trim it so she's drawn 172px tall */
   .ftm-monie{width:240px;height:220px;flex:0 0 auto;margin:-30px -38px -22px -51px}
   [data-theme="dark"] .ftm-monie{filter:drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper)) drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper)) drop-shadow(4px 4px 0 var(--cobalt))}
@@ -1537,16 +1551,15 @@
     <section id="ftmForm">
       <div class="ftm-side">
       <div class="ftm-hero">
-        <img class="ftm-monie" src="images/monie-work/fin.svg" alt="Monie the fox kitty in a suit and tie, holding a briefcase" width="240" height="220">
-        <p class="ftm-bubble" aria-hidden="true">you got the tea?</p>
+        <img class="ftm-monie" src="images/monie-work/tea.svg" alt="Monie the fox kitty in a suit, grinning with a steaming mug of tea" width="240" height="220">
+        <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">you got the tea?</p><p class="ftm-anon">Anonymous: no names or emails needed.</p></div>
       </div>
       <h2 id="ftmTitle">Feed the map!</h2>
-      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support &lt;3.</p>
-      <p class="qz-hint ftm-anon">Anonymous: no names or emails needed.</p>
+      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support <svg class="ftm-heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg></p>
+      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you told us. Edit anything.</p>
       </div>
       <div class="ftm-main">
       <div class="ftm-step" id="ftmStep1">
-      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you already told us. Change anything you like.</p>
       <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?</label>
       <div class="combo" id="ftmPlaceCombo" data-mode="single">
         <div class="combo-field">
@@ -1558,6 +1571,14 @@
       <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and refrain from negativity.</small></label>
       <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: There are so many tech jobs here! It's competitive but networking here is great. And roles seem to pay slightly more than other cities."></textarea>
       <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
+      <label class="ftm-q ftm-q-sub" for="ftmType">Comment type <span class="opt">(optional)</span></label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmType">
+        <option value="">Choose a type…</option>
+        <option value="Dating / finding love">Comment about dating/finding love here</option>
+        <option value="Job market">Comment about the job market here</option>
+        <option value="Raising a family">Comment about raising a family here</option>
+        <option value="Being new here">Comment about being new here</option>
+      </select></div>
       </div>
       <div class="ftm-step" id="ftmStep2" hidden>
       <label class="ftm-q" for="ftmLong" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</label>
@@ -3503,7 +3524,7 @@ function ftmKnown(){
 }
 function resetFtm(){
   const k = ftmKnown(); F.place = null; F.long = ""; F.prefilled = [];
-  ftmPlace.input.value = ""; ftmText.value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
+  ftmPlace.input.value = ""; ftmText.value = ""; document.getElementById("ftmType").value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
   if (k.home) {
     const c = CITIES.find(x => x.label.toLowerCase() === k.home.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === k.home.toLowerCase());
     F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: k.home, st: "" };
@@ -3540,7 +3561,7 @@ ftmSend.addEventListener("click", () => {
   const payload = {
     type: "comment", placeType: "feed", topic: "feed the map", map: MODE, page: location.hash || "#map", source: SITE_SOURCE,
     place: F.place.label, state: F.place.st, placeKind: F.place.type, duration: F.long, industry, comment,
-    prefilled: F.prefilled.join(", "),
+    prefilled: F.prefilled.join(", "), commentType: document.getElementById("ftmType").value,
     text: `[${F.long} · ${industry}] ${comment}`   // what an older script saves in the Comments tab
   };
   try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
