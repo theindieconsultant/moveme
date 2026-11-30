@@ -1067,7 +1067,7 @@
   @media (max-width:899px){ #ftmForm.step2 .ftm-side{display:none} }
   @media (max-width:560px){ .ftm .qz-card{padding:22px 10px 20px 22px} }
   /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
-  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 0 0;scrollbar-gutter:stable}
+  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 0 0;scrollbar-gutter:stable}
   /* Firefox: standard properties. Chrome/Safari use the rounded ::-webkit-scrollbar styles below */
   @supports not selector(::-webkit-scrollbar){ .ftm-scroll{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
   .ftm-scroll::-webkit-scrollbar-button{display:none;height:0}
@@ -1138,6 +1138,26 @@
   .ftm-info:hover .ftm-tip,.ftm-info-btn:focus-visible + .ftm-tip{opacity:1;transform:translate(-50%,0)}
   /* thank-you screen: the peace-sign Monie hops in, the bubble pops */
   .ftm-done{max-width:560px;margin:0 auto;padding:8px 0 4px;text-align:center}
+  @media (min-width:900px){
+    .ftm-done.copying{max-width:none;display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:center;text-align:left;padding-top:0}
+    .ftm-done.copying .ftm-done-hero{justify-content:flex-start;margin-bottom:24px}
+    .ftm-done.copying #ftmDoneText{font-size:15px}
+  }
+  .ftm .req{color:#D9481C;margin-left:3px;font-weight:700}
+  [data-theme="dark"] .ftm .req{color:var(--coral)}
+  .ftm-copy{text-align:left;margin-top:6px}
+  .ftm-copy[hidden],.ftm-copied[hidden],#ftmDoneActions[hidden]{display:none}
+  .ftm .ftm-copy .ftm-q{margin:0 0 6px}
+  .ftm .ftm-copy .ftm-input{margin:0}
+  .ftm .ftm-copy-note{font-size:13px;line-height:1.45;color:var(--text-subtle);margin:8px 0 12px}
+  .ftm-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;color:var(--text)}
+  .ftm-check em{font-style:normal;color:var(--text-subtle)}
+  .ftm-check input{position:absolute;opacity:0;width:1px;height:1px}
+  .ftm-check .box{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:6px;border:2px solid var(--border);background:var(--surface);display:grid;place-items:center}
+  .ftm-check input:checked + .box{background:var(--cobalt);border-color:var(--cobalt)}
+  .ftm-check input:checked + .box::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .ftm-check input:focus-visible + .box{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm-copy #ftmCopyHint:empty{display:none}
   .ftm-done-hero{justify-content:center;margin:0 0 34px}
   .ftm-done .ftm-say{margin-bottom:60px}
   .ftm-done .qz-actions{justify-content:center}
@@ -1579,16 +1599,16 @@
       </div>
       <div class="ftm-main">
       <div class="ftm-step" id="ftmStep1">
-      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?<span class="ftm-info" id="ftmFilled" hidden><button class="ftm-info-btn" type="button" aria-label="About the filled-in answers" aria-describedby="ftmFilledTip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg></button><span class="ftm-tip" role="tooltip" id="ftmFilledTip">We filled in what you told us. Edit anything.</span></span></label>
+      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?<span class="req" aria-hidden="true">*</span><span class="ftm-info" id="ftmFilled" hidden><button class="ftm-info-btn" type="button" aria-label="About the filled-in answers" aria-describedby="ftmFilledTip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg></button><span class="ftm-tip" role="tooltip" id="ftmFilledTip">We filled in what you told us. Edit anything.</span></span></label>
       <div class="combo" id="ftmPlaceCombo" data-mode="single">
         <div class="combo-field">
-          <span class="combo-input-wrap"><span class="combo-ghost" aria-hidden="true"></span><input class="combo-input" id="ftmPlaceInput" type="text" role="combobox" aria-expanded="false" aria-controls="ftmPlaceList" aria-autocomplete="both" aria-labelledby="ftmPlaceLabel" placeholder="Start typing a city or state…" autocomplete="off" spellcheck="false"></span>
+          <span class="combo-input-wrap"><span class="combo-ghost" aria-hidden="true"></span><input class="combo-input" id="ftmPlaceInput" type="text" aria-required="true" role="combobox" aria-expanded="false" aria-controls="ftmPlaceList" aria-autocomplete="both" aria-labelledby="ftmPlaceLabel" placeholder="Start typing a city or state…" autocomplete="off" spellcheck="false"></span>
         </div>
         <ul class="combo-list" id="ftmPlaceList" role="listbox" hidden></ul>
       </div>
 
-      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></label>
-      <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
+      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<span class="req" aria-hidden="true">*</span><small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></label>
+      <textarea class="qz-textarea" id="ftmText" maxlength="1000" aria-required="true" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
       <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
       <label class="ftm-q ftm-q-sub" for="ftmType">Comment type <span class="opt">(optional)</span></label>
       <div class="ftm-select-wrap"><select class="ftm-select" id="ftmType">
@@ -1600,8 +1620,8 @@
       </select></div>
       </div>
       <div class="ftm-step" id="ftmStep2" hidden>
-      <label class="ftm-q" for="ftmLong" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</label>
-      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmLong">
+      <label class="ftm-q" for="ftmLong" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?<span class="req" aria-hidden="true">*</span></label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmLong" aria-required="true">
         <option value="">Choose how long…</option>
         <option value="Less than 1 year">Less than 1 year</option>
         <option value="1–2 years">1–2 years</option>
@@ -1610,8 +1630,8 @@
         <option value="10+ years">10+ years</option>
       </select></div>
 
-      <p class="ftm-q" id="ftmIndLabel"><span class="n" aria-hidden="true">4</span>What industry were you working in?</p>
-      <div class="ftm-ind-box"><div class="zpick ipick ftm-ipick" id="ftmIndPick" role="radiogroup" aria-labelledby="ftmIndLabel"></div></div>
+      <p class="ftm-q" id="ftmIndLabel"><span class="n" aria-hidden="true">4</span>What industry were you working in?<span class="req" aria-hidden="true">*</span></p>
+      <div class="ftm-ind-box"><div class="zpick ipick ftm-ipick" id="ftmIndPick" role="radiogroup" aria-required="true" aria-labelledby="ftmIndLabel"></div></div>
       <label class="sr-only" for="ftmIndOther">Your industry</label>
       <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
       </div>
@@ -1626,14 +1646,30 @@
       </div>
     </section>
     <section id="ftmDone" hidden>
-      <div class="ftm-done">
+      <div class="ftm-done" id="ftmDoneWrap">
+      <div class="ftm-done-side">
       <div class="ftm-hero ftm-done-hero">
         <img class="ftm-monie ftm-peace" src="images/monie-work/peace.svg" alt="Monie the fox kitty in a suit, grinning and throwing up a peace sign" width="240" height="220">
         <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">thanks for the tea!</p></div>
       </div>
       <h2 class="sr-only" tabindex="-1" id="ftmDoneTitle">thanks for the tea!</h2>
       <p id="ftmDoneText">Your comment is in. Every one makes the map a little smarter for the next person thinking about a move.</p>
-      <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmAgain">Add another</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      </div>
+      <div class="ftm-done-main">
+      <div class="qz-actions" id="ftmDoneActions"><button class="btn btn-ghost" type="button" id="ftmCopyOpen">Email me a copy</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      <form class="ftm-copy" id="ftmCopy" hidden novalidate>
+        <label class="ftm-q" for="ftmEmail">Your email</label>
+        <input class="ftm-input" id="ftmEmail" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" aria-describedby="ftmCopyNote">
+        <p class="ftm-copy-note" id="ftmCopyNote">We'll use your email one time, to send you a copy of this comment. It won't be kept, sold, used for anything else or signed up for anything beyond this commenting feature.</p>
+        <label class="ftm-check"><input type="checkbox" id="ftmOptIn"><span class="box" aria-hidden="true"></span><span>Heatherlee may email me in the future to say thanks, ask for more feedback or invite me to paid research. <em>(Optional. If you check this, your email is saved for that.)</em></span></label>
+        <p class="qz-hint" id="ftmCopyHint" aria-live="polite"></p>
+        <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmCopyCancel">Back</button><button class="btn btn-primary" type="submit" id="ftmCopySend">Send my copy <span class="arr" aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="ftm-copied" id="ftmCopied" hidden>
+        <p id="ftmCopiedText">Sent! Check your inbox in a minute or two.</p>
+        <div class="qz-actions"><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      </div>
+      </div>
       </div>
     </section>
     </div>
@@ -3515,7 +3551,7 @@ ftmText.addEventListener("input", () => { document.getElementById("ftmCount").te
 const ftmIndustry = () => ftmInd.value === "Other" ? (ftmIndOther.value.trim() || "Other") : ftmInd.value;
 function ftmMissing(step){
   const m = [];
-  if (step !== 2) { if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 10) m.push("a comment (10+ characters)"); }
+  if (step !== 2) { if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 3) m.push("a comment"); }
   if (step !== 1) { if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry"); }
   return m;
 }
@@ -3571,7 +3607,30 @@ function openFtm(from){
   setTimeout(() => (F.place ? ftmText : ftmPlace.input).focus({ preventScroll: true }), 60);
 }
 document.getElementById("feedBtn").addEventListener("click", e => openFtm(e.currentTarget));
-document.getElementById("ftmAgain").addEventListener("click", () => openFtm(null));
+// thank-you screen: "Email me a copy". The email goes to the Sheet's script once, to send the copy; it is only
+// saved there if the visitor ticks the optional "Heatherlee may email me" box.
+const ftmCopy = document.getElementById("ftmCopy"), ftmEmail = document.getElementById("ftmEmail"), ftmOptIn = document.getElementById("ftmOptIn");
+function ftmCopyView(v){   // "buttons" | "form" | "sent"
+  document.getElementById("ftmDoneActions").hidden = v !== "buttons";
+  ftmCopy.hidden = v !== "form"; document.getElementById("ftmCopied").hidden = v !== "sent";
+  document.getElementById("ftmDoneWrap").classList.toggle("copying", v === "form");
+}
+document.getElementById("ftmCopyOpen").addEventListener("click", () => {
+  ftmEmail.value = ""; ftmOptIn.checked = false; document.getElementById("ftmCopyHint").textContent = "";
+  ftmCopyView("form"); setTimeout(() => ftmEmail.focus(), 40);
+});
+document.getElementById("ftmCopyCancel").addEventListener("click", () => { ftmCopyView("buttons"); document.getElementById("ftmCopyOpen").focus(); });
+ftmCopy.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = ftmEmail.value.trim(), last = window.__ftmLast;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { document.getElementById("ftmCopyHint").textContent = "Please enter a valid email address."; ftmEmail.focus(); return; }
+  if (!last) return;
+  const payload = { type: "feed-copy", email, optIn: ftmOptIn.checked, source: SITE_SOURCE, map: last.map,
+    place: last.place, duration: last.duration, industry: last.industry, commentType: last.commentType || "", comment: last.comment };
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (err) {}
+  document.getElementById("ftmCopiedText").textContent = `Sent to ${email}! Check your inbox in a minute or two${ftmOptIn.checked ? ". Thanks for letting Heatherlee stay in touch." : "."}`;
+  ftmCopyView("sent"); setTimeout(() => document.querySelector("#ftmCopied .btn").focus(), 40);
+});
 ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects and inputs too)
   if (e.key !== "Tab") return;
   const f = [...ftmM.querySelectorAll("button, select, input, textarea")].filter(x => !x.closest("[hidden]") && !x.hidden && x.tabIndex !== -1 && x.offsetParent), a = f[0], z = f[f.length - 1];
@@ -3594,7 +3653,7 @@ ftmSend.addEventListener("click", () => {
   document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmDoneText").textContent = `Your comment about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
   document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
-  document.getElementById("ftmStepLabel").textContent = "";
+  document.getElementById("ftmStepLabel").textContent = ""; ftmCopyView("buttons");
   setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
 });
 </script>

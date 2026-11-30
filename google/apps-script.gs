@@ -7,6 +7,8 @@
 //                  (finished chats also save their answers to "Responses", with Via = Chat)
 // LinkedIn links → "Contacts" tab, kept apart from the anonymous answers and chats, + an email to Heatherlee
 // Feed the Map   → its own Sheet (FEED_SHEET_ID), one row per comment, + an email to Heatherlee for each one
+// Copy requests  → emails the visitor a copy of their comment; their address is only saved ("Opt-ins" tab of the
+//                  Feed the Map Sheet) if they ticked "Heatherlee may email me"
 // Columns are matched by their heading text, so you can reorder or add columns safely.
 // Every tab gets a "Source" column (added automatically if missing) saying which copy of the site
 // sent the row: "GitHub", "Lovable", "Claude preview", or the site's web address.
@@ -37,7 +39,7 @@ function doGet(e) {
     emailFeed({ place: 'Chicago, IL', duration: '3–5 years', industry: 'Tech & software', map: 'career', source: 'GitHub' }, 'This is a test comment. There are so many tech jobs here!', true);
     return ContentService.createTextOutput('test email sent to ' + FEEDBACK_TO);
   }
-  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map + comment type (Nov 30 2026)');
+  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map + comment type + copies (Nov 30 2026)');
 }
 
 function doPost(e) {
@@ -47,6 +49,7 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     const ss = SpreadsheetApp.openById(SHEET_ID);   // always this exact Sheet
     if (d.type === 'feedback' || d.placeType === 'feedback') return saveFeedback(ss, d);
+    if (d.type === 'feed-copy') return sendFeedCopy(d);
     if (d.type === 'feed' || d.placeType === 'feed') return saveFeed(d);   // before saveNote: the site sends these as comments
     if (d.type === 'question' || d.type === 'comment') return saveNote(ss, d);
     if (d.type === 'chat') return saveChat(ss, d);
@@ -310,4 +313,50 @@ function emailFeed(d, comment, isTest) {
   ].join('\n');
   try { MailApp.sendEmail({ to: FEEDBACK_TO, subject: (isTest ? '[Test] ' : '') + FEED_SUBJECT + ': ' + (clean(d.place) || 'somewhere'), body: body }); }
   catch (err) { console.error('Feed the Map email failed: ' + err); }
+}
+
+// ---------- Feed the Map: "Email me a copy" on the thank-you screen ----------
+// Sends the visitor their own comment. The address is NOT written anywhere unless d.optIn is true.
+// Limits stop the form being used to send lots of mail: 3 copies per address per day, 60 in total per day.
+function sendFeedCopy(d) {
+  const email = String(d.email || '').trim().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return ContentService.createTextOutput('bad email');
+  const comment = String(d.comment || '').slice(0, 1000).trim();
+  if (comment.length < 3) return ContentService.createTextOutput('empty');
+  const cache = CacheService.getScriptCache();
+  const day = Utilities.formatDate(new Date(), 'UTC', 'yyyyMMdd');
+  const keyAll = 'copies-' + day, keyOne = 'copy-' + day + '-' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email.toLowerCase()));
+  const nAll = +(cache.get(keyAll) || 0), nOne = +(cache.get(keyOne) || 0);
+  if (nAll >= 60 || nOne >= 3) return ContentService.createTextOutput('limit');
+  cache.put(keyAll, String(nAll + 1), 21600); cache.put(keyOne, String(nOne + 1), 21600);
+
+  const plain = v => String(v == null ? '' : v).slice(0, 200).trim();
+  const body = [
+    'Thanks for the tea!',
+    '',
+    'Here is the comment you added to the Move ♥ Me map:',
+    '',
+    'About: ' + (plain(d.place) || '(not given)'),
+    'Time there: ' + (plain(d.duration) || '(not given)'),
+    'Industry: ' + (plain(d.industry) || '(not given)'),
+    'Comment type: ' + (plain(d.commentType) || '(not chosen)'),
+    '',
+    comment,
+    '',
+    '—',
+    d.optIn
+      ? 'You said Heatherlee may email you in the future to say thanks, ask for more feedback or invite you to paid research. Reply to this email any time to change your mind.'
+      : 'Your email was used only to send you this copy. It has not been saved or signed up for anything.',
+    '',
+    'Move ♥ Me: https://theindieconsultant.github.io/moveme/'
+  ].join('\n');
+  try { MailApp.sendEmail({ to: email, subject: 'Your Move ♥ Me comment' + (plain(d.place) ? ' about ' + plain(d.place) : ''), name: 'Move ♥ Me', body: body }); }
+  catch (err) { console.error('Copy email failed'); return ContentService.createTextOutput('email failed'); }
+
+  if (d.optIn === true) {   // only now is the address kept
+    const sheet = SpreadsheetApp.openById(FEED_SHEET_ID).getSheetByName('Opt-ins') || SpreadsheetApp.openById(FEED_SHEET_ID).insertSheet('Opt-ins');
+    if (sheet.getLastRow() === 0) { sheet.appendRow(['Timestamp', 'Email', 'Commented about', 'Industry', 'Source']); sheet.setFrozenRows(1); sheet.getRange(1, 1, 1, 5).setFontWeight('bold'); }
+    sheet.appendRow([new Date(), clean(email), clean(d.place), clean(d.industry), sourceOf(d)]);
+  }
+  return ContentService.createTextOutput('ok');
 }
