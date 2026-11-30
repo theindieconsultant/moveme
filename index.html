@@ -1051,6 +1051,19 @@
   .ftm-step-label{letter-spacing:.12em}
   .ftm-step[hidden]{display:none}
   .ftm .qz-actions .btn[hidden]{display:none}
+  /* question 4: the quiz's industry cards, one pick, in a short scroll box with a small lime scrollbar */
+  .ftm-ind-box{max-height:212px;overflow-y:auto;overscroll-behavior:contain;padding:3px 8px 6px 2px;margin-right:-2px;border-radius:14px}
+  @supports not selector(::-webkit-scrollbar){ .ftm-ind-box{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
+  .ftm-ind-box::-webkit-scrollbar{width:8px}
+  .ftm-ind-box::-webkit-scrollbar-button{display:none;height:0}
+  .ftm-ind-box::-webkit-scrollbar-track{background:#D4F25A;border-radius:999px;margin:4px 0}
+  .ftm-ind-box::-webkit-scrollbar-thumb{background:#8DAE1E;border-radius:999px;border:2px solid #D4F25A}
+  .ftm-ipick .zopt .cb{border-radius:50%}
+  .ftm-ipick .zopt[aria-checked="true"]{border:2px solid var(--border);background:var(--accent-soft);box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+  .ftm-ipick .zopt[aria-checked="true"] .cb{background:var(--cobalt);border-color:var(--cobalt)}
+  .ftm-ipick .zopt[aria-checked="true"] .cb::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+  .ftm-ipick .zopt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (max-width:560px){ .ftm-ind-box{max-height:250px} }
   @media (max-width:899px){ #ftmForm.step2 .ftm-side{display:none} }
   @media (max-width:560px){ .ftm .qz-card{padding:22px 10px 20px 22px} }
   /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
@@ -1088,11 +1101,6 @@
   .ftm .ftm-q .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--cobalt);color:#fff;font:700 13px/1 var(--sans);vertical-align:1px}
   .ftm .ftm-q small{display:block;margin:6px 0 0 32px;font:400 13px/1.45 var(--sans);color:var(--text-subtle);letter-spacing:0}
   .ftm .combo-input{width:100%}
-  .ftm-pills{display:flex;flex-wrap:wrap;gap:7px}
-  .ftm-pill{cursor:pointer;font:700 14px/1 var(--sans);color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:999px;padding:10px 13px;transition:transform .12s, background .12s}
-  .ftm-pill:hover{transform:translateY(-1px)}
-  .ftm-pill[aria-checked="true"]{background:var(--coral);color:var(--ink);box-shadow:2px 2px 0 var(--shadow)}
-  .ftm-pill:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   .ftm-select-wrap{position:relative}
   .ftm-select-wrap::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--text);border-bottom:2.5px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}
   .ftm-select,.ftm-input{width:100%;font:500 16px/1.3 var(--sans);color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:12px 14px}
@@ -1105,7 +1113,7 @@
   .ftm-filled{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 12px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--cobalt);font-size:13px;color:var(--text-muted)}
   [data-theme="dark"] .ftm-filled{border-color:var(--chartreuse)}
   .ftm-filled[hidden]{display:none}
-  @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} .ftm-pill{font-size:13px;padding:9px 11px} }
+  @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} }
 </style>
 <style>
   /* ===== Stained-glass exploration ===== */
@@ -1552,17 +1560,18 @@
       <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
       </div>
       <div class="ftm-step" id="ftmStep2" hidden>
-      <p class="ftm-q" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</p>
-      <div class="ftm-pills" role="radiogroup" aria-labelledby="ftmLongLabel" id="ftmLong">
-        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="Less than 1 year">less than 1 year</button>
-        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="1–2 years">1–2 years</button>
-        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="3–5 years">3–5 years</button>
-        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="6–10 years">6–10 years</button>
-        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="10+ years">10+ years</button>
-      </div>
+      <label class="ftm-q" for="ftmLong" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmLong">
+        <option value="">Choose how long…</option>
+        <option value="Less than 1 year">Less than 1 year</option>
+        <option value="1–2 years">1–2 years</option>
+        <option value="3–5 years">3–5 years</option>
+        <option value="6–10 years">6–10 years</option>
+        <option value="10+ years">10+ years</option>
+      </select></div>
 
-      <label class="ftm-q" for="ftmInd"><span class="n" aria-hidden="true">4</span>What industry were you working in?</label>
-      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmInd"><option value="">Choose an industry…</option></select></div>
+      <p class="ftm-q" id="ftmIndLabel"><span class="n" aria-hidden="true">4</span>What industry were you working in?</p>
+      <div class="ftm-ind-box"><div class="zpick ipick ftm-ipick" id="ftmIndPick" role="radiogroup" aria-labelledby="ftmIndLabel"></div></div>
       <label class="sr-only" for="ftmIndOther">Your industry</label>
       <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
       </div>
@@ -3401,10 +3410,35 @@ btn.addEventListener("click", () => {
 // Sent as a "comment" with placeType "feed", so even an older Apps Script saves it (Comments tab);
 // the current script spots placeType "feed", saves it to the Feed the Map Sheet and emails Heatherlee.
 const ftmM = document.getElementById("ftmModal"), ftm = popup(ftmM);
-const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmInd = document.getElementById("ftmInd"), ftmIndOther = document.getElementById("ftmIndOther");
+const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmIndPick = document.getElementById("ftmIndPick"), ftmIndOther = document.getElementById("ftmIndOther");
 const F = { place: null, long: "", prefilled: [], step: 1 };
 const ftmNext = document.getElementById("ftmNext"), ftmBack = document.getElementById("ftmBack"), ftmCancel = document.getElementById("ftmCancel");
-ftmInd.insertAdjacentHTML("beforeend", INDUSTRIES.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
+// question 4 is a grid of the quiz's industry cards; ftmInd keeps a select-like .value for the rest of the code
+ftmIndPick.innerHTML = INDUSTRIES.map(([n, ic]) =>
+  `<button class="zopt" type="button" role="radio" aria-checked="false" tabindex="-1" data-ind="${esc(n)}"><span class="cb" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-${ic}"/></svg><b>${esc(n)}</b></button>`).join("");
+let ftmIndVal = "";
+const ftmInd = {
+  get value(){ return ftmIndVal; },
+  set value(v){
+    ftmIndVal = v || "";
+    const bs = [...ftmIndPick.querySelectorAll(".zopt")];
+    bs.forEach(b => b.setAttribute("aria-checked", String(b.dataset.ind === ftmIndVal)));
+    bs.forEach((b, i) => b.tabIndex = (ftmIndVal ? b.dataset.ind === ftmIndVal : i === 0) ? 0 : -1);
+  }
+};
+ftmInd.value = "";
+function ftmPickInd(b, focus){
+  ftmInd.value = b.dataset.ind; if (focus) b.focus();
+  ftmIndOther.hidden = ftmInd.value !== "Other"; if (!ftmIndOther.hidden && !focus) ftmIndOther.focus();
+  syncFtm();
+}
+ftmIndPick.addEventListener("click", e => { const b = e.target.closest(".zopt"); if (b) ftmPickInd(b, false); });
+ftmIndPick.addEventListener("keydown", e => {   // arrow keys move through the cards, like any radio group (4 per row)
+  const bs = [...ftmIndPick.querySelectorAll(".zopt")], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const cols = getComputedStyle(ftmIndPick).gridTemplateColumns.split(" ").length;
+  const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (!d) return;
+  e.preventDefault(); ftmPickInd(bs[Math.max(0, Math.min(bs.length - 1, i + d))], true);
+});
 const ftmPlace = makeCombo(document.getElementById("ftmPlaceCombo"), {
   multi: false,
   source(q){
@@ -3428,14 +3462,8 @@ ftmPlace.input.addEventListener("blur", e => {   // typed but not picked: match 
   e.target.value = F.place.label; syncFtm();
 });
 const ftmLong = document.getElementById("ftmLong");
-ftmLong.addEventListener("click", e => { const b = e.target.closest(".ftm-pill"); if (!b) return; F.long = b.dataset.v; paintLong(); syncFtm(); });
-ftmLong.addEventListener("keydown", e => {   // arrow keys move through the choices, like any radio group
-  const bs = [...ftmLong.querySelectorAll(".ftm-pill")], i = bs.indexOf(document.activeElement); if (i < 0) return;
-  const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return;
-  e.preventDefault(); const b = bs[(i + d + bs.length) % bs.length]; F.long = b.dataset.v; paintLong(); b.focus(); syncFtm();
-});
-function paintLong(){ ftmLong.querySelectorAll(".ftm-pill").forEach((b, i) => { const on = b.dataset.v === F.long; b.setAttribute("aria-checked", String(on)); b.tabIndex = on || (!F.long && i === 0) ? 0 : -1; }); }
-ftmInd.addEventListener("change", () => { ftmIndOther.hidden = ftmInd.value !== "Other"; if (!ftmIndOther.hidden) ftmIndOther.focus(); syncFtm(); });
+ftmLong.addEventListener("change", () => { F.long = ftmLong.value; syncFtm(); });
+function paintLong(){ ftmLong.value = F.long; }
 ftmIndOther.addEventListener("input", syncFtm);
 ftmText.addEventListener("input", () => { document.getElementById("ftmCount").textContent = `${ftmText.value.length} / 1000`; syncFtm(); });
 const ftmIndustry = () => ftmInd.value === "Other" ? (ftmIndOther.value.trim() || "Other") : ftmInd.value;
@@ -3457,7 +3485,8 @@ function ftmShowStep(n, focus = true){
   document.getElementById("ftmStepLabel").textContent = ` · step ${n} of 2`;
   document.getElementById("ftmHint").textContent = "";
   document.querySelector("#ftmModal .ftm-scroll").scrollTop = 0;
-  if (focus) setTimeout(() => (n === 2 ? (ftmLong.querySelector('.ftm-pill[tabindex="0"]')) : (F.place ? ftmText : ftmPlace.input)).focus({ preventScroll: true }), 40);
+  if (n === 2) { const on = ftmIndPick.querySelector('[aria-checked="true"]'), box = ftmIndPick.parentElement; box.scrollTop = on ? Math.max(0, on.offsetTop - box.offsetTop - 8) : 0; }
+  if (focus) setTimeout(() => (n === 2 ? ftmLong : (F.place ? ftmText : ftmPlace.input)).focus({ preventScroll: true }), 40);
 }
 ftmNext.addEventListener("click", () => {
   const m = ftmMissing(1);
@@ -3499,7 +3528,7 @@ document.getElementById("feedBtn").addEventListener("click", e => openFtm(e.curr
 document.getElementById("ftmAgain").addEventListener("click", () => openFtm(null));
 ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects and inputs too)
   if (e.key !== "Tab") return;
-  const f = [...ftmM.querySelectorAll("button, select, input, textarea")].filter(x => !x.closest("[hidden]") && !x.hidden && x.tabIndex !== -1), a = f[0], z = f[f.length - 1];
+  const f = [...ftmM.querySelectorAll("button, select, input, textarea")].filter(x => !x.closest("[hidden]") && !x.hidden && x.tabIndex !== -1 && x.offsetParent), a = f[0], z = f[f.length - 1];
   if (e.shiftKey && document.activeElement === a) { e.preventDefault(); e.stopImmediatePropagation(); z.focus(); }
   else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
 }, true);
