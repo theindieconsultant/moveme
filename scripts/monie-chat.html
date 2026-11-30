@@ -1003,6 +1003,8 @@
   .map .st.c4:hover .fill,.map .st.c4.on .fill{fill:url(#mmg-4h)}
   /* the facets carry the hover now, so the graffiti overlay stays off */
   .map .grf{display:none}
+  /* city popup state outline uses the same glass as the map */
+  .cm-shape.c0 .s-fill{fill:url(#mmg-0)} .cm-shape.c1 .s-fill{fill:url(#mmg-1)} .cm-shape.c2 .s-fill{fill:url(#mmg-2)} .cm-shape.c3 .s-fill{fill:url(#mmg-3)} .cm-shape.c4 .s-fill{fill:url(#mmg-4)}
   /* age cards */
   .age-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
   .age-opt{font:600 16px/1 var(--display);padding:16px 6px;border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;
@@ -3838,8 +3840,29 @@ load();
     });
   }
 
-  buildMap(); buildIcons(); glassify();
-  new MutationObserver(() => { buildMap(); document.querySelectorAll(".stk .art").forEach(a => delete a.dataset.glassBg); glassify(); })
+  // quiz cards (choices, ages, signs, industries) and their icons: facets in whatever color the card is right now
+  const uriCache = {};
+  function glassCard(el, i){
+    const bg = getComputedStyle(el).backgroundColor;
+    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { el.style.backgroundImage = ""; return; }
+    if (el.dataset.glassBg === bg) return;
+    el.style.backgroundImage = uriCache[bg] || (uriCache[bg] = tileURI(bg, 700 + Object.keys(uriCache).length * 11));
+    el.style.backgroundSize = "120px 120px"; el.style.backgroundPosition = `${(i * 37) % 120}px ${(i * 53) % 120}px`; el.dataset.glassBg = bg;
+  }
+  const CARDS = ".qz-choice, .age-opt, .zopt";
+  function glassQuiz(){
+    const qz = document.getElementById("quiz"); if (!qz) return;
+    qz.querySelectorAll(CARDS).forEach(glassCard);
+    qz.querySelectorAll(".qz-choice svg [fill]").forEach(el => { const name = ICON[(el.getAttribute("fill") || "").toUpperCase()]; if (name) el.setAttribute("fill", `url(#mmi-${name})`); });
+  }
+  // selection / hover change a card's color: refresh just that card a beat later (after its CSS transition)
+  document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#quiz"); if (c) setTimeout(glassQuiz, 30), setTimeout(glassQuiz, 260); }, true);
+  document.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(CARDS); if (c && c.closest("#quiz")) setTimeout(() => glassCard(c, 1), 180); });
+  document.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(CARDS); if (c && c.closest("#quiz")) setTimeout(() => glassCard(c, 1), 180); });
+  new MutationObserver(() => setTimeout(glassQuiz, 30)).observe(document.getElementById("quiz") || document.body, { attributes: true, subtree: true, attributeFilter: ["aria-checked", "aria-pressed", "hidden"] });
+
+  buildMap(); buildIcons(); glassify(); glassQuiz();
+  new MutationObserver(() => { buildMap(); document.querySelectorAll(".stk .art, #quiz [data-glass-bg]").forEach(a => delete a.dataset.glassBg); glassify(); glassQuiz(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(nd => nd.nodeType === 1 && glassify(nd.parentElement || nd))))
     .observe(document.body, { childList: true, subtree: true });
