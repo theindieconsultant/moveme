@@ -6,6 +6,7 @@
 // Monie chats    → "Chats" tab, one row per conversation, updated after every reply
 //                  (finished chats also save their answers to "Responses", with Via = Chat)
 // LinkedIn links → "Contacts" tab, kept apart from the anonymous answers and chats, + an email to Heatherlee
+// Feed the Map   → its own Sheet (FEED_SHEET_ID), one row per comment, + an email to Heatherlee for each one
 // Columns are matched by their heading text, so you can reorder or add columns safely.
 // Every tab gets a "Source" column (added automatically if missing) saying which copy of the site
 // sent the row: "GitHub", "Lovable", "Claude preview", or the site's web address.
@@ -15,6 +16,9 @@ const NOTE_TABS = { question: 'Questions', comment: 'Comments' };
 const FEEDBACK_TO = 'heatherlee.ux@gmail.com';
 const FEEDBACK_SUBJECT = 'Feedback from Move <3 Me Site';
 const LINKEDIN_SUBJECT = 'Someone added their Linkedin to Move <3 Me';
+const FEED_SHEET_ID = '13a8uqI89pNczOfBYcEevS3q3O5M-ewbiOMW8IP5rrkA';   // Moveme-FeedMap-UserGeneratedComments
+const FEED_SUBJECT = 'New Feed the Map comment on Move <3 Me';
+const FEED_HEADS = ['Timestamp', 'City / State', 'State', 'Time there', 'Industry', 'Comment', 'Map', 'Prefilled', 'Source', 'Show on map?'];
 
 // Visiting the web app address shows which version is live (handy after a new deployment).
 // Add ?test=linkedin-email to the address to send yourself a sample LinkedIn email (at most once every 2 minutes).
@@ -26,7 +30,14 @@ function doGet(e) {
     emailContact('https://www.linkedin.com/in/heatherleenguyen/', { from: 'Card', map: 'love', reason: 'love', home: 'Chicago, IL', source: 'GitHub' }, true);
     return ContentService.createTextOutput('test email sent to ' + FEEDBACK_TO);
   }
-  return ContentService.createTextOutput('Move ♥ Me script: chats version + contacts + email + remove (Nov 2026)');
+  if (e && e.parameter && e.parameter.test === 'feed-email') {
+    const cache = CacheService.getScriptCache();
+    if (cache.get('feed-test')) return ContentService.createTextOutput('test email already sent, try again in 2 minutes');
+    cache.put('feed-test', '1', 120);
+    emailFeed({ place: 'Chicago, IL', duration: '3–5 years', industry: 'Tech & software', map: 'career', source: 'GitHub' }, 'This is a test comment. There are so many tech jobs here!', true);
+    return ContentService.createTextOutput('test email sent to ' + FEEDBACK_TO);
+  }
+  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map (Nov 30 2026)');
 }
 
 function doPost(e) {
@@ -36,6 +47,7 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     const ss = SpreadsheetApp.openById(SHEET_ID);   // always this exact Sheet
     if (d.type === 'feedback' || d.placeType === 'feedback') return saveFeedback(ss, d);
+    if (d.type === 'feed' || d.placeType === 'feed') return saveFeed(d);   // before saveNote: the site sends these as comments
     if (d.type === 'question' || d.type === 'comment') return saveNote(ss, d);
     if (d.type === 'chat') return saveChat(ss, d);
     if (d.type === 'contact') return d.remove ? removeContact(ss, d) : saveContact(ss, d);
@@ -246,4 +258,54 @@ function removeContact(ss, d) {
     if (v && v[1].toLowerCase() === want) sheet.deleteRow(i + 2);
   }
   return ContentService.createTextOutput('removed');
+}
+
+
+// ---------- Feed the Map: comments about a city or state → their own Sheet + an email ----------
+// The site sends: place, state, duration, industry, comment, map, prefilled, source.
+// "Show on map?" is left blank for you: comments aren't shown on the site yet, so this is where you can approve them.
+function saveFeed(d) {
+  const comment = clean(d.comment || String(d.text || '').replace(/^\[[^\]]*\]\s*/, ''));
+  if (comment.length < 3) return ContentService.createTextOutput('empty');
+  const fs = SpreadsheetApp.openById(FEED_SHEET_ID);
+  const sheet = fs.getSheetByName('Comments') || fs.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(FEED_HEADS); sheet.setFrozenRows(1); sheet.getRange(1, 1, 1, FEED_HEADS.length).setFontWeight('bold');
+  }
+  ensureSource(sheet);
+  const heads = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h).toLowerCase().trim());
+  sheet.appendRow(heads.map(h => {
+    if (h.startsWith('timestamp') || h === 'date') return new Date();
+    if (h === 'state') return clean(d.state);
+    if (h.includes('city') || h.includes('place') || h.includes('about')) return clean(d.place);
+    if (h.includes('long') || h.includes('there') || h.includes('duration')) return clean(d.duration);
+    if (h.includes('industr')) return clean(d.industry);
+    if (h.includes('comment')) return comment;
+    if (h.includes('map') && !h.includes('show')) return d.map === 'career' ? 'Career' : 'Love';
+    if (h.includes('prefill')) return clean(d.prefilled);
+    if (h.includes('source')) return sourceOf(d);
+    return '';
+  }));
+  emailFeed(d, comment, false);   // saved first, so a failed email never loses the comment
+  return ContentService.createTextOutput('ok');
+}
+
+function emailFeed(d, comment, isTest) {
+  const when = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "EEE, MMM d, yyyy 'at' h:mm a z");
+  const body = [
+    (isTest ? '(This is a test email.)\n\n' : '') + 'Someone fed the map on Move ♥ Me.',
+    '',
+    'About: ' + (clean(d.place) || '(not given)'),
+    'Time there: ' + (clean(d.duration) || '(not given)'),
+    'Industry: ' + (clean(d.industry) || '(not given)'),
+    '',
+    'Comment:',
+    comment,
+    '',
+    '—',
+    'Sent ' + when + ' from ' + sourceOf(d) + ' (' + (d.map === 'career' ? 'Career' : 'Love') + ' map).',
+    'All comments: https://docs.google.com/spreadsheets/d/' + FEED_SHEET_ID + '/edit'
+  ].join('\n');
+  try { MailApp.sendEmail({ to: FEEDBACK_TO, subject: (isTest ? '[Test] ' : '') + FEED_SUBJECT + ': ' + (clean(d.place) || 'somewhere'), body: body }); }
+  catch (err) { console.error('Feed the Map email failed: ' + err); }
 }

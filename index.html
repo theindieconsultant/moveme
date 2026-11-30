@@ -1031,6 +1031,54 @@
   @keyframes danceConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(520deg);opacity:0}}
   @media (max-width:520px){ .dance-bub{max-width:78%} .dance-who{width:76%} }
   @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i,.meet-say{animation:none !important} .qz-meet .dance-who{transform:translateX(-50%)} .dance-who{transform:translateX(-58%)} .dance-who.dance-full{transform:translateX(-60%)} }
+
+  /* ---------- + Feed the Map: header button + popup ---------- */
+  .site-brand{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;min-width:0}
+  .feed-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;font:700 15px/1 var(--sans);color:var(--ink);background:var(--coral);
+    border:2px solid var(--border);border-radius:12px;padding:10px 16px 10px 12px;box-shadow:3px 3px 0 var(--shadow);transition:transform .15s, box-shadow .15s}
+  .feed-btn .plus{font:700 20px/1 var(--display);margin-top:-2px}
+  .feed-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+  .feed-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+  .feed-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  /* phones: logo + Feed the Map on the first line; the menu and "work in progress" share the second */
+  @media (max-width:760px){ .site .site-nav{width:auto;flex:1 1 auto;order:2} .site .wip{order:3} }
+  @media (max-width:420px){ .feed-btn{font-size:13px;padding:8px 11px 8px 9px} .feed-btn .plus{font-size:17px} }
+
+  .ftm .qz-card{width:min(620px,100%)}
+  .ftm .ask-meta i{background:var(--coral)}
+  .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
+  /* the SVG has room around her; negative margins trim it so she's drawn 172px tall */
+  .ftm-monie{width:240px;height:220px;flex:0 0 auto;margin:-30px -38px -22px -51px}
+  [data-theme="dark"] .ftm-monie{filter:drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper)) drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper)) drop-shadow(4px 4px 0 var(--cobalt))}
+  .ftm .ftm-bubble{color:var(--ink)}
+  .ftm-bubble{position:relative;align-self:center;margin:0 0 48px 10px;padding:12px 18px;background:var(--chartreuse);color:var(--ink);
+    font:600 clamp(18px,3.4vw,22px)/1.15 var(--display);letter-spacing:-.01em;border:2px solid var(--border);border-radius:20px;box-shadow:4px 4px 0 var(--shadow);transform:rotate(-3deg)}
+  .ftm-bubble::before{content:"";position:absolute;left:-12px;bottom:14px;width:18px;height:18px;background:var(--chartreuse);
+    border-left:2px solid var(--border);border-bottom:2px solid var(--border);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 0 4px}
+  .ftm .qz-card h2{margin:0 0 10px}
+  .ftm .qz-card #ftmTitle{text-transform:none}
+  .ftm-intro{font-size:15px !important}
+  .ftm .ftm-q{display:block;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;margin:20px 0 8px;color:var(--text)}
+  .ftm .ftm-q .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--cobalt);color:#fff;font:700 13px/1 var(--sans);vertical-align:1px}
+  .ftm .ftm-q small{display:block;margin:6px 0 0 32px;font:400 13px/1.45 var(--sans);color:var(--text-subtle);letter-spacing:0}
+  .ftm .combo-input{width:100%}
+  .ftm-pills{display:flex;flex-wrap:wrap;gap:7px}
+  .ftm-pill{cursor:pointer;font:700 14px/1 var(--sans);color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:999px;padding:10px 13px;transition:transform .12s, background .12s}
+  .ftm-pill:hover{transform:translateY(-1px)}
+  .ftm-pill[aria-checked="true"]{background:var(--coral);color:var(--ink);box-shadow:2px 2px 0 var(--shadow)}
+  .ftm-pill:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm-select-wrap{position:relative}
+  .ftm-select-wrap::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--text);border-bottom:2.5px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .ftm-select,.ftm-input{width:100%;font:500 16px/1.3 var(--sans);color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:12px 14px}
+  .ftm-select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+  .ftm-input{margin-top:8px}
+  .ftm-select:focus-visible,.ftm-input:focus-visible,.ftm .qz-textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm .qz-textarea{min-height:130px}
+  .ftm .qz-hint,.ftm .ftm-filled{font-size:13px;line-height:1.45}
+  .ftm-filled{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 12px;border-radius:12px;background:var(--surface);border:1.5px dashed var(--cobalt);font-size:13px;color:var(--text-muted)}
+  [data-theme="dark"] .ftm-filled{border-color:var(--chartreuse)}
+  .ftm-filled[hidden]{display:none}
+  @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} .ftm-pill{font-size:13px;padding:9px 11px} }
 </style>
 <style>
   /* ===== Stained-glass exploration ===== */
@@ -1057,7 +1105,10 @@
   (function(){var t='light';try{t=localStorage.getItem('mm-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <header class="site">
+  <div class="site-brand">
   <a class="logo" href="#" id="logoLink" aria-label="move ♥ me, home"><span>move</span><svg class="logo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg><span>me</span></a>
+  <button class="feed-btn" id="feedBtn" type="button" aria-haspopup="dialog"><span class="plus" aria-hidden="true">+</span> Feed the Map</button>
+  </div>
   <p class="wip" aria-label="Work in progress"><span class="wip-d" aria-hidden="true">- - - - </span>WORK IN PROGRESS<span class="wip-d" aria-hidden="true"> - - - -</span></p>
   <nav class="site-nav" aria-label="Main">
     <a href="#" id="navMap" class="navlink">Map</a>
@@ -1439,6 +1490,59 @@
       <h2 tabindex="-1">thank you!</h2>
       <p>Your feedback is on its way to Heatherlee. It genuinely shapes what gets built next.</p>
       <div class="qz-actions"><button class="btn btn-primary" type="button" data-close>Close</button></div>
+    </section>
+  </div>
+</div>
+<div class="qz ask ftm" id="ftmModal" hidden>
+  <div class="qz-bg" data-close></div>
+  <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="ftmTitle" aria-describedby="ftmIntro">
+    <div class="qz-top"><span class="ask-meta"><i aria-hidden="true"></i>feed the map</span>
+      <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <section id="ftmForm">
+      <div class="ftm-hero">
+        <img class="ftm-monie" src="images/monie-work/fin.svg" alt="Monie the fox kitty in a suit and tie, holding a briefcase" width="240" height="220">
+        <p class="ftm-bubble" aria-hidden="true">you got the tea?</p>
+      </div>
+      <h2 id="ftmTitle">Feed the map!</h2>
+      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support &lt;3.</p>
+      <p class="ftm-filled" id="ftmFilled" hidden>We filled in what you already told us. Change anything you like.</p>
+
+      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?</label>
+      <div class="combo" id="ftmPlaceCombo" data-mode="single">
+        <div class="combo-field">
+          <span class="combo-input-wrap"><span class="combo-ghost" aria-hidden="true"></span><input class="combo-input" id="ftmPlaceInput" type="text" role="combobox" aria-expanded="false" aria-controls="ftmPlaceList" aria-autocomplete="both" aria-labelledby="ftmPlaceLabel" placeholder="Start typing a city or state…" autocomplete="off" spellcheck="false"></span>
+        </div>
+        <ul class="combo-list" id="ftmPlaceList" role="listbox" hidden></ul>
+      </div>
+
+      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and refrain from negativity.</small></label>
+      <textarea class="qz-textarea" id="ftmText" maxlength="1000" placeholder="eg: There are so many tech jobs here! It's competitive but networking here is great. And roles seem to pay slightly more than other cities."></textarea>
+      <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
+
+      <p class="ftm-q" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?</p>
+      <div class="ftm-pills" role="radiogroup" aria-labelledby="ftmLongLabel" id="ftmLong">
+        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="Less than 1 year">less than 1 year</button>
+        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="1–2 years">1–2 years</button>
+        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="3–5 years">3–5 years</button>
+        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="6–10 years">6–10 years</button>
+        <button class="ftm-pill" type="button" role="radio" aria-checked="false" data-v="10+ years">10+ years</button>
+      </div>
+
+      <label class="ftm-q" for="ftmInd"><span class="n" aria-hidden="true">4</span>What industry were you working in?</label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmInd"><option value="">Choose an industry…</option></select></div>
+      <label class="sr-only" for="ftmIndOther">Your industry</label>
+      <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
+
+      <p class="qz-hint" id="ftmHint">Anonymous: no names or emails needed.</p>
+      <div class="qz-actions">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="button" id="ftmSend" aria-disabled="true" title="Answer all four to submit">Submit <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="ftmDone" hidden>
+      <h2 tabindex="-1" id="ftmDoneTitle">thanks for the tea!</h2>
+      <p id="ftmDoneText">Your comment is in. Every one makes the map a little smarter for the next person thinking about a move.</p>
+      <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmAgain">Add another</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
     </section>
   </div>
 </div>
@@ -3252,6 +3356,114 @@ btn.addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("mm-theme", next); } catch(e){}
   syncLabel();
+});
+
+
+// ---------- + Feed the Map: anyone can add a note about a city or state ----------
+// Sent as a "comment" with placeType "feed", so even an older Apps Script saves it (Comments tab);
+// the current script spots placeType "feed", saves it to the Feed the Map Sheet and emails Heatherlee.
+const ftmM = document.getElementById("ftmModal"), ftm = popup(ftmM);
+const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmInd = document.getElementById("ftmInd"), ftmIndOther = document.getElementById("ftmIndOther");
+const F = { place: null, long: "", prefilled: [] };
+ftmInd.insertAdjacentHTML("beforeend", INDUSTRIES.map(([n]) => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
+const ftmPlace = makeCombo(document.getElementById("ftmPlaceCombo"), {
+  multi: false,
+  source(q){
+    if (!q) return [];
+    const ql = q.toLowerCase();
+    const st = STATE_LIST.filter(s => s.abbr.toLowerCase() === ql).concat(rank(STATE_LIST, q, s => s.name, 4)).filter((s, i, a) => a.indexOf(s) === i)
+      .map(s => ({ type: "state", value: s.abbr, label: s.name, sub: s.abbr, st: s.abbr, grp: "States" }));
+    const ci = rank(CITIES, q, c => c.label, 6).map(c => ({ type: "city", value: c.label, label: c.label, st: c.st, grp: "Cities" }));
+    const res = st.concat(ci);
+    if (!res.some(r => r.label.toLowerCase() === ql)) res.push({ custom: true, type: "custom", value: q, label: q });
+    return res;
+  },
+  isSelected: it => !!F.place && F.place.label === it.label,
+  onPick(it, input){ F.place = { type: it.type || "custom", label: it.label, st: it.st || "" }; input.value = it.label; syncFtm(); },
+  onType(){ F.place = null; syncFtm(); }
+});
+ftmPlace.input.addEventListener("blur", e => {   // typed but not picked: match it to a city or state, or keep their words
+  const v = e.target.value.trim(); if (!v || F.place) return;
+  const c = CITIES.find(x => x.label.toLowerCase() === v.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === v.toLowerCase() || x.abbr.toLowerCase() === v.toLowerCase());
+  F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: v.slice(0, 80), st: "" };
+  e.target.value = F.place.label; syncFtm();
+});
+const ftmLong = document.getElementById("ftmLong");
+ftmLong.addEventListener("click", e => { const b = e.target.closest(".ftm-pill"); if (!b) return; F.long = b.dataset.v; paintLong(); syncFtm(); });
+ftmLong.addEventListener("keydown", e => {   // arrow keys move through the choices, like any radio group
+  const bs = [...ftmLong.querySelectorAll(".ftm-pill")], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return;
+  e.preventDefault(); const b = bs[(i + d + bs.length) % bs.length]; F.long = b.dataset.v; paintLong(); b.focus(); syncFtm();
+});
+function paintLong(){ ftmLong.querySelectorAll(".ftm-pill").forEach((b, i) => { const on = b.dataset.v === F.long; b.setAttribute("aria-checked", String(on)); b.tabIndex = on || (!F.long && i === 0) ? 0 : -1; }); }
+ftmInd.addEventListener("change", () => { ftmIndOther.hidden = ftmInd.value !== "Other"; if (!ftmIndOther.hidden) ftmIndOther.focus(); syncFtm(); });
+ftmIndOther.addEventListener("input", syncFtm);
+ftmText.addEventListener("input", () => { document.getElementById("ftmCount").textContent = `${ftmText.value.length} / 1000`; syncFtm(); });
+const ftmIndustry = () => ftmInd.value === "Other" ? (ftmIndOther.value.trim() || "Other") : ftmInd.value;
+function ftmMissing(){
+  const m = [];
+  if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 10) m.push("a comment (10+ characters)");
+  if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry");
+  return m;
+}
+function syncFtm(){
+  const m = ftmMissing();
+  ftmSend.setAttribute("aria-disabled", String(!!m.length));
+  ftmSend.title = m.length ? "Still needed: " + m.join(", ") : "";
+}
+// what they already told the quiz or Monie: where they live now and their industry (this map's journey first)
+function ftmKnown(){
+  const rs = [getRes(modeReason()), getRes(otherReason(modeReason()))].filter(Boolean);
+  const home = (rs.find(r => r.home) || {}).home || "";
+  const withInd = rs.find(r => (r.industries || []).length);
+  return { home, ind: withInd ? withInd.industries[0] : "", indOther: withInd ? (withInd.industryOther || "") : "" };
+}
+function resetFtm(){
+  const k = ftmKnown(); F.place = null; F.long = ""; F.prefilled = [];
+  ftmPlace.input.value = ""; ftmText.value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
+  if (k.home) {
+    const c = CITIES.find(x => x.label.toLowerCase() === k.home.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === k.home.toLowerCase());
+    F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: k.home, st: "" };
+    ftmPlace.input.value = F.place.label; F.prefilled.push("city");
+  }
+  if (k.ind && INDUSTRIES.some(([n]) => n === k.ind)) {
+    ftmInd.value = k.ind; F.prefilled.push("industry");
+    if (k.ind === "Other") { ftmIndOther.hidden = false; ftmIndOther.value = k.indOther; }
+  }
+  document.getElementById("ftmFilled").hidden = !F.prefilled.length;
+  document.getElementById("ftmCount").textContent = "0 / 1000";
+  document.getElementById("ftmForm").hidden = false; document.getElementById("ftmDone").hidden = true;
+  paintLong(); syncFtm();
+}
+function openFtm(from){
+  resetFtm(); ftm.open(from);
+  // start where there's still something to answer
+  setTimeout(() => (F.place ? ftmText : ftmPlace.input).focus({ preventScroll: true }), 60);
+}
+document.getElementById("feedBtn").addEventListener("click", e => openFtm(e.currentTarget));
+document.getElementById("ftmAgain").addEventListener("click", () => openFtm(null));
+ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects and inputs too)
+  if (e.key !== "Tab") return;
+  const f = [...ftmM.querySelectorAll("button, select, input, textarea")].filter(x => !x.closest("[hidden]") && !x.hidden && x.tabIndex !== -1), a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); e.stopImmediatePropagation(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
+}, true);
+ftmSend.addEventListener("click", () => {
+  const m = ftmMissing();
+  if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
+  const comment = ftmText.value.trim().slice(0, 1000), industry = ftmIndustry();
+  const payload = {
+    type: "comment", placeType: "feed", topic: "feed the map", map: MODE, page: location.hash || "#map", source: SITE_SOURCE,
+    place: F.place.label, state: F.place.st, placeKind: F.place.type, duration: F.long, industry, comment,
+    prefilled: F.prefilled.join(", "),
+    text: `[${F.long} · ${industry}] ${comment}`   // what an older script saves in the Comments tab
+  };
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
+  window.__ftmLast = payload;
+  document.getElementById("ftmHint").textContent = "Anonymous: no names or emails needed.";
+  document.getElementById("ftmDoneText").textContent = `Your comment about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
+  document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
+  setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
 });
 </script>
 <!-- ============ Monie chat (reads data/monie-feed.json) ============ -->
