@@ -986,12 +986,21 @@
   .dance-say::after{content:"";position:absolute;left:22px;bottom:-15px;width:26px;height:22px;background:#fff;border-left:2px solid #1B1B2F;border-bottom:2px solid #1B1B2F;transform:skewX(30deg) rotate(-8deg);border-bottom-left-radius:6px}
   .dance-conf i{position:absolute;left:44%;top:56%;width:9px;height:13px;border-radius:2px;border:1.5px solid #1B1B2F;animation:danceConf 1.7s ease-out both}
   .dance-actions{display:flex;justify-content:flex-end;margin-top:18px}
+  /* screen 10: the whole animal (full body), no circle crop */
+  .dance-who.dance-full{width:min(300px,62%);aspect-ratio:180/236;transform:translateX(-60%)}
+  .dance-who.dance-full::before{left:16%;right:16%;bottom:4%;top:auto;aspect-ratio:1;opacity:1}
+  .dance-who.dance-full .dance-move img{clip-path:none}
+  .qz-meet .dance-say{font-size:clamp(15px,2vw,18px);font-weight:500}
+  .qz-meet .dance-say b{font-weight:600}
+  .qz-meet .dance-bub{max-width:min(360px,64%)}
+  @media (max-width:520px){ .qz-meet .dance-bub{max-width:84%} .dance-who.dance-full{width:68%} }
+
   @keyframes dancePop{0%{transform:translate(-58%,120px) scale(.5);opacity:0}60%{transform:translate(-58%,-18px) scale(1.04);opacity:1}100%{transform:translate(-58%,0)}}
   @keyframes dance{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-14px) rotate(-6deg)}30%{transform:translateY(0) rotate(0) scaleY(.96)}45%{transform:translateY(-14px) rotate(6deg)}60%{transform:translateY(0) rotate(0) scaleY(.96)}75%{transform:translateX(-8px) rotate(-3deg)}90%{transform:translateX(8px) rotate(3deg)}}
   @keyframes danceBub{0%,40%{transform:scale(0);opacity:0}75%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
   @keyframes danceConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(520deg);opacity:0}}
   @media (max-width:520px){ .dance-bub{max-width:78%} .dance-who{width:76%} }
-  @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i{animation:none !important} .dance-who{transform:translateX(-58%)} }
+  @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i{animation:none !important} .dance-who{transform:translateX(-58%)} .dance-who.dance-full{transform:translateX(-60%)} }
 </style>
 <style>
   /* ===== Stained-glass exploration ===== */
@@ -1268,13 +1277,24 @@
     <!-- 9 · industry (love flow: asked right after the animal; the industry block moves here) -->
     <section class="qz-screen" data-step="9" hidden></section>
 
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><clipPath id="danceClip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.5945H.88A.38 .3455 0 0 1 .12 .5945H0Z"/></clipPath></svg>
+    <!-- 11 · right after the pick: their animal's face dances in the circle with what the animal says about them -->
+    <section class="qz-screen qz-dance qz-meet" data-step="11" hidden>
+      <h2 class="sr-only" id="qzTitle11">your animal</h2>
+      <div class="dance-stage">
+        <div class="dance-conf" id="meetConf" aria-hidden="true"></div>
+        <div class="dance-who"><div class="dance-move"><img id="meetImg" alt=""></div></div>
+        <div class="dance-bub"><p class="dance-say" id="meetSay" role="status"></p></div>
+      </div>
+      <div class="dance-actions"><button class="btn btn-primary" type="button" id="meetGo">Next <span class="arr" aria-hidden="true">→</span></button></div>
+    </section>
+
     <!-- 10 · their animal dances inside the quiz card and confirms the answers -->
     <section class="qz-screen qz-dance" data-step="10" hidden>
       <h2 class="sr-only" id="qzTitle10">your avatar</h2>
       <div class="dance-stage">
         <div class="dance-conf" id="danceConf" aria-hidden="true"></div>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><clipPath id="danceClip" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.5945H.88A.38 .3455 0 0 1 .12 .5945H0Z"/></clipPath></svg>
-        <div class="dance-who"><div class="dance-move"><img id="danceImg" alt=""></div></div>
+        <div class="dance-who dance-full"><div class="dance-move"><img id="danceImg" alt=""></div></div>
         <div class="dance-bub"><p class="dance-say" id="danceSay" role="status"></p></div>
       </div>
       <div class="dance-actions"><button class="btn btn-primary" type="button" id="danceGo">Continue <span class="arr" aria-hidden="true">→</span></button></div>
@@ -2177,9 +2197,9 @@ const screens = [...qz.querySelectorAll(".qz-screen")];
 const nextBtn = document.getElementById("qzNext"), backBtn = document.getElementById("qzBack");
 let step = 0, lastFocusQz = null;
 const LAST = 6;
-const FULL_FLOW = [1, 2, 3, 4, 5, 7, 9, 10, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 9, 10, 6];   // 9 = industry right after the animal, 10 = the animal dances and confirms (love flow only)   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
+const FULL_FLOW = [1, 2, 3, 4, 5, 7, 11, 9, 10, 8, 6], SHORT_FLOW = [1, 2, 5, 7, 11, 9, 10, 6];   // 11 = their animal's face dances in the circle with what it says about them   // 9 = industry right after the animal, 10 = the animal dances and confirms (love flow only)   // 8 = where you live now, its own slide before the comments   // 7 = animal pick, love flow only   // short: second quiz, places/age/home already known
 let FLOW = FULL_FLOW;
-const curFlow = () => FLOW.filter(s => A.reason !== "jobs" || (s !== 7 && s !== 9 && s !== 10));
+const curFlow = () => FLOW.filter(s => A.reason !== "jobs" || (s !== 7 && s !== 9 && s !== 10 && s !== 11));
 // one saved result per journey (love / jobs); older single "mm-quiz" saves are read as their own journey
 function getRes(reason){
   let r = LS.get("mm-quiz-" + reason);
@@ -2262,7 +2282,7 @@ function makeCombo(root, opts){
     if (opts.multi) { input.value = ""; render(); input.focus(); } else { close(); }
   }
   input.addEventListener("input", () => { open(); render(); opts.onType && opts.onType(input.value); });
-  input.addEventListener("focus", () => { render(); if (input.value && !opts.multi) open(); });
+  input.addEventListener("focus", () => { render(); });
   input.addEventListener("blur", () => setTimeout(() => { if (!root.contains(document.activeElement)) close(); }, 120));
   input.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) { open(); render(); } active = Math.min(items.length - 1, active + 1); paintActive(); }
@@ -2388,10 +2408,10 @@ function show(s, dir = 1){
   step = s;
   screens.forEach(sc => { const on = +sc.dataset.step === s; sc.hidden = !on; sc.classList.toggle("back", on && dir < 0); if (on) { sc.style.animation = "none"; void sc.offsetWidth; sc.style.animation = ""; } });
   const q = s > 0;
-  document.getElementById("qzNav").hidden = !q || s === 10;
-  document.getElementById("qzSkip").hidden = !q || s === 10;
+  document.getElementById("qzNav").hidden = !q || s === 10 || s === 11;
+  document.getElementById("qzSkip").hidden = !q || s === 10 || s === 11;
   document.getElementById("qzDots").parentElement.style.visibility = q ? "visible" : "hidden";
-  const FL = curFlow().filter(x => x !== 10), pos = FL.indexOf(s === 10 ? 9 : s), dots = document.getElementById("qzDots");
+  const FL = curFlow().filter(x => x !== 10 && x !== 11), pos = FL.indexOf(s === 10 ? 9 : s === 11 ? 7 : s), dots = document.getElementById("qzDots");
   if (dots.children.length !== FL.length) dots.innerHTML = "<i></i>".repeat(FL.length);
   [...dots.children].forEach((d, i) => { d.classList.toggle("on", i < pos); d.classList.toggle("cur", i === pos); });
   document.getElementById("qzStepLabel").textContent = q ? `${pos + 1} of ${FL.length}` : "";
@@ -2402,6 +2422,7 @@ function show(s, dir = 1){
   document.getElementById("signBlock").hidden = jobs;
   indB.hidden = !(jobs || s === 9);
   if (s === 10) startDance();
+  if (s === 11) startMeet();
   document.getElementById("commentQ").textContent = jobs
     ? "Do you want to share any comments about what career and finding jobs is like where you live?"
     : "Do you want to share any comments about what it’s like dating and finding love where you live?";
@@ -2413,9 +2434,10 @@ function show(s, dir = 1){
     : s === 2 ? qz.querySelector('#sceneGroup [aria-checked="true"]') || qz.querySelector("#sceneGroup .qz-choice")
     : s === 3 ? null : s === 4 ? ageSel : s === 8 ? home.input : s === 5 ? (A.reason === "jobs" ? qz.querySelector("#indPick .zopt") : qz.querySelector('#signPick [aria-checked="true"]') || qz.querySelector("#signPick .zopt"))
     : s === 7 ? (qz.querySelector('#animalGroup [aria-checked="true"]') || qz.querySelector("#animalGroup .qz-choice"))
-    : s === 9 ? qz.querySelector("#indPick .zopt") : s === 10 ? document.getElementById("danceGo")
+    : s === 9 ? qz.querySelector("#indPick .zopt") : s === 10 ? document.getElementById("danceGo") : s === 11 ? document.getElementById("meetGo")
     : document.getElementById("qzComment");
-  if (s === 3) places.close();   // the state/city list starts closed; it opens when you type or tap the field
+  if (s === 3) places.close();
+  if (s === 8) home.close();   // the city list stays closed until they type again   // the state/city list starts closed; it opens when you type or tap the field
   setTimeout(() => first && first.focus({ preventScroll: true }), 60);
 }
 function resetQuiz(){
@@ -2500,7 +2522,7 @@ document.getElementById("qzStart").addEventListener("click", () => show(1));
 document.getElementById("qzExplore").addEventListener("click", () => closeQuiz());
 document.getElementById("qzClose").addEventListener("click", () => closeQuiz());
 document.getElementById("qzSkip").addEventListener("click", () => closeQuiz());
-backBtn.addEventListener("click", () => { const FL = curFlow(); let i = Math.max(0, FL.indexOf(step) - 1); if (FL[i] === 10) i--; show(FL[i], -1); });
+backBtn.addEventListener("click", () => { const FL = curFlow(); let i = Math.max(0, FL.indexOf(step) - 1); while (i > 0 && (FL[i] === 10 || FL[i] === 11)) i--; show(FL[i], -1); });
 nextBtn.addEventListener("click", () => {
   if (!valid(step)) { nextBtn.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 260 }); return; }
   const FL = curFlow();
@@ -2574,19 +2596,45 @@ function userAnimal(){   // picked in the love quiz; until then a stable pick so
   return null;
 }
 function avatarSrc(kind, slug, animal){ return AV_BASE + (animal || "lion") + "/portrait/" + slug + ".svg"; }
-// step 10: the picked animal, dressed for the industry they just chose, dances and confirms animal + sign + industry
-function startDance(){
-  const mon = monieFor(A), img = document.getElementById("danceImg"), a = A.animal || "lion";
-  img.src = avatarSrc("portrait", mon ? mon.slug : "base-A", a);
-  img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing";
-  const inds = industryLabels(A), art = n => /^[aeiou]/i.test(n) ? "an" : "a";
-  document.getElementById("danceSay").innerHTML = `You’re ${art(animalName(a))} <b>${esc(animalName(a))}</b>${A.sign ? `, ${art(A.sign)} <b>${esc(A.sign)}</b>,` : ""} working in <b>${esc(listText(inds))}</b>.`;
-  const conf = document.getElementById("danceConf"), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
+// what each animal says about you (Heather's "Animal Selection Text" doc)
+const ANIMAL_TEXT = {
+  deer: "The <b>deer</b> resonates with you, probably because you are peaceful, intuitive, and you appreciate grace and gentleness. You enjoy personal growth.",
+  panda: "The <b>panda bear</b> resonates with you for a reason. You have gentle strength, and hold great balance and personal boundaries. You persevere, like this fierce bear.",
+  bluejay: "The <b>blue jay</b> resonates with you. Likely due to your honest self-expression. You are curious and adaptable, and like the jays, are fiercely protective of what’s yours.",
+  dolphin: "The <b>dolphin</b> resonates with you, probably because of your joy. You embrace playfulness and enjoy your freedom. You’re an excellent communicator, and community-oriented.",
+  lion: "The <b>lion</b> resonates with you with good reason. You are strong, with a quiet presence and sense of responsibility and pride for your community. You are courageous and protective.",
+  dragon: "The <b>dragon</b> resonates with you because you are a mystical creature who is wise and rising to your inner potential. You know your raw power and are likely undergoing major transformation. Embrace your leadership potential."
+};
+const ANIMAL_PLURAL = { panda: "panda bears", lion: "lions", dragon: "dragons", deer: "deer", bluejay: "blue jays", dolphin: "dolphins" };
+function danceConfetti(id){
+  const conf = document.getElementById(id), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
   conf.innerHTML = Array.from({ length: 20 }, (_, i) => {
     const t = (i / 20) * Math.PI * 2, d = 140 + (i % 5) * 30;
     return `<i style="background:${cols[i % 4]};--dx:${Math.round(Math.cos(t) * d)}px;--dy:${Math.round(Math.sin(t) * d * .7 + 60)}px;animation-delay:${(.3 + (i % 4) * .06).toFixed(2)}s"></i>`;
   }).join("");
-  qz.querySelectorAll(".dance-who,.dance-move,.dance-bub").forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+}
+function replayDance(sel){ qz.querySelectorAll(sel).forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }); }
+// step 11: right after the pick, the animal's face dances in the circle with what it says about them
+function startMeet(){
+  const a = A.animal || "lion", img = document.getElementById("meetImg");
+  img.src = avatarSrc("portrait", "base-A", a);
+  img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing";
+  document.getElementById("meetSay").innerHTML = ANIMAL_TEXT[a] || "";
+  danceConfetti("meetConf");
+  replayDance('.qz-meet .dance-who,.qz-meet .dance-move,.qz-meet .dance-bub');
+}
+document.getElementById("meetGo").addEventListener("click", () => { const FL = curFlow(); show(FL[FL.indexOf(11) + 1]); });
+// step 10: the picked animal, full body and dressed for the industry they just chose, dances and confirms sign + industry
+function startDance(){
+  const mon = monieFor(A), img = document.getElementById("danceImg"), a = A.animal || "lion";
+  img.src = AV_BASE + a + "/full/" + (mon ? mon.slug : "base-A") + ".svg";
+  img.alt = "Your " + animalName(a).toLowerCase() + " avatar dancing, full body";
+  const inds = industryLabels(A), art = n => /^[aeiou]/i.test(n) ? "an" : "a";
+  document.getElementById("danceSay").innerHTML = `You vibe with <b>${esc(ANIMAL_PLURAL[a] || animalName(a))}</b>.${A.sign ? ` You’re ${art(A.sign)} <b>${esc(A.sign)}</b>` : " You"}${inds.length ? ` who works in <b>${esc(listText(inds))}</b>` : ""}.`;
+  const FL = curFlow(), nxt = FL[FL.indexOf(10) + 1];
+  document.getElementById("danceGo").innerHTML = (nxt === 8 ? "Add current city" : "Continue") + ' <span class="arr" aria-hidden="true">→</span>';
+  danceConfetti("danceConf");
+  replayDance('.qz-dance:not(.qz-meet) .dance-who,.qz-dance:not(.qz-meet) .dance-move,.qz-dance:not(.qz-meet) .dance-bub');
 }
 document.getElementById("danceGo").addEventListener("click", () => { const FL = curFlow(); show(FL[FL.indexOf(10) + 1]); });
 function monieFor(J){   // the visitor's first industry; a written-in answer gets its job's Monie, else one of the "Other" looks
