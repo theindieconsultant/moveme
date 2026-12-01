@@ -66,8 +66,8 @@
     ]
    ],
    "refresh": "Yearly: WalletHub (early Feb), OpenTable Top 100 (late Jan)",
-   "saysNow": "San Francisco tops the 2026 date-night ranking: lots of affordable restaurants, florists and things to do, and it's the most walkable big city. Top 5: San Francisco, San Diego, Las Vegas, Atlanta, Seattle.",
-   "asOf": "Feb 2026"
+   "asOf": "Feb 2026",
+   "saysNow": "San Francisco tops the 2026 date-night ranking: lots of affordable restaurants, florists and things to do, and it's the most walkable big city. Top 5: San Francisco, San Diego, Las Vegas, Atlanta, Seattle."
   },
   "singles": {
    "question": "Which cities have the most singles?",
@@ -134,8 +134,8 @@
     ]
    ],
    "refresh": "Yearly: Census ACS (Sept), Singles in America (Sept), WalletHub singles (Dec)",
-   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2.",
-   "asOf": "Feb 2026"
+   "asOf": "Feb 2026",
+   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2."
   },
   "family": {
    "question": "Which cities are best for starting a family?",
@@ -196,11 +196,11 @@
     ]
    ],
    "refresh": "Yearly: WalletHub (spring), CDC/NCHS state rates (spring)",
+   "asOf": "2025",
    "live": {
     "see": "married.live (divorce rates)"
    },
-   "saysNow": "For raising a family, these cities score highest on schools, safety, affordability and family fun: Fremont, Overland Park, Plano, Irvine, South Burlington. Fremont has been #1 four years running. Lowest divorce rates in 2024: Louisiana (0.8), Illinois (1.3), Massachusetts (1.5), Kansas (1.7) and Iowa (1.8) per 1,000 residents (CDC).",
-   "asOf": "2025"
+   "saysNow": "For raising a family, these cities score highest on schools, safety, affordability and family fun: Fremont, Overland Park, Plano, Irvine, South Burlington. Fremont has been #1 four years running. Lowest divorce rates in 2024: Louisiana (0.8), Illinois (1.3), Massachusetts (1.5), Kansas (1.7) and Iowa (1.8) per 1,000 residents (CDC)."
   },
   "married": {
    "question": "Best cities to get married in?",
@@ -274,6 +274,7 @@
     ]
    ],
    "refresh": "Yearly: The Knot (Feb), WalletHub (Jan), CDC/NCHS (spring)",
+   "asOf": "Jan 2026",
    "live": {
     "label": "Marriages and divorces per 1,000 residents (counted in the state where they happen)",
     "asOf": "2024",
@@ -344,14 +345,14 @@
       "divorceRate": 2.9
      },
      {
-      "state": "Alabama",
-      "marriageRate": 7.0,
-      "divorceRate": 2.9
-     },
-     {
       "state": "Florida",
       "marriageRate": 7.0,
       "divorceRate": 2.8
+     },
+     {
+      "state": "Alabama",
+      "marriageRate": 7.0,
+      "divorceRate": 2.9
      },
      {
       "state": "Connecticut",
@@ -540,8 +541,7 @@
      }
     ]
    },
-   "saysNow": "The best-value cities to say \"I do\": Las Vegas, Orlando, Miami, Atlanta, Tampa (then Austin and Houston). The average U.S. wedding cost $34,200 in 2025; New Jersey is priciest (about $57k), Wyoming cheapest (about $17k). Most weddings per 1,000 residents in 2024: Nevada (24.8), Utah (13.4), Hawaii (12.4), District of Columbia (10.1) and Montana (9.2) (CDC).",
-   "asOf": "Jan 2026"
+   "saysNow": "The best-value cities to say \"I do\": Las Vegas, Orlando, Miami, Atlanta, Tampa (then Austin and Houston). The average U.S. wedding cost $34,200 in 2025; New Jersey is priciest (about $57k), Wyoming cheapest (about $17k). Most weddings per 1,000 residents in 2024: Nevada (24.8), Utah (13.4), Hawaii (12.4), District of Columbia (10.1) and Montana (9.2) (CDC)."
   },
   "pay": {
    "question": "Which cities pay the highest in my industry?",
@@ -709,8 +709,8 @@
     ]
    ],
    "refresh": "Yearly: BLS OEWS (spring)",
-   "saysNow": "Match the person's industry to the closest common job and list the five states with the highest median pay for it (BLS OEWS, May 2025). Unmatched industries get the highest-paying metros: Bremerton, San Francisco, Seattle, San Jose, Boulder.",
-   "asOf": "May 2025"
+   "asOf": "May 2025",
+   "saysNow": "Match the person's industry to the closest common job and list the five states with the highest median pay for it (BLS OEWS, May 2025). Unmatched industries get the highest-paying metros: Bremerton, San Francisco, Seattle, San Jose, Boulder."
   },
   "hiring": {
    "question": "Which regions are hiring the most right now?",
@@ -729,6 +729,7 @@
     ]
    ],
    "refresh": "Weekly (automatic): Indeed postings by state. Yearly: BLS JOLTS state annual (spring)",
+   "asOf": "2025",
    "live": {
     "label": "Job postings vs. Feb 1, 2020 (100 = pre-pandemic level)",
     "asOf": "2026-11-13",
@@ -1046,8 +1047,7 @@
      }
     ]
    },
-   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (159.0), South Dakota (147.7) and West Virginia (137.8), where 100 = Feb 2020. They're weakest in California (88.3), Washington (77.8) and District of Columbia (73.2). (Indeed Hiring Lab, week of 2026-11-13.)",
-   "asOf": "2025"
+   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (159.0), South Dakota (147.7) and West Virginia (137.8), where 100 = Feb 2020. They're weakest in California (88.3), Washington (77.8) and District of Columbia (73.2). (Indeed Hiring Lab, week of 2026-11-13.)"
   },
   "fortune500": {
    "question": "Which cities have the most Fortune 500 companies?",
@@ -1105,8 +1105,8 @@
     ]
    ],
    "refresh": "Yearly: Fortune 500 list (early June)",
-   "saysNow": "These metros are home to the most Fortune 500 headquarters: New York (49), Chicago (30), Houston (26), San Jose (21), Washington DC (20). By state, Texas leads with 57, just ahead of California (56) and New York (53).",
-   "asOf": "Jun 2026"
+   "asOf": "Jun 2026",
+   "saysNow": "These metros are home to the most Fortune 500 headquarters: New York (49), Chicago (30), Houston (26), San Jose (21), Washington DC (20). By state, Texas leads with 57, just ahead of California (56) and New York (53)."
   },
   "business": {
    "question": "Which cities are best for starting a business?",
@@ -1171,6 +1171,7 @@
     ]
    ],
    "refresh": "Monthly: Census BFS (mid-month). Yearly: WalletHub (spring)",
+   "asOf": "Apr 2026",
    "live": {
     "label": "New business applications, seasonally adjusted (EIN filings)",
     "asOf": "2026-10",
@@ -1489,8 +1490,7 @@
      }
     ]
    },
-   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-10): 501,609 U.S. business applications (-1.0% vs. a year ago). Fastest growth vs. a year ago: Alaska (+28.2%), New Hampshire (+27.2%) and South Dakota (+26.3%) (Census).",
-   "asOf": "Apr 2026"
+   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-10): 501,609 U.S. business applications (-1.0% vs. a year ago). Fastest growth vs. a year ago: Alaska (+28.2%), New Hampshire (+27.2%) and South Dakota (+26.3%) (Census)."
   },
   "horoscope": {
    "question": "What do the stars say about moving there?",
@@ -1510,8 +1510,8 @@
     ]
    ],
    "refresh": "On request (live API call), never stored",
-   "saysNow": "Monie pairs the person's sun sign with their top cities for fun. Horoscopes are entertainment, not data. Location astrology (astrocartography) needs birth date, time and place.",
-   "sources": []
+   "sources": [],
+   "saysNow": "Monie pairs the person's sun sign with their top cities for fun. Horoscopes are entertainment, not data. Location astrology (astrocartography) needs birth date, time and place."
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
@@ -1520,19 +1520,19 @@
    "topic": "dates",
    "label": "WalletHub: Best Places for Valentine's Day 2026",
    "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
-   "checked": "2026-11-24",
-   "title": null,
-   "modified": null,
-   "sig": null,
+   "checked": "2026-12-01",
+   "title": "Best Places for Valentine’s Day in 2026",
+   "modified": "",
+   "sig": "20e3a38c41c77e26",
    "lastChanged": null,
    "needsReview": false,
-   "status": "new source, first check next run"
+   "status": "ok"
   },
   {
    "topic": "singles",
    "label": "SmartAsset: Where Most People Are Single or Married, 2026",
    "url": "https://smartasset.com/data-studies/single-married-2026",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": "Where Most People Are Single or Married – 2026 Study",
    "modified": "2026-02-04T16:14:02.000Z",
    "sig": "ed415ee7d881f0f5",
@@ -1544,19 +1544,19 @@
    "topic": "singles",
    "label": "WalletHub: Best & Worst Cities for Singles 2026",
    "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
-   "checked": "2026-11-24",
-   "title": null,
-   "modified": null,
-   "sig": null,
+   "checked": "2026-12-01",
+   "title": "Best &amp; Worst Cities for Singles in 2025",
+   "modified": "",
+   "sig": "b211e7ac0b611e71",
    "lastChanged": null,
    "needsReview": false,
-   "status": "new source, first check next run"
+   "status": "ok"
   },
   {
    "topic": "married",
    "label": "The Knot: average wedding cost",
    "url": "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": "This Is the Average Wedding Cost, Backed By Data",
    "modified": "2026-11-04",
    "sig": "6b1aa90b52bc8d71",
@@ -1568,7 +1568,7 @@
    "topic": "married",
    "label": "Self: wedding costs by state",
    "url": "https://www.self.inc/info/average-wedding-costs/",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": "Average Cost of Weddings: How Couples Pay For It | Self Financial",
    "modified": "2026-10-23",
    "sig": "099184297b6ef1f4",
@@ -1580,7 +1580,7 @@
    "topic": "hiring",
    "label": "BLS: job openings rates by state, 2025",
    "url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": null,
    "modified": null,
    "sig": null,
@@ -1592,19 +1592,19 @@
    "topic": "business",
    "label": "WalletHub: Best Large Cities to Start a Business 2026",
    "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
-   "checked": "2026-11-24",
-   "title": null,
-   "modified": null,
-   "sig": null,
+   "checked": "2026-12-01",
+   "title": "Best Large Cities to Start a Business (2026)",
+   "modified": "",
+   "sig": "a8660423aa10b904",
    "lastChanged": null,
    "needsReview": false,
-   "status": "new source, first check next run"
+   "status": "ok"
   },
   {
    "topic": "fortune500",
    "label": "Fortune: Texas leads Fortune 500 HQs, 2026",
    "url": "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": "Texas is the new capital of the Fortune 500—taking California’s crown | Fortune",
    "modified": "2026-06-03T13:38:53-00:00",
    "sig": "8f2acd4a820032d3",
@@ -1616,14 +1616,14 @@
    "topic": "business",
    "label": "LendingTree: business applications study",
    "url": "https://www.lendingtree.com/business/small/starting-business-study/",
-   "checked": "2026-11-24",
+   "checked": "2026-12-01",
    "title": "Gen Z Fuels Startup Interest | LendingTree",
-   "modified": "2026-05-26T13:22:01Z",
-   "sig": "10455d6a61ed8b4e",
-   "lastChanged": null,
-   "needsReview": false,
+   "modified": "2026-05-26T15:22:38Z",
+   "sig": "2a24a8b436e562b6",
+   "lastChanged": "2026-12-01",
+   "needsReview": true,
    "status": "ok"
   }
  ],
- "generatedAt": "2026-11-24T15:15:06Z"
+ "generatedAt": "2026-12-01T16:14:53Z"
 }
