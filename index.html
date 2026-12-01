@@ -3798,7 +3798,7 @@ ftmSend.addEventListener("click", () => {
     <input id="mcIn" maxlength="300" placeholder="Ask about dates, singles, pay, jobs…">
     <button type="submit">send</button>
   </form>
-  <p class="mc-fine">Monie saves this conversation to help improve Move ♥ Me. Your identity remains anonymous.</p>
+  <p class="mc-fine">Monie saves this chat and your answers to improve Move ♥ Me. She won’t ask your name, and every personal question can be skipped.</p>
   </div>
   <aside class="mc-topics" id="mcTopics" aria-label="Questions for Monie"></aside>
   </div>
@@ -3817,7 +3817,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const money = n => "$" + Number(n).toLocaleString("en-US");
 const MONIE_SAYS = {
   hello: ["hey, i’m <b>Monie</b> 👋🏽", "i help people find the places in America most likely to move them. so, what are you moving for?"],
-  reasonChips: [["for love ♥", "love"], ["for work 💼", "jobs"], ["honestly, both", "both"]],
+  reasonChips: [["for love ♥", "love"], ["for work 💼", "jobs"], ["honestly, both", "both"], ["just show me the map", "__browse"]],
+  reasonAgain: "ok, from the top: what are you moving for?",
+  browse: "go for it 🗺️ hover any state for its snapshot. i’ll be right here if you want me.",
   both: "love that. let’s do one now and the other right after. which first?",
   reasonRetry: "ha, fair. if you had to start with one: love, or work?",
   welcomeBack: (prev, now) => [`welcome back 💛 last time we talked ${prev === "jobs" ? "work" : "love"}.`,
@@ -3830,11 +3832,13 @@ const MONIE_SAYS = {
   placesEcho: list => `ooh, ${list}. noted ✍🏽`,
   placesNone: "totally fine, that’s what the map is for.",
   placesRetry: "i couldn’t match that to a state or city. try something like <b>Colorado</b> or <b>Austin, TX</b>, or tap <b>not sure yet</b>.",
-  home: "where are you living right now?",
+  home: "where are you living right now? it helps me compare where you are with where you might go.",
+  homeSkip: "no problem, we’ll keep that a mystery.",
   homeState: st => `which city in ${st}?`,
-  homeRetry: "i just need a city here, so i can compare it with where you might go.",
-  age: "and how old are you? just the number. it stays between us (and a spreadsheet).",
-  ageRetry: "just the number works, like <b>29</b>.",
+  homeRetry: "just a city works here, like <b>Austin, TX</b>. or tap <b>skip</b>.",
+  age: "quick one: how old are you? it helps the Move ♥ Me team see who’s looking where. i only save a 5-year range, and skipping is totally fine.",
+  ageRetry: "just the number works, like <b>29</b>. or tap <b>skip</b>.",
+  ageSkip: "skipped, no worries.",
   sign: "ok, the fun one ✨ what’s your sign? if you’re not sure, tell me your birthday.",
   signFromBday: s => `that makes you a <b>${s}</b>.`,
   signRetry: "hmm, i couldn’t find a sign in that. try one like <b>Leo</b>, or a birthday like <b>Aug 3</b>.",
@@ -3847,11 +3851,40 @@ const MONIE_SAYS = {
     `i lit up the love map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its love snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
     `the career map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its career snapshot.`],
-  afterChips: other => [["show me the map", "map"], [other === "jobs" ? "now do work 💼" : "now do love ♥", "other"], ["start over", "restart"]],
-  afterBoth: [["show me the map", "map"], ["start over", "restart"]],
+  afterChips: other => [["show me the map", "map"], [other === "jobs" ? "now do work 💼" : "now do love ♥", "other"], ["change an answer", "__edit"], ["start over", "restart"]],
+  afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people" },
   hiAgain: (reason, both) => [`hey again 👋🏽 your ${reason === "jobs" ? "career" : "love"} map is all set.`, both ? "want to see it, or start fresh?" : `want to see it, do the ${reason === "jobs" ? "love" : "work"} side too, or start fresh?`],
-  idle: "i’m still here whenever you’re ready."
+  idle: "i’m still here whenever you’re ready.",
+  // repair: going back, making it easier, skipping, editing
+  back: "sure, let’s go back.",
+  easier: "let me make it easier. tap one of these 👇",
+  skipIt: "let’s skip that one, no stress.",
+  quizInstead: "no stress. tap one below, or try the quick quiz instead.",
+  editPick: "sure. which answer do you want to change?",
+  editGo: "ok, let’s redo that one.",
+  updated: "updated ✅",
+  midFlowQ: "good question! i passed it to the Move ♥ Me team 💌 back to you:",
+  // quick answers from the data feed
+  noFeed: "hmm, i can’t reach my notes right now. try me again in a minute?",
+  lead: { dates: "ooh, my favorite topic 💘 here’s what the numbers say:", singles: "here’s where the singles are 👀", family: "for putting down roots 🏡",
+    married: "if you’re planning to say “i do” 💍", hiring: "here’s who’s hiring right now 💼", fortune500: "big-company energy 🏢 here’s where they’re based:", business: "for the founders 🚀" },
+  payAsk: "which field are you in? i’ll show the states with the highest median pay for the closest common job.",
+  payTop: ind => `top states for <b>${ind}</b> by median yearly pay:`,
+  payOther: "for other fields, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.",
+  starsAsk: "just for fun ✨ what’s your sign?",
+  stars: (sign, cities) => `${sign}, the stars say it’s a good week to be curious ✨ if you’re dreaming of a move, start with this year’s top date-night cities: ${cities}.`,
+  starsNote: url => `<i>horoscopes are just for fun, not data.</i> for real location astrology, try a free relocation chart at <a href="${url}" target="_blank" rel="noopener">Astro.com</a>.`,
+  reviewNote: "heads up: a newer edition of one of these rankings just came out, so my list may be a step behind.",
+  // early payoff right after the places question
+  peekHit: (place, what) => `fun fact: <b>${place}</b> is ${what}. good taste 👀`,
+  peekLove: cities => `quick peek while we chat: this year’s top date-night cities are ${cities}.`,
+  peekJobs: states => `quick peek while we chat: job postings are hottest right now in ${states}.`,
+  // questions Monie can't answer exactly
+  guess: label => `i don’t have numbers for that exact question yet, but i do know <b>${label}</b>. want that?`,
+  menu: "i don’t have numbers for that yet, so i passed your question to the Move ♥ Me team 💌 here’s what i <i>can</i> answer right now:",
+  placeIn: place => `<b>${place}</b> is in my notes 📍`,
+  placeNot: place => `<b>${place}</b> isn’t in my top-10 lists yet, so i passed your question to the team 💌 tap it on the map for its snapshot in the meantime.`
 };
 // ---------- understanding free text ----------
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ,&'.-]/g, " ").replace(/\s+/g, " ").trim();
@@ -3937,35 +3970,39 @@ const titleCase = s => s.replace(/\b([a-z])/g, c => c.toUpperCase());
 // and returns true when the step is answered.
 const STEPS = {
   reason: {
-    ask(){ say(MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
+    ask(again){ say(again ? MONIE_SAYS.reasonAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
     take(text, val){
       const r = val || parseReason(norm(text));
       if (r === "both") { say(MONIE_SAYS.both); chips(MONIE_SAYS.reasonChips.slice(0, 2)); CH.both = true; return false; }
-      if (!r) { say(MONIE_SAYS.reasonRetry); chips(MONIE_SAYS.reasonChips.slice(0, 2)); return false; }
+      if (!r) { retry(MONIE_SAYS.reasonRetry); chips(MONIE_SAYS.reasonChips.slice(0, 2)); return false; }
       CH.A.reason = r; return true;
     }
   },
   scene: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.scene(CH.A.reason)); chips([["⛰️ Mountains", "Mountains"], ["🏖️ Beach fronts", "Beach fronts"], ["🏙️ City skylines", "City skylines"], ["🌲 Trees & Trails", "Trees & Trails"]]); },
     take(text, val){
       const s = val || parseScene(norm(text));
-      if (!s) { say(MONIE_SAYS.sceneRetry); return false; }
+      if (!s) { retry(MONIE_SAYS.sceneRetry); return false; }
       CH.A.scene = s; say(MONIE_SAYS.sceneEcho[s]); return true;
     }
   },
   places: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.places); chips([["not sure yet", "__none"]], { quiet: ["__none"] }); },
     take(text, val){
       if (val === "__none" || NO.test(norm(text))) { CH.A.places = []; say(MONIE_SAYS.placesNone); return true; }
       const p = parsePlaces(text);
-      if (!p.length) { say(MONIE_SAYS.placesRetry); return false; }
+      if (!p.length) { retry(MONIE_SAYS.placesRetry); return false; }
       CH.A.places = p; say(MONIE_SAYS.placesEcho(listText(p.map(x => `<b>${esc(x.label)}</b>`)))); return true;
     }
   },
   home: {
-    ask(){ say(MONIE_SAYS.home); clearChips(); },
-    take(text){
-      const raw = text.trim(); if (raw.length < 2) { say(MONIE_SAYS.homeRetry); return false; }
+    ask(){ say(MONIE_SAYS.home); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
+    skippable: true,
+    take(text, val){
+      if (val === "__skip" || NO.test(norm(text))) { CH.A.home = ""; say(MONIE_SAYS.homeSkip); return true; }
+      const raw = text.trim(); if (raw.length < 2) { retry(MONIE_SAYS.homeRetry); return false; }
       const { cities } = findCities(raw);
       if (cities.length) { CH.A.home = cities[0].label; return true; }
       const st = STATE_LIST.find(s => norm(s.name) === norm(raw) || s.abbr === raw.toUpperCase());
@@ -3974,10 +4011,12 @@ const STEPS = {
     }
   },
   age: {
-    ask(){ say(MONIE_SAYS.age); clearChips(); },
-    take(text){
+    ask(){ say(MONIE_SAYS.age); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
+    skippable: true,
+    take(text, val){
+      if (val === "__skip" || NO.test(norm(text)) || /rather not|private|none of your/.test(norm(text))) { CH.A.age = ""; say(MONIE_SAYS.ageSkip); return true; }
       const m = text.match(/\b(\d{2})\b/); const n = m ? +m[1] : NaN;
-      if (!(n >= 16 && n <= 99)) { say(MONIE_SAYS.ageRetry); return false; }
+      if (!(n >= 16 && n <= 99)) { retry(MONIE_SAYS.ageRetry); return false; }
       const lo = Math.max(20, n - (n % 5)); CH.A.age = `${lo}–${lo + 4}`; return true;
     }
   },
@@ -3985,7 +4024,7 @@ const STEPS = {
     ask(){ say(MONIE_SAYS.sign); chips(SIGN_INFO.map(([n]) => [n, n, ZI(n)])); },
     take(text, val){
       const r = val ? { sign: val } : parseSign(norm(text));
-      if (!r) { say(MONIE_SAYS.signRetry); return false; }
+      if (!r) { retry(MONIE_SAYS.signRetry); return false; }
       CH.A.sign = r.sign; if (r.fromBday) say(MONIE_SAYS.signFromBday(`${ZI(r.sign, "zinline")}${r.sign}`)); return true;
     }
   },
@@ -4002,6 +4041,7 @@ const STEPS = {
     }
   },
   comment: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.comment(CH.A.reason)); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
     take(text, val){
       if (val === "__skip" || NO.test(norm(text))) { CH.A.comment = ""; return true; }
@@ -4009,7 +4049,16 @@ const STEPS = {
     }
   }
 };
-const FULL_CHAT = ["reason", "scene", "places", "home", "age", "fifth", "comment"], SHORT_CHAT = ["fifth", "comment"];
+const FULL_CHAT = ["reason", "scene", "places", "home", "fifth", "age", "comment"], SHORT_CHAT = ["fifth", "comment"];
+// third try on the same question: stay quiet about the retry, the repair line says it instead
+const retry = msg => { if (!CH || CH.stepMiss < 2) say(msg); };
+const EDITABLE = { scene: "backdrop", places: "places", home: "home", age: "age", sign: "sign", industry: "field" };
+function editValue(k){
+  const a = CH.A;
+  if (k === "places") return (a.places || []).map(p => p.label).join(", ") || "not sure yet";
+  if (k === "industry") return listText(industryLabels(a)) || "";
+  return a[k] || (k === "home" || k === "age" ? "skipped" : "");
+}
 const stepName = () => { const s = CH.flow[CH.i]; return s === "fifth" ? (CH.A.reason === "jobs" ? "industry" : "sign") : s; };
 // ---------- rendering ----------
 function addMsg(who, html){
@@ -4033,9 +4082,10 @@ function say(lines){
 }
 let lastFlowChips = null;
 function chips(list, opts = {}, isTopic = false){
+  if (!isTopic && CH && !CH.done && !CH.editing && CH.i > 0 && !list.some(([, v]) => v === "__back")) { list = list.concat([["← back", "__back"]]); opts = { ...opts, quiet: (opts.quiet || []).concat("__back") }; }
   if (!isTopic) lastFlowChips = [list, opts];
   chipsEl.innerHTML = list.map(([label, val, icon]) =>
-    `<button type="button" class="mc-chip${val === "__done" ? " go" : ""}${opts.quiet && opts.quiet.includes(val) ? " quiet" : ""}" data-val="${esc(String(val))}"${opts.multi && val !== "__done" ? ' aria-pressed="false"' : ""}>${icon || ""}<span>${label}</span></button>`).join("");
+    `<button type="button" class="mc-chip${val === "__done" ? " go" : ""}${opts.quiet && opts.quiet.includes(val) ? " quiet" : ""}" data-val="${esc(String(val))}"${opts.multi && val !== "__done" && val !== "__back" ? ' aria-pressed="false"' : ""}>${icon || ""}<span>${label}</span></button>`).join("");
 }
 function clearChips(){ chipsEl.innerHTML = ""; }
 const restoreFlowChips = () => { if (lastFlowChips) chips(lastFlowChips[0], lastFlowChips[1]); };
@@ -4101,32 +4151,31 @@ function load(){
 }
 const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}Sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
 const topList = (top, fmt) => !top ? "" : "<ol>" + top.slice(0, 10).map(([c, v]) => `<li>${esc(c)}${v != null && v !== "" ? ` <span style="color:var(--text-subtle)">· ${esc(fmt ? fmt(v) : v)}</span>` : ""}</li>`).join("") + "</ol>";
-const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? " A newer edition of one ranking just came out; Monie's list may be a step behind." : "";
+const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? MONIE_SAYS.reviewNote : "";
 async function topicAnswer(k){
   await load();
-  if (!feed) { await say("I can't reach my notes right now. Try again in a minute?"); return restoreFlowChips(); }
+  if (!feed) { await say(MONIE_SAYS.noFeed); return restoreFlowChips(); }
   const T = feed.topics[k];
-  if (k === "pay") { say("Which industry are you in? I'll show the states with the highest median pay for the closest common job."); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
-  if (k === "horoscope") { say("Just for fun: what's your sign?"); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
+  if (k === "pay") { say(MONIE_SAYS.payAsk); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
+  if (k === "horoscope") { say(MONIE_SAYS.starsAsk); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
   let extra = "";
   if (k === "hiring" && T.live) extra = topList(T.live.states.slice(0, 5).map(s => [s.state, `${s.index} (${s.vsYearAgo >= 0 ? "+" : ""}${s.vsYearAgo} in a year)`]));
   else if (k === "business" && T.live) extra = "<b>Fastest-growing states for new businesses:</b>" + topList(T.live.statesByGrowth.slice(0, 5).map(s => [s.state, `+${s.vsYearAgoPct}% vs. a year ago`]));
   else extra = topList(T.top, k === "fortune500" ? v => v + " HQs" : null);
   const fact = (T.facts || [])[0] && !["married", "family", "business"].includes(k) ? `<br><br>${esc(T.facts[0])}` : "";
   const fresh = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `Updated ${T.live.asOf}`) : "";
-  await say(`${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`);
+  await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`]);
   restoreFlowChips();
 }
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
-  await say(!rows ? `For other industries, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.${srcLine(P.sources)}`
-    : `Top states for <b>${esc(ind)}</b> by median yearly pay:${topList(rows, money)}${srcLine(P.sources, "BLS, May 2025")}`);
+  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources)}`
+    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS, May 2025")}`);
   restoreFlowChips();
 }
 async function starsFor(sign){
   const H = feed.topics.horoscope, d = feed.topics.dates.top.slice(0, 3).map(x => x[0]);
-  await say(`${esc(sign)}, the stars say it's a good week to be curious. If you're dreaming of a move, start with this year's top date-night cities: ${esc(d.join(", "))}. ` +
-    `Horoscopes are entertainment, not data. For real location astrology, try a free relocation chart at <a href="${esc(H.liveOptions[2][1])}" target="_blank" rel="noopener">Astro.com</a>.`);
+  await say([MONIE_SAYS.stars(esc(sign), esc(listText(d))), MONIE_SAYS.starsNote(esc(H.liveOptions[2][1]))]);
   restoreFlowChips();
 }
 function topicFor(text){
@@ -4137,6 +4186,59 @@ function topicFor(text){
   }
   const hit = ROUTES.find(([, re]) => re.test(s));
   return hit ? () => topicAnswer(hit[0]) : null;
+}
+// where a place shows up in the feed's top-10 lists (cities match by name, states by their cities or the hiring index)
+const PEEK_WHAT = { dates: "on my list of best date-night cities", singles: "on my list of cities with the most singles", married: "on my list of best-value wedding cities",
+  family: "on my list of best cities to raise a family", fortune500: "on my list of metros with the most Fortune 500 HQs", business: "on my list of best cities to start a business" };
+const srcShort = T => ((T.sources || [])[0] || [""])[0].split(":")[0];
+function placeHits(place, keys){
+  if (!feed) return [];
+  const out = [], st = place.type === "state" ? place.value : null, city = place.type === "city" ? norm(place.label) : null;
+  for (const k of keys) {
+    const T = feed.topics[k];
+    if (k === "hiring") {
+      const rows = (T.live && T.live.states) || [], i = rows.findIndex(r => r.code === (st || (place.label.split(", ")[1] || "")));
+      if (i > -1 && i < 10) out.push({ k, rank: i + 1, text: `#${i + 1} of ${rows.length} for job postings vs. before the pandemic`, src: "Indeed Hiring Lab" });
+      continue;
+    }
+    (T.top || []).slice(0, 10).forEach(([name], i) => {
+      const hit = city ? norm(name) === city : st && name.endsWith(", " + st);
+      if (hit && !out.some(o => o.k === k)) out.push({ k, rank: i + 1, name, text: `#${i + 1} ${PEEK_WHAT[k]}${st ? ` (${name})` : ""}`, src: srcShort(T) });
+    });
+  }
+  return out;
+}
+const LOVE_KEYS = ["dates", "singles", "married", "family"], JOB_KEYS = ["hiring", "fortune500", "business"];
+function peekLine(){
+  if (!feed) return null;
+  const jobs = CH.A.reason === "jobs", keys = jobs ? JOB_KEYS : LOVE_KEYS;
+  for (const p of (CH.A.places || []).slice().sort((a, b) => (a.type === "city" ? 0 : 1) - (b.type === "city" ? 0 : 1))) { const h = placeHits(p, keys)[0]; if (h) return MONIE_SAYS.peekHit(esc(p.label), h.text) + `<span class="mc-src">${esc(h.src)}</span>`; }
+  if (jobs) { const s = (feed.topics.hiring.live || {}).states; return s ? MONIE_SAYS.peekJobs(listText(s.slice(0, 3).map(x => x.state))) + `<span class="mc-src">Indeed Hiring Lab</span>` : null; }
+  return MONIE_SAYS.peekLove(listText(feed.topics.dates.top.slice(0, 3).map(x => x[0]))) + `<span class="mc-src">${esc(srcShort(feed.topics.dates))}</span>`;
+}
+// looser words for "did you mean…?" when no topic matches exactly
+const GUESS = [["pay", /money|paid|paycheck|rich|afford/], ["hiring", /\bjobs?\b|work|career|hire|employ|remote|opportunit/], ["business", /company|startup|side hustle|own thing/],
+  ["singles", /\bmeet\b|single|guys|girls|\bmen\b|women|people my age|lonely|partner|boyfriend|girlfriend/], ["married", /wed|marr|ring|propos/],
+  ["family", /\bkids?\b|family|school|baby/], ["dates", /love|romanc|\bdate|dating|couple|cute/]];
+const TOPIC_NICE = { dates: "the best cities for dates", singles: "where the most singles are", family: "the best cities for families", married: "the best places to get married",
+  pay: "the highest-paying states for your field", hiring: "who’s hiring right now", fortune500: "where the Fortune 500 HQs are", business: "the best cities to start a business", horoscope: "your horoscope" };
+function topicChips(){
+  const keys = MODE === "career" ? ["hiring", "pay", "business", "fortune500", "dates", "singles"] : ["dates", "singles", "married", "family", "hiring", "pay"];
+  return keys.map(k => [LABELS[k], "__topic:" + k]).concat([["show me the map", "__map"]]);
+}
+async function smartFallback(text){
+  logQuestion(text);
+  await load();
+  const places = feed ? parsePlaces(text) : [];
+  if (places.length) {
+    const p = places[0], hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS));
+    if (hits.length) { await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>"]); }
+    else await say(MONIE_SAYS.placeNot(esc(p.label)));
+    return chips([["show me the map", "__map"], ["something else", "__menu"]], {}, true);
+  }
+  const g = GUESS.find(([, re]) => re.test(norm(text)));
+  if (g) { await say(MONIE_SAYS.guess(TOPIC_NICE[g[0]])); return chips([["yes please", "__topic:" + g[0]], ["something else", "__menu"]], {}, true); }
+  await say(MONIE_SAYS.menu); chips(topicChips(), {}, true);
 }
 const looksLikeQuestion = t => /\?\s*$|^(which|where|what|who|how|best|top|most|any|is|are|can|do)\b/i.test(t.trim());
 function logQuestion(text){
@@ -4168,24 +4270,79 @@ function answerNow(text, val, shown){
   // quick-answer buttons (industry or sign for a quick answer)
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
+  if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
+  if (val === "__menu") { addMsg("u", esc(shown)); clearChips(); say("here’s what i can answer right now:"); chips(topicChips(), {}, true); return logAfterNow(); }
+  if (val === "__map") { addMsg("u", esc(shown)); logChat(); close(); holdHovers(); return; }
+  if (val === "__quiz") { addMsg("u", esc(shown)); logChat(); close(); openQuiz(); return; }
+  if (val === "__browse") { addMsg("u", esc(shown)); clearChips(); say(MONIE_SAYS.browse).then(() => { chips(MONIE_SAYS.reasonChips.slice(0, 3)); return wait(900); }).then(() => { if (!panel.hidden) { close(); holdHovers(); } }); return logAfterNow(); }
+  if (val === "__edit") { addMsg("u", esc(shown)); clearChips(); return editMenu(); }
+  if (val && val.startsWith("__editstep:")) { addMsg("u", esc(shown)); clearChips(); return editStep(val.slice(11)); }
   // a typed question about a topic gets a quick answer, then the conversation carries on
   if (!val && text && looksLikeQuestion(text)) { const go = topicFor(text); if (go) { addMsg("u", esc(text)); clearChips(); go(); return logAfterNow(); } }
   if (CH.done) return afterAnswer(val, text);
-  const st = STEPS[stepName()];
+  // "back", "undo", "change my answer" while answering
+  if (val === "__back" || (!val && /^(go |take me )?back\b|^undo\b|^oops\b|change my (last )?answer|^wait,? (go )?back/.test(norm(text || "")))) { addMsg("u", esc(shown || text)); clearChips(); return goBack(); }
+  const sn = stepName(), st = STEPS[sn];
+  // an off-topic question in the middle: pass it on, then ask the question again (places and home take names, so they parse first)
+  if (!val && text && /\?\s*$/.test(text) && !parsesFor(sn, text)) {
+    addMsg("u", esc(text)); clearChips(); logQuestion(text); say(MONIE_SAYS.midFlowQ); st.ask(sn === "reason"); return logAfterNow();
+  }
   addMsg("u", esc(shown || text)); clearChips();
   if (!st.take(text, val)) {
-    if (!CH.both || st !== STEPS.reason || CH.A.reason) CH.misses++;
+    if (!CH.both || st !== STEPS.reason || CH.A.reason) { CH.misses++; CH.stepMiss = (CH.stepMiss || 0) + 1; }
+    if (CH.stepMiss >= 3 && st.skippable) { say(MONIE_SAYS.skipIt); return advance(); }
+    if (CH.stepMiss >= 3) { say(MONIE_SAYS.quizInstead); const lf = lastFlowChips || [[], {}]; chips(lf[0].filter(([, v]) => v !== "__back" && v !== "__quiz").concat([["take the quick quiz", "__quiz"]]), { ...lf[1], quiet: (lf[1].quiet || []).concat("__quiz") }); return logAfterNow(); }
+    if (CH.stepMiss === 2) say(MONIE_SAYS.easier);
     if (!chipsEl.innerHTML) restoreFlowChips();
     return logAfterNow();
   }
-  CH.i++;
+  advance();
+}
+// does this text answer the current question? (so "Leo?" or "mountains?" count as answers, not questions)
+function parsesFor(sn, text){
+  const t = norm(text);
+  if (sn === "comment") return true;
+  if (sn === "home") return findCities(text).cities.length > 0 || !/^(what|where|which|how|why|who|can|should|is|are|do|does)\b/.test(t);
+  if (sn === "places") return NO.test(t) || parsePlaces(text).length > 0;
+  if (sn === "reason") return !!parseReason(t);
+  if (sn === "scene") return !!parseScene(t);
+  if (sn === "age") return /\b\d{2}\b/.test(t);
+  if (sn === "sign") return !!parseSign(t);
+  if (sn === "industry") return parseIndustries(t).length > 0;
+  return true;
+}
+function advance(){
+  CH.i++; CH.stepMiss = 0;
+  if (CH.flow[CH.i - 1] === "places" && !CH.editing) { const pk = peekLine(); if (pk) say(pk); }
   if (CH.i < CH.flow.length) STEPS[stepName()].ask(); else finishChat();
+  logAfterNow();
+}
+function goBack(){
+  if (CH.editing || CH.i === 0) { say("we’re at the start already 🙂"); STEPS[stepName()].ask(); return logAfterNow(); }
+  CH.i--; CH.stepMiss = 0;
+  const sn = stepName();
+  if (sn === "reason") { CH.both = false; CH.A.reason = null; }
+  say(MONIE_SAYS.back); STEPS[sn].ask(sn === "reason");
+  logAfterNow();
+}
+function editMenu(){
+  const jobs = CH.A.reason === "jobs";
+  const keys = ["scene", "places", "home", jobs ? "industry" : "sign", "age"];
+  say(MONIE_SAYS.editPick);
+  chips(keys.map(k => { const v = editValue(k); return [`${EDITABLE[k]}${v ? ": " + esc(v.length > 28 ? v.slice(0, 26) + "…" : v) : ""}`, "__editstep:" + k]; }), {}, true);
+  logAfterNow();
+}
+function editStep(k){
+  Object.assign(CH, { done: false, editing: true, flow: [k], i: 0, stepMiss: 0 });
+  say(MONIE_SAYS.editGo); STEPS[k].ask();
   logAfterNow();
 }
 function finishChat(){
   const a = CH.A, jobs = a.reason === "jobs";
+  CH.stepMiss = 0;
   const result = { reason: a.reason, scene: a.scene, sign: jobs ? null : a.sign, industries: jobs ? a.industries : [], industryOther: jobs ? a.industryOther : "",
     places: a.places, age: a.age, home: a.home, comment: a.comment, at: new Date().toISOString() };
+  if (a.animal && !jobs) result.animal = a.animal;   // keep the quiz's animal when an answer is edited here
   setRes(a.reason, result);
   sendAnswers({ ...result, via: "Chat" });
   queueLiAsk("Chat", result);   // jobs only: LinkedIn pop-up once the chat is closed
@@ -4194,6 +4351,7 @@ function finishChat(){
   setMode(jobs ? "career" : "love", { quiet: true });
   replayMapIntro(); renderTopics();
   const pairs = PAIRS[result.sign] || [];
+  if (CH.editing) { CH.editing = false; say(MONIE_SAYS.updated); }
   say(jobs ? MONIE_SAYS.doneJobs(listText(industryLabels(result)), result.scene)
     : MONIE_SAYS.doneLove(`<b>${result.sign}</b>`, pairs.length > 1 ? pairs.slice(0, -1).join(", ") + " & " + pairs[pairs.length - 1] : pairs.join(""), result.scene))
     .then(() => jobs ? say(jobsMsg(result)) : null)
@@ -4210,14 +4368,14 @@ function jobsMsg(r){
 }
 function afterAnswer(val, text){
   const t = norm(text || "");
-  const v = val || (/map|show|done|thanks|thank/.test(t) ? "map" : /again|over|restart|reset/.test(t) ? "restart" : /work|job|career|love|dat/.test(t) ? "other" : null);
+  const cmd = !val && t && !looksLikeQuestion(text) && t.split(" ").length <= 4;
+  const v = val || (!cmd ? null : /map|show|done|thanks|thank/.test(t) ? "map" : /again|over|restart|reset/.test(t) ? "restart" : /^(now )?(do )?(work|jobs?|career|love|dating)\b/.test(t) ? "other" : /change|edit|fix/.test(t) ? "__edit" : null);
   if (text) addMsg("u", esc(text));
+  if (v === "__edit") { clearChips(); return editMenu(); }
   if (v === "map") { logChat(); close(); holdHovers(); return; }
   if (v === "restart") return startChat();
   if (v === "other") { const other = otherReason(CH.A.reason); setMode(other === "jobs" ? "career" : "love", { quiet: true }); renderTopics(); return startChat({ reason: other }); }
-  if (text) logQuestion(text);
-  say("good question! i don’t have numbers for that yet, so i’ve passed it to the Move ♥ Me team. try one of the quick answers below in the meantime.");
-  logAfterNow();
+  clearChips(); smartFallback(text || "").then(logAfterNow);
 }
 
 // ---------- full transcripts → "Chats" tab (one row per conversation, updated after each reply) ----------
