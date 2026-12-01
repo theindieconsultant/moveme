@@ -54,18 +54,19 @@
    "sources": [
     [
      "WalletHub: Best Places for Valentine's Day 2026",
-     "https://www.longisland.com/news/02-04-26/2-in-5-people-say-valentines-day-activities-are-not-affordable-this-year-best-places-for-valentines-day-2026.html"
+     "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056"
     ],
     [
      "ConsumerAffairs: Best cities for dating 2026",
      "https://consumeraffairs.com/movers/best-cities-for-dating.html"
     ],
     [
-     "OpenTable: Top 100 Romantic Restaurants 2026 (NJBIZ)",
-     "https://njbiz.com/nj-restaurants-opentable-most-romantic-2026/"
+     "OpenTable: Top 100 Romantic Restaurants & Valentine's dining research 2026",
+     "https://www.opentable.com/blog/?p=149858"
     ]
    ],
-   "refresh": "Yearly: WalletHub (early Feb), OpenTable Top 100 (late Jan)"
+   "refresh": "Yearly: WalletHub (early Feb), OpenTable Top 100 (late Jan)",
+   "asOf": "Feb 2026"
   },
   "singles": {
    "question": "Which cities have the most singles?",
@@ -123,15 +124,16 @@
      "https://smartasset.com/data-studies/single-married-2026"
     ],
     [
-     "Match: Singles in America 2026 (DatingNews)",
-     "https://www.datingnews.com/industry-trends/match-study-finds-76-percent-of-u-s-singles-believe-love-can-last-forever/"
+     "Match & Kinsey Institute: Singles in America 2026",
+     "https://www.singlesinamerica.com"
     ],
     [
-     "Time Out: WalletHub best cities for singles 2026",
-     "https://www.timeout.com/usa/news/here-are-the-worst-and-best-cities-for-singles-in-the-u-s-120325"
+     "WalletHub: Best & Worst Cities for Singles 2026",
+     "https://wallethub.com/edu/best-worst-cities-for-singles/9015"
     ]
    ],
-   "refresh": "Yearly: Census ACS (Sept), Singles in America (Sept), WalletHub singles (Dec)"
+   "refresh": "Yearly: Census ACS (Sept), Singles in America (Sept), WalletHub singles (Dec)",
+   "asOf": "Feb 2026"
   },
   "family": {
    "question": "Which cities are best for starting a family?",
@@ -191,7 +193,8 @@
      "https://www.cdc.gov/nchs/data/dvs/marriage-divorce/state-divorce-rates-90-95-00-24.pdf"
     ]
    ],
-   "refresh": "Yearly: WalletHub (spring), CDC/NCHS state rates (spring)"
+   "refresh": "Yearly: WalletHub (spring), CDC/NCHS state rates (spring)",
+   "asOf": "2025"
   },
   "married": {
    "question": "Best cities to get married in?",
@@ -264,7 +267,8 @@
      "https://www.self.inc/info/average-wedding-costs/"
     ]
    ],
-   "refresh": "Yearly: The Knot (Feb), WalletHub (Jan), CDC/NCHS (spring)"
+   "refresh": "Yearly: The Knot (Feb), WalletHub (Jan), CDC/NCHS (spring)",
+   "asOf": "Jan 2026"
   },
   "pay": {
    "question": "Which cities pay the highest in my industry?",
@@ -431,7 +435,8 @@
      "https://www.bls.gov/oes/"
     ]
    ],
-   "refresh": "Yearly: BLS OEWS (spring)"
+   "refresh": "Yearly: BLS OEWS (spring)",
+   "asOf": "May 2025"
   },
   "hiring": {
    "question": "Which regions are hiring the most right now?",
@@ -449,7 +454,8 @@
      "https://github.com/hiring-lab/job_postings_tracker"
     ]
    ],
-   "refresh": "Weekly (automatic): Indeed postings by state. Yearly: BLS JOLTS state annual (spring)"
+   "refresh": "Weekly (automatic): Indeed postings by state. Yearly: BLS JOLTS state annual (spring)",
+   "asOf": "2025"
   },
   "fortune500": {
    "question": "Which cities have the most Fortune 500 companies?",
@@ -506,7 +512,8 @@
      "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/"
     ]
    ],
-   "refresh": "Yearly: Fortune 500 list (early June)"
+   "refresh": "Yearly: Fortune 500 list (early June)",
+   "asOf": "Jun 2026"
   },
   "business": {
    "question": "Which cities are best for starting a business?",
@@ -558,8 +565,8 @@
    ],
    "sources": [
     [
-     "WalletHub: Best Large Cities to Start a Business 2026 (KTVU)",
-     "https://www.ktvu.com/news/best-large-cities-to-start-business-2026"
+     "WalletHub: Best Large Cities to Start a Business 2026",
+     "https://wallethub.com/edu/best-cities-to-start-a-business/2281"
     ],
     [
      "Census Business Formation Statistics",
@@ -570,7 +577,8 @@
      "https://www.lendingtree.com/business/small/starting-business-study/"
     ]
    ],
-   "refresh": "Monthly: Census BFS (mid-month). Yearly: WalletHub (spring)"
+   "refresh": "Monthly: Census BFS (mid-month). Yearly: WalletHub (spring)",
+   "asOf": "Apr 2026"
   },
   "horoscope": {
    "question": "What do the stars say about moving there?",
@@ -589,8 +597,9 @@
      "https://www.astro.com/cgi/h.cgi?f=gch&h=gch22"
     ]
    ],
-   "refresh": "On request (live API call), never stored"
+   "refresh": "On request (live API call), never stored",
+   "sources": []
   }
  },
- "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the source in plain words (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only."
+ "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only."
 }

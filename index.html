@@ -588,6 +588,8 @@
   .sheet-ask .cm-btns{display:flex;flex-wrap:wrap;gap:12px}
   .sheet-ask .ask-btn{flex:0 0 auto;width:auto;margin:0;padding-left:22px;padding-right:22px}
   .cm-btns .ask-btn{flex:1 1 180px;width:auto;margin:0}
+  .cm-btns .mc-ask{flex:1 1 180px;width:auto;margin:0;justify-content:center}
+  .sheet-ask .mc-ask{flex:0 0 auto;width:auto;margin:0;padding-left:22px;padding-right:22px}
   /* ask a question / post a comment popup (quiz card style) */
   .qz.ask{z-index:95}
   .ask .ask-meta{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle)}
@@ -1245,7 +1247,7 @@
         </div>
         <div class="you-rows">
           <p class="you-eyebrow">your move ♥ me</p>
-          <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b></span></span></p>
+          <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b> <span class="fun-tag">✨ just for fun</span></span></span></p>
           <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake the quiz</a> <a href="#chat" id="cardConvo">continue the convo</a></p>
           <p class="you-row" id="resJobs" hidden><span>You work in <b id="resInd"></b></span></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
@@ -1508,6 +1510,7 @@
       <div class="cm-btns">
         <button class="btn btn-primary ask-btn" type="button" data-ask="question" data-from="city">Ask a question</button>
         <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="city">Post a comment</button>
+        <button class="btn btn-secondary mc-ask" type="button" data-monie="city"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </div>
   </div>
@@ -1692,6 +1695,7 @@
       <div class="cm-btns">
         <button class="btn btn-secondary ask-btn" type="button" data-ask="question" data-from="sheet">Ask a question</button>
         <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="sheet">Post a comment</button>
+        <button class="btn btn-secondary mc-ask" type="button" data-monie="sheet"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </section>
   </div>
@@ -3420,6 +3424,8 @@ askM.addEventListener("keydown", e => {
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 document.addEventListener("click", e => {
+  const m = e.target.closest("[data-monie]");
+  if (m) { const city = m.dataset.monie === "city", ctx = city ? cityCtx : sheetCtx; if (!ctx) return; city ? closeCity() : closeSheet(); if (window.monieAbout) window.monieAbout(ctx); return; }
   const b = e.target.closest(".ask-btn"); if (!b) return;
   openAsk(b.dataset.ask, b.dataset.from === "city" ? cityCtx : sheetCtx, b);
 });
@@ -3659,7 +3665,7 @@ ftmSend.addEventListener("click", () => {
 </script>
 <!-- ============ Monie chat (reads data/monie-feed.json) ============ -->
 <style>
-  .mc-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;padding:12px 30px 12px 12px;border-radius:999px;border:2.5px solid var(--border);background:var(--cobalt);color:#fff;font:700 25px/1 var(--display);box-shadow:5px 5px 0 var(--shadow);cursor:pointer;animation:mcBounce 3.4s ease-in-out 1.2s infinite}
+  .mc-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;padding:12px 30px 12px 12px;border-radius:999px;border:2.5px solid var(--border);background:var(--cobalt);color:#fff;font:700 25px/1 var(--display);box-shadow:5px 5px 0 var(--shadow);cursor:pointer;animation:mcBounce 3.4s ease-in-out 1.2s 3}
   .mc-fab:hover{animation:none;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
   .mc-fab.seen{animation:none}
   @keyframes mcBounce{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-14px)}16%{transform:translateY(0)}22%{transform:translateY(-6px)}28%{transform:translateY(0)}}
@@ -3709,6 +3715,9 @@ ftmSend.addEventListener("click", () => {
   .mc-topics a{color:var(--text-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb, var(--text-subtle) 45%, transparent)}
   .mc-topics a:hover{color:var(--text);text-decoration-color:var(--coral)}
   .mc-chips:empty{display:none}
+  .mc-fun,.fun-tag{display:inline-block;margin-left:2px;padding:1px 7px;border-radius:999px;border:1px dashed currentColor;font:600 11px/1.5 var(--sans);color:var(--text-subtle);white-space:nowrap;vertical-align:1px}
+  .mc-ask{display:inline-flex;align-items:center;gap:8px}
+  .mc-ask .monie-chip{margin:0}
   @media (max-width:520px){.mc-panel{right:12px;bottom:96px;height:min(75vh,calc(100vh - 110px));height:min(75dvh,calc(100dvh - 110px))}.mc-fab{right:12px;bottom:12px;font-size:20px;padding:9px 22px 9px 9px;gap:10px}.mc-av{width:48px;height:48px}}
   @media (prefers-reduced-motion:reduce){.mc-fab,.mc-fab:hover{animation:none;transform:none}}
   .mc-tips{display:none}
@@ -3847,7 +3856,7 @@ const MONIE_SAYS = {
   comment: r => r === "jobs" ? "last one, and totally optional: what’s the job hunt like where you live?"
     : "last one, and totally optional: what’s dating like where you live?",
   commentThanks: "thank you for sharing that 💛",
-  doneLove: (sign, pairs, scene) => [`you’re a ${sign}, and you pair nicely with <b>${pairs}</b>.`,
+  doneLove: (sign, pairs, scene) => [`you’re a ${sign}, and you pair nicely with <b>${pairs}</b>. <span class="mc-fun">✨ just for fun</span>`,
     `i lit up the love map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its love snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
     `the career map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its career snapshot.`],
@@ -3873,7 +3882,7 @@ const MONIE_SAYS = {
   payTop: ind => `top states for <b>${ind}</b> by median yearly pay:`,
   payOther: "for other fields, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.",
   starsAsk: "just for fun ✨ what’s your sign?",
-  stars: (sign, cities) => `${sign}, the stars say it’s a good week to be curious ✨ if you’re dreaming of a move, start with this year’s top date-night cities: ${cities}.`,
+  stars: (sign, cities) => `<span class="mc-fun">✨ just for fun</span> ${sign}, the stars say it’s a good week to be curious ✨ if you’re dreaming of a move, start with this year’s top date-night cities: ${cities}.`,
   starsNote: url => `<i>horoscopes are just for fun, not data.</i> for real location astrology, try a free relocation chart at <a href="${url}" target="_blank" rel="noopener">Astro.com</a>.`,
   reviewNote: "heads up: a newer edition of one of these rankings just came out, so my list may be a step behind.",
   // early payoff right after the places question
@@ -3884,6 +3893,9 @@ const MONIE_SAYS = {
   guess: label => `i don’t have numbers for that exact question yet, but i do know <b>${label}</b>. want that?`,
   menu: "i don’t have numbers for that yet, so i passed your question to the Move ♥ Me team 💌 here’s what i <i>can</i> answer right now:",
   placeIn: place => `<b>${place}</b> is in my notes 📍`,
+  aboutAsk: place => `tell me about ${place}`,
+  aboutNot: place => `<b>${place}</b> isn’t in my top-10 lists yet. its snapshot on the map has the local numbers, and i can show you the top cities for any of these:`,
+  aboutMore: "want the full list for any of these?",
   placeNot: place => `<b>${place}</b> isn’t in my top-10 lists yet, so i passed your question to the team 💌 tap it on the map for its snapshot in the meantime.`
 };
 // ---------- understanding free text ----------
@@ -3973,6 +3985,7 @@ const STEPS = {
     ask(again){ say(again ? MONIE_SAYS.reasonAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
     take(text, val){
       const r = val || parseReason(norm(text));
+      if (r === "both" && CH.hush) return false;
       if (r === "both") { say(MONIE_SAYS.both); chips(MONIE_SAYS.reasonChips.slice(0, 2)); CH.both = true; return false; }
       if (!r) { retry(MONIE_SAYS.reasonRetry); chips(MONIE_SAYS.reasonChips.slice(0, 2)); return false; }
       CH.A.reason = r; return true;
@@ -4051,7 +4064,15 @@ const STEPS = {
 };
 const FULL_CHAT = ["reason", "scene", "places", "home", "fifth", "age", "comment"], SHORT_CHAT = ["fifth", "comment"];
 // third try on the same question: stay quiet about the retry, the repair line says it instead
-const retry = msg => { if (!CH || CH.stepMiss < 2) say(msg); };
+const retry = msg => { if (!CH || ((CH.stepMiss || 0) < 2 && !CH.hush)) say(msg); };
+// hard moments: answer kindly first (crisis lines where safety is involved), then carry on gently
+const CARE = [
+  [/suicid|kill myself|end my life|self.?harm|don'?t want to (be here|live)|want to die/, "i’m really glad you told me. you deserve support right now: call or text <b>988</b> (Suicide &amp; Crisis Lifeline) any time, day or night. i’m here whenever you want to keep going.", true],
+  [/abus|unsafe|not safe|get away from|escap|hurts? me|hit me|stalk|threaten/, "i’m really sorry you’re dealing with that. if you’re not safe, the National Domestic Violence Hotline is there 24/7: <b>1-800-799-7233</b>, or text <b>START</b> to <b>88788</b>. we can take this at your pace.", false],
+  [/laid off|lost my job|got fired|been fired|unemployed/, "oof, i’m sorry. that’s a lot. let’s find you somewhere with more openings.", false],
+  [/lonely|no friends|isolated|so alone/, "that feeling is real, and lots of people move for connection. let’s find you somewhere with your kind of people.", false],
+  [/divorc|break ?up|broke up|widow|passed away|griev|grief/, "i’m sorry. fresh starts are brave. let’s take it one question at a time.", false]];
+const careFor = t => CARE.find(([re]) => re.test(norm(t || "")));
 const EDITABLE = { scene: "backdrop", places: "places", home: "home", age: "age", sign: "sign", industry: "field" };
 function editValue(k){
   const a = CH.A;
@@ -4149,7 +4170,7 @@ function load(){
   if (!loading) loading = fetch(FEED_URL, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => feed = j).catch(() => null);
   return loading;
 }
-const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}Sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
+const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
 const topList = (top, fmt) => !top ? "" : "<ol>" + top.slice(0, 10).map(([c, v]) => `<li>${esc(c)}${v != null && v !== "" ? ` <span style="color:var(--text-subtle)">· ${esc(fmt ? fmt(v) : v)}</span>` : ""}</li>`).join("") + "</ol>";
 const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? MONIE_SAYS.reviewNote : "";
 async function topicAnswer(k){
@@ -4163,14 +4184,15 @@ async function topicAnswer(k){
   else if (k === "business" && T.live) extra = "<b>Fastest-growing states for new businesses:</b>" + topList(T.live.statesByGrowth.slice(0, 5).map(s => [s.state, `+${s.vsYearAgoPct}% vs. a year ago`]));
   else extra = topList(T.top, k === "fortune500" ? v => v + " HQs" : null);
   const fact = (T.facts || [])[0] && !["married", "family", "business"].includes(k) ? `<br><br>${esc(T.facts[0])}` : "";
-  const fresh = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `Updated ${T.live.asOf}`) : "";
+  const live = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `live data updated ${T.live.asOf}`) : "";
+  const fresh = [T.asOf ? `rankings as of ${T.asOf}` : "", live].filter(Boolean).join(" · ");
   await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`]);
   restoreFlowChips();
 }
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
-  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources)}`
-    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS, May 2025")}`);
+  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`
+    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`);
   restoreFlowChips();
 }
 async function starsFor(sign){
@@ -4190,7 +4212,7 @@ function topicFor(text){
 // where a place shows up in the feed's top-10 lists (cities match by name, states by their cities or the hiring index)
 const PEEK_WHAT = { dates: "on my list of best date-night cities", singles: "on my list of cities with the most singles", married: "on my list of best-value wedding cities",
   family: "on my list of best cities to raise a family", fortune500: "on my list of metros with the most Fortune 500 HQs", business: "on my list of best cities to start a business" };
-const srcShort = T => ((T.sources || [])[0] || [""])[0].split(":")[0];
+const srcShort = T => ((T.sources || [])[0] || [""])[0].split(":")[0] + (T.asOf ? ", " + T.asOf : "");
 function placeHits(place, keys){
   if (!feed) return [];
   const out = [], st = place.type === "state" ? place.value : null, city = place.type === "city" ? norm(place.label) : null;
@@ -4198,7 +4220,7 @@ function placeHits(place, keys){
     const T = feed.topics[k];
     if (k === "hiring") {
       const rows = (T.live && T.live.states) || [], i = rows.findIndex(r => r.code === (st || (place.label.split(", ")[1] || "")));
-      if (i > -1 && i < 10) out.push({ k, rank: i + 1, text: `#${i + 1} of ${rows.length} for job postings vs. before the pandemic`, src: "Indeed Hiring Lab" });
+      if (i > -1 && i < 10) out.push({ k, rank: i + 1, text: `#${i + 1} of ${rows.length} for job postings vs. before the pandemic`, src: `Indeed Hiring Lab, week of ${T.live.asOf}` });
       continue;
     }
     (T.top || []).slice(0, 10).forEach(([name], i) => {
@@ -4213,7 +4235,7 @@ function peekLine(){
   if (!feed) return null;
   const jobs = CH.A.reason === "jobs", keys = jobs ? JOB_KEYS : LOVE_KEYS;
   for (const p of (CH.A.places || []).slice().sort((a, b) => (a.type === "city" ? 0 : 1) - (b.type === "city" ? 0 : 1))) { const h = placeHits(p, keys)[0]; if (h) return MONIE_SAYS.peekHit(esc(p.label), h.text) + `<span class="mc-src">${esc(h.src)}</span>`; }
-  if (jobs) { const s = (feed.topics.hiring.live || {}).states; return s ? MONIE_SAYS.peekJobs(listText(s.slice(0, 3).map(x => x.state))) + `<span class="mc-src">Indeed Hiring Lab</span>` : null; }
+  if (jobs) { const s = (feed.topics.hiring.live || {}).states; return s ? MONIE_SAYS.peekJobs(listText(s.slice(0, 3).map(x => x.state))) + `<span class="mc-src">Indeed Hiring Lab, week of ${esc(feed.topics.hiring.live.asOf)}</span>` : null; }
   return MONIE_SAYS.peekLove(listText(feed.topics.dates.top.slice(0, 3).map(x => x[0]))) + `<span class="mc-src">${esc(srcShort(feed.topics.dates))}</span>`;
 }
 // looser words for "did you mean…?" when no topic matches exactly
@@ -4225,6 +4247,21 @@ const TOPIC_NICE = { dates: "the best cities for dates", singles: "where the mos
 function topicChips(){
   const keys = MODE === "career" ? ["hiring", "pay", "business", "fortune500", "dates", "singles"] : ["dates", "singles", "married", "family", "hiring", "pay"];
   return keys.map(k => [LABELS[k], "__topic:" + k]).concat([["show me the map", "__map"]]);
+}
+// "ask Monie" on a state or city panel
+window.monieAbout = ctx => {
+  const p = ctx.placeType === "city" ? { type: "city", value: ctx.place, label: ctx.place } : { type: "state", value: ctx.state, label: ctx.place };
+  open();
+  const c = CH; queue = queue.then(() => { if (CH !== c) return; addMsg("u", esc(MONIE_SAYS.aboutAsk(p.label))); clearChips(); aboutPlace(p); });
+};
+async function aboutPlace(p){   // not awaited inside the queue: say() adds to the same queue
+  await load();
+  const hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS)), back = CH.done ? [["show me the map", "__map"]] : [["back to our chat", "__resume"]];
+  if (hits.length) {
+    await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>", MONIE_SAYS.aboutMore]);
+    chips([...new Set(hits.map(h => h.k))].slice(0, 4).map(k => [LABELS[k], "__topic:" + k]).concat(back), {}, true);
+  } else { await say(MONIE_SAYS.aboutNot(esc(p.label))); chips(topicChips().filter(([, v]) => v !== "__map").concat(CH.done ? [] : back), {}, true); }
+  logAfterNow();
 }
 async function smartFallback(text){
   logQuestion(text);
@@ -4273,10 +4310,20 @@ function answerNow(text, val, shown){
   if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
   if (val === "__menu") { addMsg("u", esc(shown)); clearChips(); say("here’s what i can answer right now:"); chips(topicChips(), {}, true); return logAfterNow(); }
   if (val === "__map") { addMsg("u", esc(shown)); logChat(); close(); holdHovers(); return; }
+  if (val === "__resume") { addMsg("u", esc(shown)); clearChips(); STEPS[stepName()].ask(stepName() === "reason"); return logAfterNow(); }
   if (val === "__quiz") { addMsg("u", esc(shown)); logChat(); close(); openQuiz(); return; }
   if (val === "__browse") { addMsg("u", esc(shown)); clearChips(); say(MONIE_SAYS.browse).then(() => { chips(MONIE_SAYS.reasonChips.slice(0, 3)); return wait(900); }).then(() => { if (!panel.hidden) { close(); holdHovers(); } }); return logAfterNow(); }
   if (val === "__edit") { addMsg("u", esc(shown)); clearChips(); return editMenu(); }
   if (val && val.startsWith("__editstep:")) { addMsg("u", esc(shown)); clearChips(); return editStep(val.slice(11)); }
+  const care = !val && careFor(text);
+  if (care) {
+    addMsg("u", esc(text)); clearChips(); say(care[1]); logQuestion("[care] " + text);
+    if (care[2] || CH.done) { chips(CH.done ? MONIE_SAYS.afterChips(otherReason(CH.A.reason)) : (lastFlowChips || [[]])[0], CH.done ? {} : (lastFlowChips || [0, {}])[1]); return logAfterNow(); }
+    const sn = stepName(), st = STEPS[sn]; CH.hush = true;
+    const ok = (sn === "home" ? findCities(text).cities.length > 0 : sn === "comment" || parsesFor(sn, text)) && st.take(text, val); CH.hush = false;
+    if (ok) return advance();
+    st.ask(stepName() === "reason" ? "again" : undefined); return logAfterNow();
+  }
   // a typed question about a topic gets a quick answer, then the conversation carries on
   if (!val && text && looksLikeQuestion(text)) { const go = topicFor(text); if (go) { addMsg("u", esc(text)); clearChips(); go(); return logAfterNow(); } }
   if (CH.done) return afterAnswer(val, text);
@@ -4413,6 +4460,7 @@ $("mcFull").addEventListener("click", () => setFull(!panel.classList.contains("f
 function close(){ setFull(false); panel.hidden = true; panel.classList.remove("tips-open"); document.body.classList.remove("chatting"); fab.setAttribute("aria-expanded", "false"); backToTop(); runLiAsk(700); }
 $("mcTips").addEventListener("click", () => { const on = panel.classList.toggle("tips-open"); $("mcTips").setAttribute("aria-expanded", String(on)); });
 fab.addEventListener("click", () => panel.hidden ? open() : (close(), fab.focus()));
+addEventListener("scroll", () => fab.classList.add("seen"), { once: true, passive: true });
 $("mcClose").addEventListener("click", () => { close(); fab.focus(); });
 panel.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); fab.focus(); } });
 chipsEl.addEventListener("click", e => {

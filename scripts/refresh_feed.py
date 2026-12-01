@@ -60,13 +60,13 @@ CDC_MARRIAGE = "https://www.cdc.gov/nchs/data/dvs/marriage-divorce/state-marriag
 CDC_DIVORCE = "https://www.cdc.gov/nchs/data/dvs/marriage-divorce/state-divorce-rates-90-95-00-{yy}.pdf"
 BFS = "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv"
 WATCH = [
-    ["dates", "WalletHub: Best Places for Valentine's Day 2026 (LongIsland.com)", "https://www.longisland.com/news/02-04-26/2-in-5-people-say-valentines-day-activities-are-not-affordable-this-year-best-places-for-valentines-day-2026.html"],
+    ["dates", "WalletHub: Best Places for Valentine's Day 2026", "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056"],
     ["singles", "SmartAsset: Where Most People Are Single or Married, 2026", "https://smartasset.com/data-studies/single-married-2026"],
-    ["singles", "Time Out: WalletHub best cities for singles 2026", "https://www.timeout.com/usa/news/here-are-the-worst-and-best-cities-for-singles-in-the-u-s-120325"],
+    ["singles", "WalletHub: Best & Worst Cities for Singles 2026", "https://wallethub.com/edu/best-worst-cities-for-singles/9015"],
     ["married", "The Knot: average wedding cost", "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings"],
     ["married", "Self: wedding costs by state", "https://www.self.inc/info/average-wedding-costs/"],
     ["hiring", "BLS: job openings rates by state, 2025", "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm"],
-    ["business", "KTVU: WalletHub best large cities to start a business 2026", "https://www.ktvu.com/news/best-large-cities-to-start-business-2026"],
+    ["business", "WalletHub: Best Large Cities to Start a Business 2026", "https://wallethub.com/edu/best-cities-to-start-a-business/2281"],
     ["fortune500", "Fortune: Texas leads Fortune 500 HQs, 2026", "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/"],
     ["business", "LendingTree: business applications study", "https://www.lendingtree.com/business/small/starting-business-study/"],
 ]

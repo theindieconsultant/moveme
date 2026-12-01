@@ -31,3 +31,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "Monie sources updated $(date +%F)" --body-file changed_sources.md
+      # weekly review: replay the golden conversations against this week's data, then open a review issue
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Golden conversations
+        id: golden
+        continue-on-error: true
+        run: python tests/monie_test.py | tee golden.txt
+      - name: Open the weekly Monie review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.golden.outcome }}
+        run: |
+          {
+            if [ "$OUTCOME" = "success" ]; then echo "✅ All golden conversations pass with this week's data."; else echo "❌ Some golden conversations fail. Details below."; fi
+            echo; echo "<details><summary>Test output</summary>"; echo; echo '```'; cat golden.txt; echo '```'; echo "</details>"; echo
+            echo "### 10-minute review in the Move ♥ Me Sheet"
+            echo "- [ ] **Chats** tab: sort by **misses**. Read the 5 highest. Where did Monie not understand? Add those phrasings to her parsers or to tests/monie-golden.json."
+            echo "- [ ] **Questions** tab, rows marked “Monie chat”: what did people ask that she couldn't answer? Repeats are candidates for a new topic in the feed."
+            echo "- [ ] Rows starting with **[care]**: read them with care. Check that Monie's reply was right for the moment."
+            echo "- [ ] Count chats with status **left** vs **finished**. Which question do people leave on?"
+            echo "- [ ] Close this issue with one line on what you changed (or “nothing this week”)."
+          } > review.md
+          gh issue create --title "Monie weekly review $(date +%F)" --body-file review.md

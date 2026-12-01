@@ -54,19 +54,20 @@
    "sources": [
     [
      "WalletHub: Best Places for Valentine's Day 2026",
-     "https://www.longisland.com/news/02-04-26/2-in-5-people-say-valentines-day-activities-are-not-affordable-this-year-best-places-for-valentines-day-2026.html"
+     "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056"
     ],
     [
      "ConsumerAffairs: Best cities for dating 2026",
      "https://consumeraffairs.com/movers/best-cities-for-dating.html"
     ],
     [
-     "OpenTable: Top 100 Romantic Restaurants 2026 (NJBIZ)",
-     "https://njbiz.com/nj-restaurants-opentable-most-romantic-2026/"
+     "OpenTable: Top 100 Romantic Restaurants & Valentine's dining research 2026",
+     "https://www.opentable.com/blog/?p=149858"
     ]
    ],
    "refresh": "Yearly: WalletHub (early Feb), OpenTable Top 100 (late Jan)",
-   "saysNow": "San Francisco tops the 2026 date-night ranking: lots of affordable restaurants, florists and things to do, and it's the most walkable big city. Top 5: San Francisco, San Diego, Las Vegas, Atlanta, Seattle."
+   "saysNow": "San Francisco tops the 2026 date-night ranking: lots of affordable restaurants, florists and things to do, and it's the most walkable big city. Top 5: San Francisco, San Diego, Las Vegas, Atlanta, Seattle.",
+   "asOf": "Feb 2026"
   },
   "singles": {
    "question": "Which cities have the most singles?",
@@ -124,16 +125,17 @@
      "https://smartasset.com/data-studies/single-married-2026"
     ],
     [
-     "Match: Singles in America 2026 (DatingNews)",
-     "https://www.datingnews.com/industry-trends/match-study-finds-76-percent-of-u-s-singles-believe-love-can-last-forever/"
+     "Match & Kinsey Institute: Singles in America 2026",
+     "https://www.singlesinamerica.com"
     ],
     [
-     "Time Out: WalletHub best cities for singles 2026",
-     "https://www.timeout.com/usa/news/here-are-the-worst-and-best-cities-for-singles-in-the-u-s-120325"
+     "WalletHub: Best & Worst Cities for Singles 2026",
+     "https://wallethub.com/edu/best-worst-cities-for-singles/9015"
     ]
    ],
    "refresh": "Yearly: Census ACS (Sept), Singles in America (Sept), WalletHub singles (Dec)",
-   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2."
+   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2.",
+   "asOf": "Feb 2026"
   },
   "family": {
    "question": "Which cities are best for starting a family?",
@@ -197,7 +199,8 @@
    "live": {
     "see": "married.live (divorce rates)"
    },
-   "saysNow": "For raising a family, these cities score highest on schools, safety, affordability and family fun: Fremont, Overland Park, Plano, Irvine, South Burlington. Fremont has been #1 four years running. Lowest divorce rates in 2024: Louisiana (0.8), Illinois (1.3), Massachusetts (1.5), Kansas (1.7) and Iowa (1.8) per 1,000 residents (CDC)."
+   "saysNow": "For raising a family, these cities score highest on schools, safety, affordability and family fun: Fremont, Overland Park, Plano, Irvine, South Burlington. Fremont has been #1 four years running. Lowest divorce rates in 2024: Louisiana (0.8), Illinois (1.3), Massachusetts (1.5), Kansas (1.7) and Iowa (1.8) per 1,000 residents (CDC).",
+   "asOf": "2025"
   },
   "married": {
    "question": "Best cities to get married in?",
@@ -537,7 +540,8 @@
      }
     ]
    },
-   "saysNow": "The best-value cities to say \"I do\": Las Vegas, Orlando, Miami, Atlanta, Tampa (then Austin and Houston). The average U.S. wedding cost $34,200 in 2025; New Jersey is priciest (about $57k), Wyoming cheapest (about $17k). Most weddings per 1,000 residents in 2024: Nevada (24.8), Utah (13.4), Hawaii (12.4), District of Columbia (10.1) and Montana (9.2) (CDC)."
+   "saysNow": "The best-value cities to say \"I do\": Las Vegas, Orlando, Miami, Atlanta, Tampa (then Austin and Houston). The average U.S. wedding cost $34,200 in 2025; New Jersey is priciest (about $57k), Wyoming cheapest (about $17k). Most weddings per 1,000 residents in 2024: Nevada (24.8), Utah (13.4), Hawaii (12.4), District of Columbia (10.1) and Montana (9.2) (CDC).",
+   "asOf": "Jan 2026"
   },
   "pay": {
    "question": "Which cities pay the highest in my industry?",
@@ -705,7 +709,8 @@
     ]
    ],
    "refresh": "Yearly: BLS OEWS (spring)",
-   "saysNow": "Match the person's industry to the closest common job and list the five states with the highest median pay for it (BLS OEWS, May 2025). Unmatched industries get the highest-paying metros: Bremerton, San Francisco, Seattle, San Jose, Boulder."
+   "saysNow": "Match the person's industry to the closest common job and list the five states with the highest median pay for it (BLS OEWS, May 2025). Unmatched industries get the highest-paying metros: Bremerton, San Francisco, Seattle, San Jose, Boulder.",
+   "asOf": "May 2025"
   },
   "hiring": {
    "question": "Which regions are hiring the most right now?",
@@ -1041,7 +1046,8 @@
      }
     ]
    },
-   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (159.0), South Dakota (147.7) and West Virginia (137.8), where 100 = Feb 2020. They're weakest in California (88.3), Washington (77.8) and District of Columbia (73.2). (Indeed Hiring Lab, week of 2026-11-13.)"
+   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (159.0), South Dakota (147.7) and West Virginia (137.8), where 100 = Feb 2020. They're weakest in California (88.3), Washington (77.8) and District of Columbia (73.2). (Indeed Hiring Lab, week of 2026-11-13.)",
+   "asOf": "2025"
   },
   "fortune500": {
    "question": "Which cities have the most Fortune 500 companies?",
@@ -1099,7 +1105,8 @@
     ]
    ],
    "refresh": "Yearly: Fortune 500 list (early June)",
-   "saysNow": "These metros are home to the most Fortune 500 headquarters: New York (49), Chicago (30), Houston (26), San Jose (21), Washington DC (20). By state, Texas leads with 57, just ahead of California (56) and New York (53)."
+   "saysNow": "These metros are home to the most Fortune 500 headquarters: New York (49), Chicago (30), Houston (26), San Jose (21), Washington DC (20). By state, Texas leads with 57, just ahead of California (56) and New York (53).",
+   "asOf": "Jun 2026"
   },
   "business": {
    "question": "Which cities are best for starting a business?",
@@ -1151,8 +1158,8 @@
    ],
    "sources": [
     [
-     "WalletHub: Best Large Cities to Start a Business 2026 (KTVU)",
-     "https://www.ktvu.com/news/best-large-cities-to-start-business-2026"
+     "WalletHub: Best Large Cities to Start a Business 2026",
+     "https://wallethub.com/edu/best-cities-to-start-a-business/2281"
     ],
     [
      "Census Business Formation Statistics",
@@ -1482,7 +1489,8 @@
      }
     ]
    },
-   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-10): 501,609 U.S. business applications (-1.0% vs. a year ago). Fastest growth vs. a year ago: Alaska (+28.2%), New Hampshire (+27.2%) and South Dakota (+26.3%) (Census)."
+   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-10): 501,609 U.S. business applications (-1.0% vs. a year ago). Fastest growth vs. a year ago: Alaska (+28.2%), New Hampshire (+27.2%) and South Dakota (+26.3%) (Census).",
+   "asOf": "Apr 2026"
   },
   "horoscope": {
    "question": "What do the stars say about moving there?",
@@ -1502,22 +1510,23 @@
     ]
    ],
    "refresh": "On request (live API call), never stored",
-   "saysNow": "Monie pairs the person's sun sign with their top cities for fun. Horoscopes are entertainment, not data. Location astrology (astrocartography) needs birth date, time and place."
+   "saysNow": "Monie pairs the person's sun sign with their top cities for fun. Horoscopes are entertainment, not data. Location astrology (astrocartography) needs birth date, time and place.",
+   "sources": []
   }
  },
- "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the source in plain words (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
+ "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
  "sourceWatch": [
   {
    "topic": "dates",
-   "label": "WalletHub: Best Places for Valentine's Day 2026 (LongIsland.com)",
-   "url": "https://www.longisland.com/news/02-04-26/2-in-5-people-say-valentines-day-activities-are-not-affordable-this-year-best-places-for-valentines-day-2026.html",
+   "label": "WalletHub: Best Places for Valentine's Day 2026",
+   "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
    "checked": "2026-11-24",
-   "title": "2 in 5 People Say Valentine’s Day Activities Are Not Affordable This Year + Best Places for Valentine’s Day 2026 | LongIsland.com",
-   "modified": "",
-   "sig": "09951b9c07dfc66e",
+   "title": null,
+   "modified": null,
+   "sig": null,
    "lastChanged": null,
    "needsReview": false,
-   "status": "ok"
+   "status": "new source, first check next run"
   },
   {
    "topic": "singles",
@@ -1533,15 +1542,15 @@
   },
   {
    "topic": "singles",
-   "label": "Time Out: WalletHub best cities for singles 2026",
-   "url": "https://www.timeout.com/usa/news/here-are-the-worst-and-best-cities-for-singles-in-the-u-s-120325",
+   "label": "WalletHub: Best & Worst Cities for Singles 2026",
+   "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
    "checked": "2026-11-24",
-   "title": "Here Are the 10 Worst Cities for Singles in the U.S.",
-   "modified": "2025-12-04T00:34:49Z",
-   "sig": "6c8af2dc5e527757",
+   "title": null,
+   "modified": null,
+   "sig": null,
    "lastChanged": null,
    "needsReview": false,
-   "status": "ok"
+   "status": "new source, first check next run"
   },
   {
    "topic": "married",
@@ -1581,15 +1590,15 @@
   },
   {
    "topic": "business",
-   "label": "KTVU: WalletHub best large cities to start a business 2026",
-   "url": "https://www.ktvu.com/news/best-large-cities-to-start-business-2026",
+   "label": "WalletHub: Best Large Cities to Start a Business 2026",
+   "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
    "checked": "2026-11-24",
-   "title": "Looking to start a business? Here are the best large cities to launch a company | KTVU FOX 2",
-   "modified": "2026-04-21T16:54:28-04:00",
-   "sig": "1767e4cd616a6875",
+   "title": null,
+   "modified": null,
+   "sig": null,
    "lastChanged": null,
    "needsReview": false,
-   "status": "ok"
+   "status": "new source, first check next run"
   },
   {
    "topic": "fortune500",
