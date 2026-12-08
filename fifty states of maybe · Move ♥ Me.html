@@ -55,11 +55,14 @@
   .about p{font-size:clamp(16px,1.6vw,17px);line-height:1.7;color:var(--text-muted);margin:0 0 18px}
   .about p.eyebrow{font-size:12px;line-height:1.3;color:var(--text-subtle);margin:0 0 8px}
   .about p.strong{color:var(--text);font-weight:500}
+  .about p a{color:var(--link);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .about p a:hover{color:var(--text)}
+  .about p a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
   /* about portrait: looping stained-glass video that fades into the page */
-  .about-art{float:right;width:min(56%,375px);margin:-12px -32px 8px 8px;shape-outside:ellipse(42% 50%)}
+  .about-art{float:right;width:min(56%,375px);margin:-12px -32px 12px 24px;pointer-events:none}
   .about-art .vid{display:block;width:100%;height:auto;aspect-ratio:540/676;
-    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%);
-            mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%)}
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+            mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
   .about-art .vid-dark{display:none}
   [data-theme="dark"] .about-art .vid-light{display:none}
   [data-theme="dark"] .about-art .vid-dark{display:block}
@@ -585,6 +588,8 @@
   .sheet-ask .cm-btns{display:flex;flex-wrap:wrap;gap:12px}
   .sheet-ask .ask-btn{flex:0 0 auto;width:auto;margin:0;padding-left:22px;padding-right:22px}
   .cm-btns .ask-btn{flex:1 1 180px;width:auto;margin:0}
+  .cm-btns .mc-ask{flex:1 1 180px;width:auto;margin:0;justify-content:center}
+  .sheet-ask .mc-ask{flex:0 0 auto;width:auto;margin:0;padding-left:22px;padding-right:22px}
   /* ask a question / post a comment popup (quiz card style) */
   .qz.ask{z-index:95}
   .ask .ask-meta{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle)}
@@ -974,12 +979,35 @@
     body.has-card h1[aria-label^="fifty"]{font-size:clamp(34px,3.6vw,52px);line-height:1.1;white-space:nowrap;margin-top:6px}
     body.has-card .lede{margin-top:8px}
   }
+  /* headline always on one line (before and after the quiz) so more map shows on load */
+  h1[aria-label^="fifty"]{white-space:nowrap;max-width:none;font-size:clamp(22px,6.4vw,44px)}
+  @media (min-width:761px){ h1[aria-label^="fifty"]{font-size:clamp(34px,5.2vw,64px)} }
+  /* desktop results card: hangs from the header line, right edge lined up with the "dark mode" link */
+  @media (min-width:960px){
+    .you-card{top:var(--you-top,calc(-1 * clamp(16px,4vw,48px)));width:400px;
+      right:var(--you-right,calc(clamp(16px,2.6vw,24px) - clamp(12px,4vw,48px) - max(0px,(100vw - 1240px) / 2) + 4px))}
+    .you-face{border-top:0;border-radius:0 0 20px 20px;padding-top:24px}
+  }
 
   /* love quiz: animal picker */
   .qz-choices.animals{grid-template-columns:repeat(3,1fr);gap:12px}
   .qz-choice.animal{padding:12px 8px 14px}
   .qz-choice.animal img{display:block;width:100%;height:124px;object-fit:contain;margin:0 auto 6px}
   @media (max-width:520px){ .qz-choices.animals{gap:8px} .qz-choice.animal img{height:84px} }
+  /* animal picker: a deck of colorful playing cards, each its own color, faceted like stained glass */
+  .qz-choices.animals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .qz-choice.animal{position:relative;padding:20px 8px 30px;min-width:0;border-radius:14px;background-color:var(--card);color:#1B1B2F;aspect-ratio:5/7;display:flex;flex-direction:column;justify-content:center;
+    transform:rotate(var(--tilt));box-shadow:3px 4px 0 var(--shadow), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6.5px rgba(27,27,47,.35)}
+  .qz-choice.animal:hover{transform:translate(-2px,-4px) rotate(calc(var(--tilt) * -1));box-shadow:5px 7px 0 var(--shadow), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6.5px rgba(27,27,47,.35)}
+  .qz-choice.animal img{display:block;width:118%;margin-left:-9% !important;height:auto;max-height:130px;aspect-ratio:1;object-fit:contain;margin:0 auto 4px;filter:drop-shadow(0 3px 0 rgba(27,27,47,.18))}
+  .qz-choice.animal b{font-size:15px;line-height:1.1}
+  .qz-choice.animal .pc{position:absolute;font-style:normal;font-family:var(--display);font-weight:700;font-size:11px;line-height:1;text-align:center;color:#1B1B2F;opacity:.8}
+  .qz-choice.animal .pc-tl{top:9px;left:9px} .qz-choice.animal .pc-br{bottom:9px;right:9px;transform:rotate(180deg)}
+  .qz-choice.animal[aria-checked="true"]{background-color:var(--card);transform:translate(-2px,-6px) rotate(0deg) scale(1.04);
+    box-shadow:0 0 0 3px #1B1B2F, 0 0 0 7px #D4F25A, 5px 9px 0 7px var(--shadow), inset 0 0 0 5px rgba(255,255,255,.7), inset 0 0 0 6.5px rgba(27,27,47,.5)}
+  @media (max-width:760px){ .qz-choices.animals{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px} }
+  @media (max-width:520px){ .qz-choices.animals{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px} .qz-choice.animal{padding:16px 4px 17px;border-radius:10px} .qz-choice.animal b{font-size:11px} .qz-choice.animal .pc{font-size:8.5px} .qz-choice.animal .pc-tl{top:6px;left:6px} .qz-choice.animal .pc-br{bottom:6px;right:6px} }
+
   /* results card: the animal's head fills the 64px circle, ears / horns / hats break the top edge */
   .you-av.is-monie.is-animal img{left:-15.5px;top:-28.6px;width:95px;height:auto;clip-path:path("M15.5 0H79.5V60.6A32 32 0 0 1 15.5 60.6Z")}
   /* step 10: their animal dances inside the quiz card */
@@ -1019,8 +1047,156 @@
   @keyframes danceConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(520deg);opacity:0}}
   @media (max-width:520px){ .dance-bub{max-width:78%} .dance-who{width:76%} }
   @media (prefers-reduced-motion:reduce){ .dance-who,.dance-move,.dance-bub,.dance-conf i,.meet-say{animation:none !important} .qz-meet .dance-who{transform:translateX(-50%)} .dance-who{transform:translateX(-58%)} .dance-who.dance-full{transform:translateX(-60%)} }
+
+  /* ---------- + Feed the Map: header button + popup ---------- */
+  .site-brand{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;min-width:0}
+  .feed-btn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;font:700 12px/1 var(--sans);color:var(--text);background:transparent;
+    border:2px solid var(--border);border-radius:9px;padding:7px 12px 7px 9px;box-shadow:2px 2px 0 var(--shadow);transition:transform .15s, box-shadow .15s, background .15s, color .15s}
+  .feed-btn .plus{font:700 15px/1 var(--display);margin-top:-1px}
+  .feed-btn:hover,.feed-btn:focus-visible{background:var(--coral);color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--shadow)}
+  .feed-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+  .feed-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  /* phones: logo + Feed the Map on the first line; the menu and "work in progress" share the second */
+  @media (max-width:760px){ .site .site-nav{width:auto;flex:1 1 auto;order:2} .site .wip{order:3} }
+  @media (hover:none){ .feed-btn:active{background:var(--coral);color:var(--ink)} }
+
+  /* roomy padding: 48px around (22px on phones). The scroll area keeps a fixed 12px scrollbar lane plus 4px,
+     and the top bar gets the same 16px, so inputs end exactly where the close button ends */
+  .ftm .qz-card{width:min(620px,100%);display:flex;flex-direction:column;overflow:hidden;padding:40px 32px 40px 48px}
+  .ftm .qz-top{padding-right:16px;flex:0 0 auto;margin-bottom:8px}
+  .ftm-step-label{letter-spacing:.12em}
+  .ftm-step[hidden]{display:none}
+  .ftm .qz-actions .btn[hidden]{display:none}
+  /* question 4: the quiz's industry cards, one pick, in a short scroll box with a small lime scrollbar */
+  .ftm-ind-box{max-height:212px;overflow-y:auto;overscroll-behavior:contain;padding:3px 8px 6px 2px;margin-right:-2px;border-radius:14px}
+  @supports not selector(::-webkit-scrollbar){ .ftm-ind-box{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
+  .ftm-ind-box::-webkit-scrollbar{width:8px}
+  .ftm-ind-box::-webkit-scrollbar-button{display:none;height:0}
+  .ftm-ind-box::-webkit-scrollbar-track{background:#D4F25A;border-radius:999px;margin:4px 0}
+  .ftm-ind-box::-webkit-scrollbar-thumb{background:#8DAE1E;border-radius:999px;border:2px solid #D4F25A}
+  .ftm-ipick .zopt .cb{border-radius:50%}
+  .ftm-ipick .zopt[aria-checked="true"]{border:2px solid var(--border);background:var(--accent-soft);box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+  .ftm-ipick .zopt[aria-checked="true"] .cb{background:var(--cobalt);border-color:var(--cobalt)}
+  .ftm-ipick .zopt[aria-checked="true"] .cb::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+  .ftm-ipick .zopt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (max-width:560px){ .ftm-ind-box{max-height:250px} }
+  @media (max-width:899px){ #ftmForm.step2 .ftm-side{display:none} }
+  @media (max-width:560px){ .ftm .qz-card{padding:22px 10px 20px 22px} }
+  /* the scroll area sits inside the card's padding, so its bar never touches the rounded edge */
+  .ftm-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 4px 0 0;scrollbar-gutter:stable}
+  /* Firefox: standard properties. Chrome/Safari use the rounded ::-webkit-scrollbar styles below */
+  @supports not selector(::-webkit-scrollbar){ .ftm-scroll{scrollbar-width:thin;scrollbar-color:#8DAE1E #D4F25A} }
+  .ftm-scroll::-webkit-scrollbar-button{display:none;height:0}
+  .ftm-scroll::-webkit-scrollbar{width:12px}
+  .ftm-scroll::-webkit-scrollbar-track{background:#D4F25A;border-radius:999px;margin:4px 0 8px}
+  .ftm-scroll::-webkit-scrollbar-thumb{background:#8DAE1E;border-radius:999px;border:3px solid #D4F25A}
+  .ftm-scroll::-webkit-scrollbar-thumb:hover{background:#6F8C12}
+  @media (min-width:900px){
+    .ftm .qz-card{width:min(1000px,100%);min-height:min(585px,calc(100dvh - 32px))}   /* same height on both steps */
+    #ftmForm:not([hidden]){display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:start}
+    .ftm-side{position:sticky;top:0}
+    .ftm-main .ftm-q:first-child{margin-top:4px}
+    .ftm .ftm-main .qz-textarea{min-height:110px;height:110px;resize:none;padding-bottom:22px}
+    /* the character count sits inside the comment box, bottom right */
+    .ftm .ftm-main .count{position:relative;height:0;margin:0 14px 0 0;transform:translateY(-29px);pointer-events:none;line-height:1.2}
+    .ftm .ftm-main .ftm-q.ftm-q-sub{margin:8px 0 6px}
+    .ftm .ftm-main .qz-actions{margin-top:16px}
+    .ftm .ftm-hero{margin-bottom:18px}
+    .ftm .qz-card #ftmTitle{margin-bottom:6px}
+    .ftm .ftm-main .ftm-step .ftm-q:first-child{margin-top:4px}
+  }
+  .ftm .ask-meta i{background:var(--coral)}
+  .ftm-hero{display:flex;align-items:flex-end;gap:4px;margin:0 0 20px}
+  .ftm-say{align-self:center;margin:0 0 22px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+  .ftm-say .ftm-bubble{margin:0}
+  .ftm .ftm-anon{margin:0 0 0 4px;font:400 13px/1.4 var(--sans);color:var(--text-muted)}
+  .ftm-heart{width:1.05em;height:1.05em;fill:var(--cobalt);vertical-align:-.17em;margin-left:.1em}
+  [data-theme="dark"] .ftm-heart{fill:var(--chartreuse)}
+  .ftm .ftm-q-sub{margin-top:4px}
+  .ftm .ftm-q .opt{font:500 13px/1 var(--sans);color:var(--text-subtle);letter-spacing:0}
+  /* the SVG has room around her; negative margins trim it so she's drawn 172px tall */
+  .ftm-monie{width:240px;height:220px;flex:0 0 auto;margin:-30px -38px -22px -51px}
+  [data-theme="dark"] .ftm-monie{filter:drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper)) drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper)) drop-shadow(4px 4px 0 var(--cobalt))}
+  .ftm .ftm-bubble{color:var(--ink)}
+  .ftm-bubble{position:relative;align-self:center;margin:0 0 48px 10px;padding:12px 18px;background:var(--chartreuse);color:var(--ink);
+    font:600 clamp(18px,3.4vw,22px)/1.15 var(--display);letter-spacing:-.01em;border:2px solid var(--border);border-radius:20px;box-shadow:4px 4px 0 var(--shadow);transform:rotate(-3deg)}
+  .ftm-bubble::before{content:"";position:absolute;left:-12px;bottom:14px;width:18px;height:18px;background:var(--chartreuse);
+    border-left:2px solid var(--border);border-bottom:2px solid var(--border);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 0 4px}
+  .ftm .qz-card h2{margin:0 0 10px}
+  .ftm .qz-card #ftmTitle{text-transform:none}
+  .ftm-intro{font-size:15px !important}
+  .ftm .ftm-q{display:block;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;margin:20px 0 8px;color:var(--text)}
+  .ftm .ftm-q .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--cobalt);color:#fff;font:700 13px/1 var(--sans);vertical-align:1px}
+  .ftm .ftm-q small{display:block;margin:6px 0 0 32px;font:400 13px/1.45 var(--sans);color:var(--text-subtle);letter-spacing:0}
+  .ftm .combo-input{width:100%}
+  .ftm-select-wrap{position:relative}
+  .ftm-select-wrap::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--text);border-bottom:2.5px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .ftm-select,.ftm-input{width:100%;font:500 16px/1.3 var(--sans);color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:12px 14px}
+  .ftm-select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+  .ftm-input{margin-top:8px}
+  .ftm-select:focus-visible,.ftm-input:focus-visible,.ftm .qz-textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm .qz-textarea{min-height:130px}
+  .ftm .qz-hint{font-size:13px;line-height:1.45}
+  .ftm #ftmHint:empty{display:none}
+  /* "i" next to question 1: hover or focus shows what was pre-filled (tip opens below, so the scroll area never clips it) */
+  .ftm-info{position:relative;display:inline-flex;vertical-align:-3px;margin-left:6px}
+  .ftm-info[hidden]{display:none}
+  .ftm-info-btn{all:unset;box-sizing:border-box;cursor:help;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--cobalt)}
+  [data-theme="dark"] .ftm-info-btn{color:var(--chartreuse)}
+  .ftm-info-btn svg{width:18px;height:18px}
+  .ftm-info-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm-tip{position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,-4px);z-index:3;width:max-content;max-width:240px;
+    padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--paper);font:500 13px/1.4 var(--sans);letter-spacing:0;
+    box-shadow:3px 3px 0 var(--coral);opacity:0;pointer-events:none;transition:opacity .15s, transform .15s}
+  [data-theme="dark"] .ftm-tip{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--cobalt)}
+  .ftm-tip::after{content:"";position:absolute;left:50%;bottom:100%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--ink)}
+  [data-theme="dark"] .ftm-tip::after{border-bottom-color:var(--paper)}
+  .ftm-info:hover .ftm-tip,.ftm-info-btn:focus-visible + .ftm-tip{opacity:1;transform:translate(-50%,0)}
+  /* thank-you screen: the peace-sign Monie hops in, the bubble pops */
+  .ftm-done{max-width:560px;margin:0 auto;padding:8px 0 4px;text-align:center}
+  @media (min-width:900px){
+    .ftm-done.copying{max-width:none;display:grid;grid-template-columns:350px 1fr;gap:0 48px;align-items:center;text-align:left;padding-top:0}
+    .ftm-done.copying .ftm-done-hero{justify-content:flex-start;margin-bottom:24px}
+    .ftm-done.copying #ftmDoneText{font-size:15px}
+  }
+  .ftm .req{color:#D9481C;margin-left:3px;font-weight:700}
+  [data-theme="dark"] .ftm .req{color:var(--coral)}
+  .ftm-copy{text-align:left;margin-top:6px}
+  .ftm-copy[hidden],.ftm-copied[hidden],#ftmDoneActions[hidden]{display:none}
+  .ftm .ftm-copy .ftm-q{margin:0 0 6px}
+  .ftm .ftm-copy .ftm-input{margin:0}
+  .ftm .ftm-copy-note{font-size:13px;line-height:1.45;color:var(--text-subtle);margin:8px 0 12px}
+  .ftm-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;color:var(--text)}
+  .ftm-check em{font-style:normal;color:var(--text-subtle)}
+  .ftm-check input{position:absolute;opacity:0;width:1px;height:1px}
+  .ftm-check .box{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:6px;border:2px solid var(--border);background:var(--surface);display:grid;place-items:center}
+  .ftm-check input:checked + .box{background:var(--cobalt);border-color:var(--cobalt)}
+  .ftm-check input:checked + .box::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .ftm-check input:focus-visible + .box{outline:2px solid var(--focus);outline-offset:2px}
+  .ftm-copy #ftmCopyHint:empty{display:none}
+  .ftm-done-hero{justify-content:center;margin:0 0 34px}
+  .ftm-done .ftm-say{margin-bottom:60px}
+  .ftm-done .qz-actions{justify-content:center}
+  .ftm-peace{animation:ftmHop 1.1s cubic-bezier(.34,1.56,.64,1) both, ftmBob 2.2s ease-in-out 1.1s infinite}
+  .ftm-done .ftm-bubble{animation:ftmPop .5s cubic-bezier(.34,1.56,.64,1) .35s both}
+  @keyframes ftmHop{0%{opacity:0;transform:translateY(40px) scale(.85)}60%{opacity:1;transform:translateY(-10px) scale(1.02)}100%{transform:none}}
+  @keyframes ftmBob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+  @keyframes ftmPop{0%{opacity:0;transform:scale(.6) rotate(-10deg)}100%{opacity:1;transform:rotate(-3deg)}}
+  @media (prefers-reduced-motion:reduce){ .ftm-peace,.ftm-done .ftm-bubble{animation:none} }
+  @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} }
 </style>
 <style>
+
+  /* ===== felt-marker style: characters, map, paper + watercolor backgrounds ===== */
+  html{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -1.5 .62'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.5'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.06'/%3E%3C/svg%3E");background-size:300px 300px}
+  [data-theme="dark"] html{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -1.3 .5'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.55'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.05'/%3E%3C/svg%3E")}
+  body{background:transparent}
+  .qz-card,.cm-card,.sheet,.you-card,#mcPanel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -1.5 .62'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.5'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.06'/%3E%3C/svg%3E");background-size:300px 300px}
+  [data-theme="dark"] .qz-card,[data-theme="dark"] .cm-card,[data-theme="dark"] .sheet,[data-theme="dark"] .you-card,[data-theme="dark"] #mcPanel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -1.3 .5'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.55'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.05'/%3E%3C/svg%3E")}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='120' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='3' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .15' result='gr'/%3E%3CfeComposite in='b' in2='gr' operator='in'/%3E%3C/filter%3E%3Cfilter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='1' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url%28%23w%29'%3E%3Cellipse cx='90' cy='40' rx='340' ry='265' fill='%232F4BFF' fill-opacity='0.220' stroke='%232F4BFF' stroke-opacity='0.352' stroke-width='6'/%3E%3Cellipse cx='-60' cy='560' rx='230' ry='179' fill='%232F4BFF' fill-opacity='0.140' stroke='%232F4BFF' stroke-opacity='0.224' stroke-width='6'/%3E%3Cellipse cx='1530' cy='80' rx='320' ry='250' fill='%23FF8A65' fill-opacity='0.260' stroke='%23FF8A65' stroke-opacity='0.416' stroke-width='6'/%3E%3Cellipse cx='820' cy='1030' rx='230' ry='179' fill='%23FF8A65' fill-opacity='0.160' stroke='%23FF8A65' stroke-opacity='0.256' stroke-width='6'/%3E%3Cellipse cx='1480' cy='910' rx='340' ry='265' fill='%23D4F25A' fill-opacity='0.420' stroke='%23D4F25A' stroke-opacity='0.672' stroke-width='6'/%3E%3Cellipse cx='250' cy='1000' rx='210' ry='164' fill='%23D4F25A' fill-opacity='0.320' stroke='%23D4F25A' stroke-opacity='0.512' stroke-width='6'/%3E%3Cellipse cx='1180' cy='-50' rx='210' ry='164' fill='%238A7CFF' fill-opacity='0.180' stroke='%238A7CFF' stroke-opacity='0.288' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+  [data-theme="dark"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='120' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='3' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .15' result='gr'/%3E%3CfeComposite in='b' in2='gr' operator='in'/%3E%3C/filter%3E%3Cfilter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='1' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url%28%23w%29'%3E%3Cellipse cx='90' cy='40' rx='340' ry='265' fill='%232F4BFF' fill-opacity='0.275' stroke='%232F4BFF' stroke-opacity='0.440' stroke-width='6'/%3E%3Cellipse cx='-60' cy='560' rx='230' ry='179' fill='%232F4BFF' fill-opacity='0.175' stroke='%232F4BFF' stroke-opacity='0.280' stroke-width='6'/%3E%3Cellipse cx='1530' cy='80' rx='320' ry='250' fill='%23FF8A65' fill-opacity='0.325' stroke='%23FF8A65' stroke-opacity='0.520' stroke-width='6'/%3E%3Cellipse cx='820' cy='1030' rx='230' ry='179' fill='%23FF8A65' fill-opacity='0.200' stroke='%23FF8A65' stroke-opacity='0.320' stroke-width='6'/%3E%3Cellipse cx='1480' cy='910' rx='340' ry='265' fill='%23D4F25A' fill-opacity='0.525' stroke='%23D4F25A' stroke-opacity='0.840' stroke-width='6'/%3E%3Cellipse cx='250' cy='1000' rx='210' ry='164' fill='%23D4F25A' fill-opacity='0.400' stroke='%23D4F25A' stroke-opacity='0.640' stroke-width='6'/%3E%3Cellipse cx='1180' cy='-50' rx='210' ry='164' fill='%238A7CFF' fill-opacity='0.225' stroke='%238A7CFF' stroke-opacity='0.360' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");opacity:.42}
+  .map .fill,.cm-shape .s-fill{filter:url(#mmFeltMap)}
+  .map .shadow,.cm-shape .s-shadow{filter:url(#mmFeltShadow)}
   /* ===== Stained-glass exploration ===== */
   .map .c0 .fill{fill:url(#mmg-0)} .map .c1 .fill{fill:url(#mmg-1)} .map .c2 .fill{fill:url(#mmg-2)} .map .c3 .fill{fill:url(#mmg-3)} .map .c4 .fill{fill:url(#mmg-4)}
   .map .st.c0:hover .fill,.map .st.c0.on .fill{fill:url(#mmg-0h)} .map .st.c1:hover .fill,.map .st.c1.on .fill{fill:url(#mmg-1h)}
@@ -1045,7 +1221,10 @@
   (function(){var t='light';try{t=localStorage.getItem('mm-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <header class="site">
+  <div class="site-brand">
   <a class="logo" href="#" id="logoLink" aria-label="move ♥ me, home"><span>move</span><svg class="logo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg><span>me</span></a>
+  <button class="feed-btn" id="feedBtn" type="button" aria-haspopup="dialog"><span class="plus" aria-hidden="true">+</span> Feed the Map</button>
+  </div>
   <p class="wip" aria-label="Work in progress"><span class="wip-d" aria-hidden="true">- - - - </span>WORK IN PROGRESS<span class="wip-d" aria-hidden="true"> - - - -</span></p>
   <nav class="site-nav" aria-label="Main">
     <a href="#" id="navMap" class="navlink">Map</a>
@@ -1058,12 +1237,12 @@
   <p class="eyebrow">About Move ♥ Me</p>
   <h1>for love, for work, or <span class="hl">both</span>.</h1>
   <figure class="about-art">
-    <video class="vid vid-light" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-light-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-light.webm" type="video/webm"><source src="assets/about/about-heatherlee-light.mp4" type="video/mp4"></video><video class="vid vid-dark" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-dark-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-dark.webm" type="video/webm"><source src="assets/about/about-heatherlee-dark.mp4" type="video/mp4"></video>
+    <video class="vid vid-light" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-light-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses, drawn in ink and watercolor in a cozy room at night"><source src="assets/about/about-heatherlee-light.webm" type="video/webm"><source src="assets/about/about-heatherlee-light.mp4" type="video/mp4"></video><video class="vid vid-dark" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-dark-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses, drawn in ink and watercolor in a cozy room at night"><source src="assets/about/about-heatherlee-dark.webm" type="video/webm"><source src="assets/about/about-heatherlee-dark.mp4" type="video/mp4"></video>
   </figure>
-  <p>This experience is for those who want to find love, or a job, or maybe both. Studies probably show that people are willing to move for love, or move for a job. And now more than ever, I’m willing to bet people are getting a bit more desperate, a lot more bold. I don’t need to see the research to know people in America <i>will</i> move to a new state to start a relationship, or start a new job. Heck, mid-career job switchers, divorcees, recent widowers, and workaholics finally looking to settle down, are all just as likely to jump state borders.</p>
-  <p>We love love, we love our careers. But both the dating scene and job market are uncertain at the moment (iykyk)..</p>
-  <p>This tool was created for the curious love seekers and career builders. The ones who’d actually book a trip for a date, or a job interview, or both.</p>
-  <p class="strong">Are you one of them? Check out this map and take the Move ♥ Me intro quiz to see what places in the world (well, in America) are most likely to move you..</p>
+  <p>This experience is for the movers &amp; shakers. Post pandemic, studies show people in the US are increasingly willing to move for love, or move for a job, sometimes for both. In fact, as 2026 closes some folks are getting a bit more desperate, and a lot more bold and curious about switching things up and bouncing between states. I personally know mid-career job switchers, divorcees, newlyweds, widowers, single moms, and multi-state workaholics finally looking to settle down. All of them are curious about crossing state borders to start something new.</p>
+  <p>We love love and we love our careers. And with both the dating scene and job markets feeling scary and uncertain at the moment, gathering as much information as possible is always worth it.</p>
+  <p>Before you actually book that date, or work interview, explore the map. Learn a thing or two about the places you're curious about. Get recent job data, read comments from real people living in cities you're interested in (coming soon), link out to open roles, and ask questions along the way.</p>
+  <p class="strong">To get started, take the <a href="#quiz">Move ♥ Me intro quiz</a> to see what places on the map are most likely to move you..</p>
   <a class="btn btn-cta" href="#" id="exploreMap">Explore the map</a>
   <div class="sig-row">
   <p class="signature" aria-label="xoxo, Heatherlee"><span class="xo" aria-hidden="true">xoxo</span><span class="name" aria-hidden="true">Heatherlee</span></p>
@@ -1093,7 +1272,7 @@
         </div>
         <div class="you-rows">
           <p class="you-eyebrow">your move ♥ me</p>
-          <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b></span></span></p>
+          <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b> <span class="fun-tag">✨ just for fun</span></span></span></p>
           <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake the quiz</a> <a href="#chat" id="cardConvo">continue the convo</a></p>
           <p class="you-row" id="resJobs" hidden><span>You work in <b id="resInd"></b></span></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
@@ -1286,12 +1465,18 @@
     <section class="qz-screen" data-step="7" hidden>
       <h2 id="qzTitle7">pick which animal resonates with you the most.</h2>
       <div class="qz-choices animals" id="animalGroup" role="radiogroup" aria-labelledby="qzTitle7">
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="panda"><img src="images/avatars/panda/portrait/base-A.svg" alt=""><b>panda</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion"><img src="images/avatars/lion/portrait/base-A.svg" alt=""><b>lion</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon"><img src="images/avatars/dragon/portrait/base-A.svg" alt=""><b>dragon</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="deer"><img src="images/avatars/deer/portrait/base-A.svg" alt=""><b>deer</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bluejay"><img src="images/avatars/bluejay/portrait/base-A.svg" alt=""><b>blue jay</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dolphin"><img src="images/avatars/dolphin/portrait/base-A.svg" alt=""><b>dolphin</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="panda" style="--card:#D4F25A;--tilt:-1.4deg"><i class="pc pc-tl" aria-hidden="true">A<br>♥</i><i class="pc pc-br" aria-hidden="true">A<br>♥</i><img src="images/real/panda.svg" alt=""><b>panda</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion" style="--card:#FF8A65;--tilt:0.9deg"><i class="pc pc-tl" aria-hidden="true">K<br>♦</i><i class="pc pc-br" aria-hidden="true">K<br>♦</i><img src="images/real/lion.svg" alt=""><b>lion</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon" style="--card:#A99BFF;--tilt:-0.6deg"><i class="pc pc-tl" aria-hidden="true">Q<br>♣</i><i class="pc pc-br" aria-hidden="true">Q<br>♣</i><img src="images/real/dragon.svg" alt=""><b>dragon</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="deer" style="--card:#E9C46A;--tilt:1.3deg"><i class="pc pc-tl" aria-hidden="true">J<br>♠</i><i class="pc pc-br" aria-hidden="true">J<br>♠</i><img src="images/real/deer.svg" alt=""><b>deer</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bluejay" style="--card:#8DB8FF;--tilt:-1deg"><i class="pc pc-tl" aria-hidden="true">10<br>♥</i><i class="pc pc-br" aria-hidden="true">10<br>♥</i><img src="images/real/bluejay.svg" alt=""><b>blue jay</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dolphin" style="--card:#6FD8CB;--tilt:0.5deg"><i class="pc pc-tl" aria-hidden="true">9<br>♦</i><i class="pc pc-br" aria-hidden="true">9<br>♦</i><img src="images/real/dolphin.svg" alt=""><b>dolphin</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="raccoon" style="--card:#CDBBFF;--tilt:-1.4deg"><i class="pc pc-tl" aria-hidden="true">8<br>♣</i><i class="pc pc-br" aria-hidden="true">8<br>♣</i><img src="images/real/raccoon.svg" alt=""><b>raccoon</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="otter" style="--card:#FFB892;--tilt:0.9deg"><i class="pc pc-tl" aria-hidden="true">7<br>♠</i><i class="pc pc-br" aria-hidden="true">7<br>♠</i><img src="images/real/otter.svg" alt=""><b>otter</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="owl" style="--card:#F4D774;--tilt:-0.6deg"><i class="pc pc-tl" aria-hidden="true">6<br>♥</i><i class="pc pc-br" aria-hidden="true">6<br>♥</i><img src="images/real/owl.svg" alt=""><b>owl</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bunny" style="--card:#FFC4D3;--tilt:1.3deg"><i class="pc pc-tl" aria-hidden="true">5<br>♦</i><i class="pc pc-br" aria-hidden="true">5<br>♦</i><img src="images/real/bunny.svg" alt=""><b>bunny</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="squirrel" style="--card:#A9E6B1;--tilt:-1deg"><i class="pc pc-tl" aria-hidden="true">4<br>♣</i><i class="pc pc-br" aria-hidden="true">4<br>♣</i><img src="images/real/squirrel.svg" alt=""><b>squirrel</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="turtle" style="--card:#86D3EE;--tilt:0.5deg"><i class="pc pc-tl" aria-hidden="true">3<br>♠</i><i class="pc pc-br" aria-hidden="true">3<br>♠</i><img src="images/real/turtle.svg" alt=""><b>turtle</b></button>
       </div>
     </section>
 
@@ -1356,6 +1541,7 @@
       <div class="cm-btns">
         <button class="btn btn-primary ask-btn" type="button" data-ask="question" data-from="city">Ask a question</button>
         <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="city">Post a comment</button>
+        <button class="btn btn-secondary mc-ask" type="button" data-monie="city"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </div>
   </div>
@@ -1430,6 +1616,99 @@
     </section>
   </div>
 </div>
+<div class="qz ask ftm" id="ftmModal" hidden>
+  <div class="qz-bg" data-close></div>
+  <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="ftmTitle" aria-describedby="ftmIntro">
+    <div class="qz-top"><span class="ask-meta"><i aria-hidden="true"></i>feed the map<span class="ftm-step-label" id="ftmStepLabel"> · step 1 of 2</span></span>
+      <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <div class="ftm-scroll">
+    <section id="ftmForm">
+      <div class="ftm-side">
+      <div class="ftm-hero">
+        <img class="ftm-monie" src="images/monie-work/tea.svg" alt="Monie the fox kitty in a suit, grinning with a steaming mug of tea" width="240" height="220">
+        <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">you got the tea?</p><p class="ftm-anon">Anonymous: no names or emails needed.</p></div>
+      </div>
+      <h2 id="ftmTitle">Feed the map!</h2>
+      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there, please submit it to make this map smarter. We appreciate your support <svg class="ftm-heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg></p>
+      </div>
+      <div class="ftm-main">
+      <div class="ftm-step" id="ftmStep1">
+      <label class="ftm-q" for="ftmPlaceInput" id="ftmPlaceLabel"><span class="n" aria-hidden="true">1</span>What city/state are you commenting about?<span class="req" aria-hidden="true">*</span><span class="ftm-info" id="ftmFilled" hidden><button class="ftm-info-btn" type="button" aria-label="About the filled-in answers" aria-describedby="ftmFilledTip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.2" fill="currentColor"/></svg></button><span class="ftm-tip" role="tooltip" id="ftmFilledTip">We filled in what you told us. Edit anything.</span></span></label>
+      <div class="combo" id="ftmPlaceCombo" data-mode="single">
+        <div class="combo-field">
+          <span class="combo-input-wrap"><span class="combo-ghost" aria-hidden="true"></span><input class="combo-input" id="ftmPlaceInput" type="text" aria-required="true" role="combobox" aria-expanded="false" aria-controls="ftmPlaceList" aria-autocomplete="both" aria-labelledby="ftmPlaceLabel" placeholder="Start typing a city or state…" autocomplete="off" spellcheck="false"></span>
+        </div>
+        <ul class="combo-list" id="ftmPlaceList" role="listbox" hidden></ul>
+      </div>
+
+      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<span class="req" aria-hidden="true">*</span><small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></label>
+      <textarea class="qz-textarea" id="ftmText" maxlength="1000" aria-required="true" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
+      <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
+      <label class="ftm-q ftm-q-sub" for="ftmType">Comment type <span class="opt">(optional)</span></label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmType">
+        <option value="">Choose a type…</option>
+        <option value="Dating / finding love">Comment about dating/finding love here</option>
+        <option value="Job market">Comment about the job market here</option>
+        <option value="Raising a family">Comment about raising a family here</option>
+        <option value="Being new here">Comment about being new here</option>
+      </select></div>
+      </div>
+      <div class="ftm-step" id="ftmStep2" hidden>
+      <label class="ftm-q" for="ftmLong" id="ftmLongLabel"><span class="n" aria-hidden="true">3</span>How long did you live/work there?<span class="req" aria-hidden="true">*</span></label>
+      <div class="ftm-select-wrap"><select class="ftm-select" id="ftmLong" aria-required="true">
+        <option value="">Choose how long…</option>
+        <option value="Less than 1 year">Less than 1 year</option>
+        <option value="1–2 years">1–2 years</option>
+        <option value="3–5 years">3–5 years</option>
+        <option value="6–10 years">6–10 years</option>
+        <option value="10+ years">10+ years</option>
+      </select></div>
+
+      <p class="ftm-q" id="ftmIndLabel"><span class="n" aria-hidden="true">4</span>What industry were you working in?<span class="req" aria-hidden="true">*</span></p>
+      <div class="ftm-ind-box"><div class="zpick ipick ftm-ipick" id="ftmIndPick" role="radiogroup" aria-required="true" aria-labelledby="ftmIndLabel"></div></div>
+      <label class="sr-only" for="ftmIndOther">Your industry</label>
+      <input class="ftm-input" id="ftmIndOther" type="text" maxlength="60" placeholder="Type your industry or job" hidden>
+      </div>
+
+      <p class="qz-hint" id="ftmHint" aria-live="polite"></p>
+      <div class="qz-actions">
+        <button class="btn btn-ghost" type="button" data-close id="ftmCancel">Cancel</button>
+        <button class="btn btn-ghost" type="button" id="ftmBack" hidden><span class="arr" aria-hidden="true">←</span> Back</button>
+        <button class="btn btn-primary" type="button" id="ftmNext" aria-disabled="true">Next <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary" type="button" id="ftmSend" aria-disabled="true" hidden>Submit <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+      </div>
+    </section>
+    <section id="ftmDone" hidden>
+      <div class="ftm-done" id="ftmDoneWrap">
+      <div class="ftm-done-side">
+      <div class="ftm-hero ftm-done-hero">
+        <img class="ftm-monie ftm-peace" src="images/monie-work/peace.svg" alt="Monie the fox kitty in a suit, grinning and throwing up a peace sign" width="240" height="220">
+        <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">thanks for the tea!</p></div>
+      </div>
+      <h2 class="sr-only" tabindex="-1" id="ftmDoneTitle">thanks for the tea!</h2>
+      <p id="ftmDoneText">Your comment is in. Every one makes the map a little smarter for the next person thinking about a move.</p>
+      </div>
+      <div class="ftm-done-main">
+      <div class="qz-actions" id="ftmDoneActions"><button class="btn btn-ghost" type="button" id="ftmCopyOpen">Email me a copy</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      <form class="ftm-copy" id="ftmCopy" hidden novalidate>
+        <label class="ftm-q" for="ftmEmail">Your email</label>
+        <input class="ftm-input" id="ftmEmail" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" aria-describedby="ftmCopyNote">
+        <p class="ftm-copy-note" id="ftmCopyNote">We'll use your email one time, to send you a copy of this comment. It won't be kept, sold, used for anything else or signed up for anything beyond this commenting feature.</p>
+        <label class="ftm-check"><input type="checkbox" id="ftmOptIn"><span class="box" aria-hidden="true"></span><span>Heatherlee may email me in the future to say thanks, ask for more feedback or invite me to paid research. <em>(Optional. If you check this, your email is saved for that.)</em></span></label>
+        <p class="qz-hint" id="ftmCopyHint" aria-live="polite"></p>
+        <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmCopyCancel">Back</button><button class="btn btn-primary" type="submit" id="ftmCopySend">Send my copy <span class="arr" aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="ftm-copied" id="ftmCopied" hidden>
+        <p id="ftmCopiedText">Sent! Check your inbox in a minute or two.</p>
+        <div class="qz-actions"><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
+      </div>
+      </div>
+      </div>
+    </section>
+    </div>
+  </div>
+</div>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" aria-hidden="true" tabindex="-1">
   <div class="topbar"><p class="over" id="sOver">dating guide</p><button class="x" id="close" type="button" aria-label="Close">
@@ -1447,6 +1726,7 @@
       <div class="cm-btns">
         <button class="btn btn-secondary ask-btn" type="button" data-ask="question" data-from="sheet">Ask a question</button>
         <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="sheet">Post a comment</button>
+        <button class="btn btn-secondary mc-ask" type="button" data-monie="sheet"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </section>
   </div>
@@ -2605,7 +2885,7 @@ document.getElementById("quizLink").addEventListener("click", e => { e.preventDe
 // Industry Monies ("Monie: character sheet + fan kits"): outfit 1 for each quiz industry, all three Other looks,
 // and the 28 "jobs we missed" for written-in answers
 // user avatars (6 animals, "Prism + Features" style, base + 64 job outfits) live in images/avatars/<animal>/portrait/<slug>.svg
-const AV_BASE = "images/avatars/", ANIMALS = [["panda", "Panda"], ["lion", "Lion"], ["dragon", "Dragon"], ["deer", "Deer"], ["bluejay", "Blue Jay"], ["dolphin", "Dolphin"]];
+const AV_BASE = "images/avatars/", ANIMALS = [["panda", "Panda"], ["lion", "Lion"], ["dragon", "Dragon"], ["deer", "Deer"], ["bluejay", "Blue Jay"], ["dolphin", "Dolphin"], ["raccoon", "Raccoon"], ["otter", "Otter"], ["owl", "Owl"], ["bunny", "Bunny"], ["squirrel", "Squirrel"], ["turtle", "Turtle"]];
 const animalName = k => (ANIMALS.find(a => a[0] === k) || [k, k])[1];
 const MONIE_WORK = {"Tech & software": {"slug": "tech-developer", "label": "software developer"}, "Healthcare": {"slug": "health-doctor", "label": "doctor"}, "Education": {"slug": "edu-teacher", "label": "teacher"}, "Finance & business": {"slug": "finance-banker", "label": "banker"}, "Creative & design": {"slug": "creative-painter", "label": "painter"}, "Retail & hospitality": {"slug": "hospitality-chef", "label": "chef"}, "Trades & construction": {"slug": "trades-builder", "label": "builder"}, "Government & nonprofit": {"slug": "gov-civil-servant", "label": "civil servant"}, "Marketing & media": {"slug": "marketing-marketer", "label": "marketer"}, "Science & research": {"slug": "science-lab", "label": "lab scientist"}, "Transportation & logistics": {"slug": "transport-pilot", "label": "pilot"}}
 const MONIE_OTHER = [{"slug": "other-pro-blazer", "label": "work look"}, {"slug": "other-pro-turtleneck", "label": "work look"}, {"slug": "other-pro-vest", "label": "work look"}]
@@ -2624,9 +2904,15 @@ const ANIMAL_TEXT = {
   bluejay: "The <b>blue jay</b> resonates with you. Likely due to your honest self-expression. You are curious and adaptable, and like the jays, are fiercely protective of what’s yours.",
   dolphin: "The <b>dolphin</b> resonates with you, probably because of your joy. You embrace playfulness and enjoy your freedom. You’re an excellent communicator, and community-oriented.",
   lion: "The <b>lion</b> resonates with you with good reason. You are strong, with a quiet presence and sense of responsibility and pride for your community. You are courageous and protective.",
-  dragon: "The <b>dragon</b> resonates with you because you are a mystical creature who is wise and rising to your inner potential. You know your raw power and are likely undergoing major transformation. Embrace your leadership potential."
+  dragon: "The <b>dragon</b> resonates with you because you are a mystical creature who is wise and rising to your inner potential. You know your raw power and are likely undergoing major transformation. Embrace your leadership potential.",
+  raccoon: "The <b>raccoon</b> resonates with you because you are clever and resourceful. You can make something wonderful out of whatever life hands you, and your curiosity keeps you young at heart. You’re playful, a little mischievous, and loyal to your crew.",
+  otter: "The <b>otter</b> resonates with you, probably because you know how to play and how to hold on to the people you love. You’re joyful, social and quick to adapt, and you find ease in going with the flow.",
+  owl: "The <b>owl</b> resonates with you because you see what others miss. You are wise, observant and calm under pressure, and people come to you for perspective. You trust your intuition, even in the dark.",
+  bunny: "The <b>bunny</b> resonates with you because of your soft heart and quick mind. You are gentle, sensitive and creative, and you notice the little things that make people feel cared for. You bring abundance and fresh starts wherever you hop.",
+  squirrel: "The <b>squirrel</b> resonates with you because you are energetic, prepared and always planning ahead. You balance work and play, you’re resourceful when things get tight, and your enthusiasm is contagious.",
+  turtle: "The <b>turtle</b> resonates with you because you know slow and steady gets you there. You are patient, grounded and wise, you carry home with you wherever you go, and you protect your peace."
 };
-const ANIMAL_PLURAL = { panda: "panda bears", lion: "lions", dragon: "dragons", deer: "deer", bluejay: "blue jays", dolphin: "dolphins" };
+const ANIMAL_PLURAL = { panda: "panda bears", lion: "lions", dragon: "dragons", deer: "deer", bluejay: "blue jays", dolphin: "dolphins", raccoon: "raccoons", otter: "otters", owl: "owls", bunny: "bunnies", squirrel: "squirrels", turtle: "turtles" };
 function danceConfetti(id){
   const conf = document.getElementById(id), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
   conf.innerHTML = Array.from({ length: 20 }, (_, i) => {
@@ -3175,6 +3461,8 @@ askM.addEventListener("keydown", e => {
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
 document.addEventListener("click", e => {
+  const m = e.target.closest("[data-monie]");
+  if (m) { const city = m.dataset.monie === "city", ctx = city ? cityCtx : sheetCtx; if (!ctx) return; city ? closeCity() : closeSheet(); if (window.monieAbout) window.monieAbout(ctx); return; }
   const b = e.target.closest(".ask-btn"); if (!b) return;
   openAsk(b.dataset.ask, b.dataset.from === "city" ? cityCtx : sheetCtx, b);
 });
@@ -3241,10 +3529,180 @@ btn.addEventListener("click", () => {
   try { localStorage.setItem("mm-theme", next); } catch(e){}
   syncLabel();
 });
+
+
+// ---------- + Feed the Map: anyone can add a note about a city or state ----------
+// Sent as a "comment" with placeType "feed", so even an older Apps Script saves it (Comments tab);
+// the current script spots placeType "feed", saves it to the Feed the Map Sheet and emails Heatherlee.
+const ftmM = document.getElementById("ftmModal"), ftm = popup(ftmM);
+const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmIndPick = document.getElementById("ftmIndPick"), ftmIndOther = document.getElementById("ftmIndOther");
+const F = { place: null, long: "", prefilled: [], step: 1 };
+const ftmNext = document.getElementById("ftmNext"), ftmBack = document.getElementById("ftmBack"), ftmCancel = document.getElementById("ftmCancel");
+// question 4 is a grid of the quiz's industry cards; ftmInd keeps a select-like .value for the rest of the code
+ftmIndPick.innerHTML = INDUSTRIES.map(([n, ic]) =>
+  `<button class="zopt" type="button" role="radio" aria-checked="false" tabindex="-1" data-ind="${esc(n)}"><span class="cb" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-${ic}"/></svg><b>${esc(n)}</b></button>`).join("");
+let ftmIndVal = "";
+const ftmInd = {
+  get value(){ return ftmIndVal; },
+  set value(v){
+    ftmIndVal = v || "";
+    const bs = [...ftmIndPick.querySelectorAll(".zopt")];
+    bs.forEach(b => b.setAttribute("aria-checked", String(b.dataset.ind === ftmIndVal)));
+    bs.forEach((b, i) => b.tabIndex = (ftmIndVal ? b.dataset.ind === ftmIndVal : i === 0) ? 0 : -1);
+  }
+};
+ftmInd.value = "";
+function ftmPickInd(b, focus){
+  ftmInd.value = b.dataset.ind; if (focus) b.focus();
+  ftmIndOther.hidden = ftmInd.value !== "Other"; if (!ftmIndOther.hidden && !focus) ftmIndOther.focus();
+  syncFtm();
+}
+ftmIndPick.addEventListener("click", e => { const b = e.target.closest(".zopt"); if (b) ftmPickInd(b, false); });
+ftmIndPick.addEventListener("keydown", e => {   // arrow keys move through the cards, like any radio group (4 per row)
+  const bs = [...ftmIndPick.querySelectorAll(".zopt")], i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const cols = getComputedStyle(ftmIndPick).gridTemplateColumns.split(" ").length;
+  const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (!d) return;
+  e.preventDefault(); ftmPickInd(bs[Math.max(0, Math.min(bs.length - 1, i + d))], true);
+});
+const ftmPlace = makeCombo(document.getElementById("ftmPlaceCombo"), {
+  multi: false,
+  source(q){
+    if (!q) return [];
+    const ql = q.toLowerCase();
+    const st = STATE_LIST.filter(s => s.abbr.toLowerCase() === ql).concat(rank(STATE_LIST, q, s => s.name, 4)).filter((s, i, a) => a.indexOf(s) === i)
+      .map(s => ({ type: "state", value: s.abbr, label: s.name, sub: s.abbr, st: s.abbr, grp: "States" }));
+    const ci = rank(CITIES, q, c => c.label, 6).map(c => ({ type: "city", value: c.label, label: c.label, st: c.st, grp: "Cities" }));
+    const res = st.concat(ci);
+    if (!res.some(r => r.label.toLowerCase() === ql)) res.push({ custom: true, type: "custom", value: q, label: q });
+    return res;
+  },
+  isSelected: it => !!F.place && F.place.label === it.label,
+  onPick(it, input){ F.place = { type: it.type || "custom", label: it.label, st: it.st || "" }; input.value = it.label; syncFtm(); },
+  onType(){ F.place = null; syncFtm(); }
+});
+ftmPlace.input.addEventListener("blur", e => {   // typed but not picked: match it to a city or state, or keep their words
+  const v = e.target.value.trim(); if (!v || F.place) return;
+  const c = CITIES.find(x => x.label.toLowerCase() === v.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === v.toLowerCase() || x.abbr.toLowerCase() === v.toLowerCase());
+  F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: v.slice(0, 80), st: "" };
+  e.target.value = F.place.label; syncFtm();
+});
+const ftmLong = document.getElementById("ftmLong");
+ftmLong.addEventListener("change", () => { F.long = ftmLong.value; syncFtm(); });
+function paintLong(){ ftmLong.value = F.long; }
+ftmIndOther.addEventListener("input", syncFtm);
+ftmText.addEventListener("input", () => { document.getElementById("ftmCount").textContent = `${ftmText.value.length} / 1000`; syncFtm(); });
+const ftmIndustry = () => ftmInd.value === "Other" ? (ftmIndOther.value.trim() || "Other") : ftmInd.value;
+function ftmMissing(step){
+  const m = [];
+  if (step !== 2) { if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 3) m.push("a comment"); }
+  if (step !== 1) { if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry"); }
+  return m;
+}
+function syncFtm(){
+  const m1 = ftmMissing(1), m2 = ftmMissing(2);
+  ftmNext.setAttribute("aria-disabled", String(!!m1.length)); ftmNext.title = m1.length ? "Still needed: " + m1.join(", ") : "";
+  ftmSend.setAttribute("aria-disabled", String(!!(m1.length || m2.length))); ftmSend.title = m2.length ? "Still needed: " + m2.join(", ") : "";
+}
+function ftmShowStep(n, focus = true){
+  F.step = n; document.getElementById("ftmForm").classList.toggle("step2", n === 2);
+  document.getElementById("ftmStep1").hidden = n !== 1; document.getElementById("ftmStep2").hidden = n !== 2;
+  ftmCancel.hidden = n !== 1; ftmNext.hidden = n !== 1; ftmBack.hidden = n !== 2; ftmSend.hidden = n !== 2;
+  document.getElementById("ftmStepLabel").textContent = ` · step ${n} of 2`;
+  document.getElementById("ftmHint").textContent = "";
+  document.querySelector("#ftmModal .ftm-scroll").scrollTop = 0;
+  if (n === 2) { const on = ftmIndPick.querySelector('[aria-checked="true"]'), box = ftmIndPick.parentElement; box.scrollTop = on ? Math.max(0, on.offsetTop - box.offsetTop - 8) : 0; }
+  if (focus) setTimeout(() => (n === 2 ? ftmLong : (F.place ? ftmText : ftmPlace.input)).focus({ preventScroll: true }), 40);
+}
+ftmNext.addEventListener("click", () => {
+  const m = ftmMissing(1);
+  if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
+  ftmShowStep(2);
+});
+ftmBack.addEventListener("click", () => ftmShowStep(1));
+// what they already told the quiz or Monie: where they live now and their industry (this map's journey first)
+function ftmKnown(){
+  const rs = [getRes(modeReason()), getRes(otherReason(modeReason()))].filter(Boolean);
+  const home = (rs.find(r => r.home) || {}).home || "";
+  const withInd = rs.find(r => (r.industries || []).length);
+  return { home, ind: withInd ? withInd.industries[0] : "", indOther: withInd ? (withInd.industryOther || "") : "" };
+}
+function resetFtm(){
+  const k = ftmKnown(); F.place = null; F.long = ""; F.prefilled = [];
+  ftmPlace.input.value = ""; ftmText.value = ""; document.getElementById("ftmType").value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
+  if (k.home) {
+    const c = CITIES.find(x => x.label.toLowerCase() === k.home.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === k.home.toLowerCase());
+    F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: k.home, st: "" };
+    ftmPlace.input.value = F.place.label; F.prefilled.push("city");
+  }
+  if (k.ind && INDUSTRIES.some(([n]) => n === k.ind)) {
+    ftmInd.value = k.ind; F.prefilled.push("industry");
+    if (k.ind === "Other") { ftmIndOther.hidden = false; ftmIndOther.value = k.indOther; }
+  }
+  document.getElementById("ftmFilled").hidden = !F.prefilled.length;
+  document.getElementById("ftmHint").textContent = "";
+  document.getElementById("ftmCount").textContent = "0 / 1000";
+  document.getElementById("ftmForm").hidden = false; document.getElementById("ftmDone").hidden = true;
+  paintLong(); syncFtm(); ftmShowStep(1, false);
+}
+function openFtm(from){
+  resetFtm(); ftm.open(from);
+  // start where there's still something to answer
+  setTimeout(() => (F.place ? ftmText : ftmPlace.input).focus({ preventScroll: true }), 60);
+}
+document.getElementById("feedBtn").addEventListener("click", e => openFtm(e.currentTarget));
+// thank-you screen: "Email me a copy". The email goes to the Sheet's script once, to send the copy; it is only
+// saved there if the visitor ticks the optional "Heatherlee may email me" box.
+const ftmCopy = document.getElementById("ftmCopy"), ftmEmail = document.getElementById("ftmEmail"), ftmOptIn = document.getElementById("ftmOptIn");
+function ftmCopyView(v){   // "buttons" | "form" | "sent"
+  document.getElementById("ftmDoneActions").hidden = v !== "buttons";
+  ftmCopy.hidden = v !== "form"; document.getElementById("ftmCopied").hidden = v !== "sent";
+  document.getElementById("ftmDoneWrap").classList.toggle("copying", v === "form");
+}
+document.getElementById("ftmCopyOpen").addEventListener("click", () => {
+  ftmEmail.value = ""; ftmOptIn.checked = false; document.getElementById("ftmCopyHint").textContent = "";
+  ftmCopyView("form"); setTimeout(() => ftmEmail.focus(), 40);
+});
+document.getElementById("ftmCopyCancel").addEventListener("click", () => { ftmCopyView("buttons"); document.getElementById("ftmCopyOpen").focus(); });
+ftmCopy.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = ftmEmail.value.trim(), last = window.__ftmLast;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { document.getElementById("ftmCopyHint").textContent = "Please enter a valid email address."; ftmEmail.focus(); return; }
+  if (!last) return;
+  const payload = { type: "feed-copy", email, optIn: ftmOptIn.checked, source: SITE_SOURCE, map: last.map,
+    place: last.place, duration: last.duration, industry: last.industry, commentType: last.commentType || "", comment: last.comment };
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (err) {}
+  document.getElementById("ftmCopiedText").textContent = `Sent to ${email}! Check your inbox in a minute or two${ftmOptIn.checked ? ". Thanks for letting Heatherlee stay in touch." : "."}`;
+  ftmCopyView("sent"); setTimeout(() => document.querySelector("#ftmCopied .btn").focus(), 40);
+});
+ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects and inputs too)
+  if (e.key !== "Tab") return;
+  const f = [...ftmM.querySelectorAll("button, select, input, textarea")].filter(x => !x.closest("[hidden]") && !x.hidden && x.tabIndex !== -1 && x.offsetParent), a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); e.stopImmediatePropagation(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); e.stopImmediatePropagation(); a.focus(); }
+}, true);
+ftmSend.addEventListener("click", () => {
+  if (ftmMissing(1).length) { ftmShowStep(1); return; }
+  const m = ftmMissing(2);
+  if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
+  const comment = ftmText.value.trim().slice(0, 1000), industry = ftmIndustry();
+  const payload = {
+    type: "comment", placeType: "feed", topic: "feed the map", map: MODE, page: location.hash || "#map", source: SITE_SOURCE,
+    place: F.place.label, state: F.place.st, placeKind: F.place.type, duration: F.long, industry, comment,
+    prefilled: F.prefilled.join(", "), commentType: document.getElementById("ftmType").value,
+    text: `[${F.long} · ${industry}] ${comment}`   // what an older script saves in the Comments tab
+  };
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
+  window.__ftmLast = payload;
+  document.getElementById("ftmHint").textContent = "";
+  document.getElementById("ftmDoneText").textContent = `Your comment about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
+  document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
+  document.getElementById("ftmStepLabel").textContent = ""; ftmCopyView("buttons");
+  setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
+});
 </script>
 <!-- ============ Monie chat (reads data/monie-feed.json) ============ -->
 <style>
-  .mc-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;padding:12px 30px 12px 12px;border-radius:999px;border:2.5px solid var(--border);background:var(--cobalt);color:#fff;font:700 25px/1 var(--display);box-shadow:5px 5px 0 var(--shadow);cursor:pointer;animation:mcBounce 3.4s ease-in-out 1.2s infinite}
+  .mc-fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:14px;padding:12px 30px 12px 12px;border-radius:999px;border:2.5px solid var(--border);background:var(--cobalt);color:#fff;font:700 25px/1 var(--display);box-shadow:5px 5px 0 var(--shadow);cursor:pointer;animation:mcBounce 3.4s ease-in-out 1.2s 3}
   .mc-fab:hover{animation:none;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
   .mc-fab.seen{animation:none}
   @keyframes mcBounce{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-14px)}16%{transform:translateY(0)}22%{transform:translateY(-6px)}28%{transform:translateY(0)}}
@@ -3254,7 +3712,7 @@ btn.addEventListener("click", () => {
   .mc-fine{margin:0;padding:0 12px 10px;background:var(--surface);text-align:center;font-size:11.5px;color:var(--text-subtle)}
   .mc-fab:focus-visible,.mc-panel :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .mc-fab .mc-dot{width:26px;height:26px;border-radius:50%;background:var(--chartreuse);color:var(--ink);display:grid;place-items:center;font-size:15px}
-  .mc-panel{position:fixed;right:24px;bottom:122px;z-index:61;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 150px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;font-family:var(--sans)}
+  .mc-panel{position:fixed;right:24px;bottom:122px;z-index:61;width:min(400px,calc(100vw - 24px));height:min(75vh,calc(100vh - 150px));height:min(75dvh,calc(100dvh - 150px));display:flex;flex-direction:column;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;font-family:var(--sans)}
   .mc-panel[hidden]{display:none}
   .mc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--cobalt);color:#fff}
   .mc-head b{font:700 17px/1.1 var(--display)}
@@ -3294,7 +3752,10 @@ btn.addEventListener("click", () => {
   .mc-topics a{color:var(--text-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb, var(--text-subtle) 45%, transparent)}
   .mc-topics a:hover{color:var(--text);text-decoration-color:var(--coral)}
   .mc-chips:empty{display:none}
-  @media (max-width:520px){.mc-panel{right:12px;bottom:96px;height:min(560px,calc(100vh - 120px))}.mc-fab{right:12px;bottom:12px;font-size:20px;padding:9px 22px 9px 9px;gap:10px}.mc-av{width:48px;height:48px}}
+  .mc-fun,.fun-tag{display:inline-block;margin-left:2px;padding:1px 7px;border-radius:999px;border:1px dashed currentColor;font:600 11px/1.5 var(--sans);color:var(--text-subtle);white-space:nowrap;vertical-align:1px}
+  .mc-ask{display:inline-flex;align-items:center;gap:8px}
+  .mc-ask .monie-chip{margin:0}
+  @media (max-width:520px){.mc-panel{right:12px;bottom:96px;height:min(75vh,calc(100vh - 110px));height:min(75dvh,calc(100dvh - 110px))}.mc-fab{right:12px;bottom:12px;font-size:20px;padding:9px 22px 9px 9px;gap:10px}.mc-av{width:48px;height:48px}}
   @media (prefers-reduced-motion:reduce){.mc-fab,.mc-fab:hover{animation:none;transform:none}}
   .mc-tips{display:none}
   @media (min-width:761px){
@@ -3306,7 +3767,7 @@ btn.addEventListener("click", () => {
   @keyframes mcBounce{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-8px)}16%{transform:translateY(0)}22%{transform:translateY(-3px)}28%{transform:translateY(0)}}
   body.chatting .mc-fab{display:none}
   /* --- chat: full-width panel that rises from the bottom and pushes the map up --- */
-  :root{--chat-h:clamp(410px,52vh,520px)}
+  :root{--chat-h:75vh;--chat-h:75dvh}
   body.chatting{padding-bottom:var(--chat-h)}
   body.chatting #mapView footer{visibility:hidden}
   #mapView .stage{transition:max-width .45s cubic-bezier(.22,1,.36,1)}
@@ -3326,7 +3787,13 @@ btn.addEventListener("click", () => {
   .mc-th{margin:6px 0 5px;font-weight:700;color:var(--text-subtle)}
   .mc-topics ul{margin:0 0 8px;padding-left:16px;display:flex;flex-direction:column;gap:5px}
   .mc-topics li::marker{color:var(--text-subtle)}
+  .mc-topics{display:flex;flex-direction:column}
+  .mc-zen{flex:1 1 0;min-height:120px;display:flex;align-items:flex-end;justify-content:flex-end;padding:16px 16px 22px 0;pointer-events:none}
+  .mc-zen img{display:block;width:260px;height:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:right bottom}
+  [data-theme="dark"] .mc-zen img{filter:drop-shadow(2px 0 0 #F5F1E8) drop-shadow(-2px 0 0 #F5F1E8) drop-shadow(0 2px 0 #F5F1E8) drop-shadow(0 -2px 0 #F5F1E8) drop-shadow(4px 4px 0 #2F4BFF)}
   }
+  @media (min-width:761px) and (max-height:520px){ .mc-zen{display:none} }
+  @media (max-width:760px){ .mc-zen{display:none} }
   @media (prefers-reduced-motion:reduce){ .mc-panel{animation:none} #mapView .stage{transition:none} }
   /* phones: the floating card, with the body flattened so quick answers sit between the reply buttons and the message box */
   @media (max-width:760px){ .mc-body,.mc-main{display:contents} .mc-log{order:1} .mc-chips{order:2} .mc-topics{order:3} .mc-form{order:4} .mc-fine{order:5} }
@@ -3377,7 +3844,7 @@ btn.addEventListener("click", () => {
     <input id="mcIn" maxlength="300" placeholder="Ask about dates, singles, pay, jobs…">
     <button type="submit">send</button>
   </form>
-  <p class="mc-fine">Monie saves this conversation to help improve Move ♥ Me. Your identity remains anonymous.</p>
+  <p class="mc-fine">Monie saves this chat and your answers to improve Move ♥ Me. She won’t ask your name, and every personal question can be skipped.</p>
   </div>
   <aside class="mc-topics" id="mcTopics" aria-label="Questions for Monie"></aside>
   </div>
@@ -3396,7 +3863,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const money = n => "$" + Number(n).toLocaleString("en-US");
 const MONIE_SAYS = {
   hello: ["hey, i’m <b>Monie</b> 👋🏽", "i help people find the places in America most likely to move them. so, what are you moving for?"],
-  reasonChips: [["for love ♥", "love"], ["for work 💼", "jobs"], ["honestly, both", "both"]],
+  reasonChips: [["for love ♥", "love"], ["for work 💼", "jobs"], ["honestly, both", "both"], ["just show me the map", "__browse"]],
+  reasonAgain: "ok, from the top: what are you moving for?",
+  browse: "go for it 🗺️ hover any state for its snapshot. i’ll be right here if you want me.",
   both: "love that. let’s do one now and the other right after. which first?",
   reasonRetry: "ha, fair. if you had to start with one: love, or work?",
   welcomeBack: (prev, now) => [`welcome back 💛 last time we talked ${prev === "jobs" ? "work" : "love"}.`,
@@ -3409,11 +3878,13 @@ const MONIE_SAYS = {
   placesEcho: list => `ooh, ${list}. noted ✍🏽`,
   placesNone: "totally fine, that’s what the map is for.",
   placesRetry: "i couldn’t match that to a state or city. try something like <b>Colorado</b> or <b>Austin, TX</b>, or tap <b>not sure yet</b>.",
-  home: "where are you living right now?",
+  home: "where are you living right now? it helps me compare where you are with where you might go.",
+  homeSkip: "no problem, we’ll keep that a mystery.",
   homeState: st => `which city in ${st}?`,
-  homeRetry: "i just need a city here, so i can compare it with where you might go.",
-  age: "and how old are you? just the number. it stays between us (and a spreadsheet).",
-  ageRetry: "just the number works, like <b>29</b>.",
+  homeRetry: "just a city works here, like <b>Austin, TX</b>. or tap <b>skip</b>.",
+  age: "quick one: how old are you? it helps the Move ♥ Me team see who’s looking where. i only save a 5-year range, and skipping is totally fine.",
+  ageRetry: "just the number works, like <b>29</b>. or tap <b>skip</b>.",
+  ageSkip: "skipped, no worries.",
   sign: "ok, the fun one ✨ what’s your sign? if you’re not sure, tell me your birthday.",
   signFromBday: s => `that makes you a <b>${s}</b>.`,
   signRetry: "hmm, i couldn’t find a sign in that. try one like <b>Leo</b>, or a birthday like <b>Aug 3</b>.",
@@ -3422,15 +3893,47 @@ const MONIE_SAYS = {
   comment: r => r === "jobs" ? "last one, and totally optional: what’s the job hunt like where you live?"
     : "last one, and totally optional: what’s dating like where you live?",
   commentThanks: "thank you for sharing that 💛",
-  doneLove: (sign, pairs, scene) => [`you’re a ${sign}, and you pair nicely with <b>${pairs}</b>.`,
+  doneLove: (sign, pairs, scene) => [`you’re a ${sign}, and you pair nicely with <b>${pairs}</b>. <span class="mc-fun">✨ just for fun</span>`,
     `i lit up the love map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its love snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
     `the career map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its career snapshot.`],
-  afterChips: other => [["show me the map", "map"], [other === "jobs" ? "now do work 💼" : "now do love ♥", "other"], ["start over", "restart"]],
-  afterBoth: [["show me the map", "map"], ["start over", "restart"]],
+  afterChips: other => [["show me the map", "map"], [other === "jobs" ? "now do work 💼" : "now do love ♥", "other"], ["change an answer", "__edit"], ["start over", "restart"]],
+  afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people" },
   hiAgain: (reason, both) => [`hey again 👋🏽 your ${reason === "jobs" ? "career" : "love"} map is all set.`, both ? "want to see it, or start fresh?" : `want to see it, do the ${reason === "jobs" ? "love" : "work"} side too, or start fresh?`],
-  idle: "i’m still here whenever you’re ready."
+  idle: "i’m still here whenever you’re ready.",
+  // repair: going back, making it easier, skipping, editing
+  back: "sure, let’s go back.",
+  easier: "let me make it easier. tap one of these 👇",
+  skipIt: "let’s skip that one, no stress.",
+  quizInstead: "no stress. tap one below, or try the quick quiz instead.",
+  editPick: "sure. which answer do you want to change?",
+  editGo: "ok, let’s redo that one.",
+  updated: "updated ✅",
+  midFlowQ: "good question! i passed it to the Move ♥ Me team 💌 back to you:",
+  // quick answers from the data feed
+  noFeed: "hmm, i can’t reach my notes right now. try me again in a minute?",
+  lead: { dates: "ooh, my favorite topic 💘 here’s what the numbers say:", singles: "here’s where the singles are 👀", family: "for putting down roots 🏡",
+    married: "if you’re planning to say “i do” 💍", hiring: "here’s who’s hiring right now 💼", fortune500: "big-company energy 🏢 here’s where they’re based:", business: "for the founders 🚀" },
+  payAsk: "which field are you in? i’ll show the states with the highest median pay for the closest common job.",
+  payTop: ind => `top states for <b>${ind}</b> by median yearly pay:`,
+  payOther: "for other fields, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.",
+  starsAsk: "just for fun ✨ what’s your sign?",
+  stars: (sign, cities) => `<span class="mc-fun">✨ just for fun</span> ${sign}, the stars say it’s a good week to be curious ✨ if you’re dreaming of a move, start with this year’s top date-night cities: ${cities}.`,
+  starsNote: url => `<i>horoscopes are just for fun, not data.</i> for real location astrology, try a free relocation chart at <a href="${url}" target="_blank" rel="noopener">Astro.com</a>.`,
+  reviewNote: "heads up: a newer edition of one of these rankings just came out, so my list may be a step behind.",
+  // early payoff right after the places question
+  peekHit: (place, what) => `fun fact: <b>${place}</b> is ${what}. good taste 👀`,
+  peekLove: cities => `quick peek while we chat: this year’s top date-night cities are ${cities}.`,
+  peekJobs: states => `quick peek while we chat: job postings are hottest right now in ${states}.`,
+  // questions Monie can't answer exactly
+  guess: label => `i don’t have numbers for that exact question yet, but i do know <b>${label}</b>. want that?`,
+  menu: "i don’t have numbers for that yet, so i passed your question to the Move ♥ Me team 💌 here’s what i <i>can</i> answer right now:",
+  placeIn: place => `<b>${place}</b> is in my notes 📍`,
+  aboutAsk: place => `tell me about ${place}`,
+  aboutNot: place => `<b>${place}</b> isn’t in my top-10 lists yet. its snapshot on the map has the local numbers, and i can show you the top cities for any of these:`,
+  aboutMore: "want the full list for any of these?",
+  placeNot: place => `<b>${place}</b> isn’t in my top-10 lists yet, so i passed your question to the team 💌 tap it on the map for its snapshot in the meantime.`
 };
 // ---------- understanding free text ----------
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ,&'.-]/g, " ").replace(/\s+/g, " ").trim();
@@ -3516,35 +4019,40 @@ const titleCase = s => s.replace(/\b([a-z])/g, c => c.toUpperCase());
 // and returns true when the step is answered.
 const STEPS = {
   reason: {
-    ask(){ say(MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
+    ask(again){ say(again ? MONIE_SAYS.reasonAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
     take(text, val){
       const r = val || parseReason(norm(text));
+      if (r === "both" && CH.hush) return false;
       if (r === "both") { say(MONIE_SAYS.both); chips(MONIE_SAYS.reasonChips.slice(0, 2)); CH.both = true; return false; }
-      if (!r) { say(MONIE_SAYS.reasonRetry); chips(MONIE_SAYS.reasonChips.slice(0, 2)); return false; }
+      if (!r) { retry(MONIE_SAYS.reasonRetry); chips(MONIE_SAYS.reasonChips.slice(0, 2)); return false; }
       CH.A.reason = r; return true;
     }
   },
   scene: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.scene(CH.A.reason)); chips([["⛰️ Mountains", "Mountains"], ["🏖️ Beach fronts", "Beach fronts"], ["🏙️ City skylines", "City skylines"], ["🌲 Trees & Trails", "Trees & Trails"]]); },
     take(text, val){
       const s = val || parseScene(norm(text));
-      if (!s) { say(MONIE_SAYS.sceneRetry); return false; }
+      if (!s) { retry(MONIE_SAYS.sceneRetry); return false; }
       CH.A.scene = s; say(MONIE_SAYS.sceneEcho[s]); return true;
     }
   },
   places: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.places); chips([["not sure yet", "__none"]], { quiet: ["__none"] }); },
     take(text, val){
       if (val === "__none" || NO.test(norm(text))) { CH.A.places = []; say(MONIE_SAYS.placesNone); return true; }
       const p = parsePlaces(text);
-      if (!p.length) { say(MONIE_SAYS.placesRetry); return false; }
+      if (!p.length) { retry(MONIE_SAYS.placesRetry); return false; }
       CH.A.places = p; say(MONIE_SAYS.placesEcho(listText(p.map(x => `<b>${esc(x.label)}</b>`)))); return true;
     }
   },
   home: {
-    ask(){ say(MONIE_SAYS.home); clearChips(); },
-    take(text){
-      const raw = text.trim(); if (raw.length < 2) { say(MONIE_SAYS.homeRetry); return false; }
+    ask(){ say(MONIE_SAYS.home); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
+    skippable: true,
+    take(text, val){
+      if (val === "__skip" || NO.test(norm(text))) { CH.A.home = ""; say(MONIE_SAYS.homeSkip); return true; }
+      const raw = text.trim(); if (raw.length < 2) { retry(MONIE_SAYS.homeRetry); return false; }
       const { cities } = findCities(raw);
       if (cities.length) { CH.A.home = cities[0].label; return true; }
       const st = STATE_LIST.find(s => norm(s.name) === norm(raw) || s.abbr === raw.toUpperCase());
@@ -3553,10 +4061,12 @@ const STEPS = {
     }
   },
   age: {
-    ask(){ say(MONIE_SAYS.age); clearChips(); },
-    take(text){
+    ask(){ say(MONIE_SAYS.age); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
+    skippable: true,
+    take(text, val){
+      if (val === "__skip" || NO.test(norm(text)) || /rather not|private|none of your/.test(norm(text))) { CH.A.age = ""; say(MONIE_SAYS.ageSkip); return true; }
       const m = text.match(/\b(\d{2})\b/); const n = m ? +m[1] : NaN;
-      if (!(n >= 16 && n <= 99)) { say(MONIE_SAYS.ageRetry); return false; }
+      if (!(n >= 16 && n <= 99)) { retry(MONIE_SAYS.ageRetry); return false; }
       const lo = Math.max(20, n - (n % 5)); CH.A.age = `${lo}–${lo + 4}`; return true;
     }
   },
@@ -3564,7 +4074,7 @@ const STEPS = {
     ask(){ say(MONIE_SAYS.sign); chips(SIGN_INFO.map(([n]) => [n, n, ZI(n)])); },
     take(text, val){
       const r = val ? { sign: val } : parseSign(norm(text));
-      if (!r) { say(MONIE_SAYS.signRetry); return false; }
+      if (!r) { retry(MONIE_SAYS.signRetry); return false; }
       CH.A.sign = r.sign; if (r.fromBday) say(MONIE_SAYS.signFromBday(`${ZI(r.sign, "zinline")}${r.sign}`)); return true;
     }
   },
@@ -3581,6 +4091,7 @@ const STEPS = {
     }
   },
   comment: {
+    skippable: true,
     ask(){ say(MONIE_SAYS.comment(CH.A.reason)); chips([["skip", "__skip"]], { quiet: ["__skip"] }); },
     take(text, val){
       if (val === "__skip" || NO.test(norm(text))) { CH.A.comment = ""; return true; }
@@ -3588,7 +4099,24 @@ const STEPS = {
     }
   }
 };
-const FULL_CHAT = ["reason", "scene", "places", "home", "age", "fifth", "comment"], SHORT_CHAT = ["fifth", "comment"];
+const FULL_CHAT = ["reason", "scene", "places", "home", "fifth", "age", "comment"], SHORT_CHAT = ["fifth", "comment"];
+// third try on the same question: stay quiet about the retry, the repair line says it instead
+const retry = msg => { if (!CH || ((CH.stepMiss || 0) < 2 && !CH.hush)) say(msg); };
+// hard moments: answer kindly first (crisis lines where safety is involved), then carry on gently
+const CARE = [
+  [/suicid|kill myself|end my life|self.?harm|don'?t want to (be here|live)|want to die/, "i’m really glad you told me. you deserve support right now: call or text <b>988</b> (Suicide &amp; Crisis Lifeline) any time, day or night. i’m here whenever you want to keep going.", true],
+  [/abus|unsafe|not safe|get away from|escap|hurts? me|hit me|stalk|threaten/, "i’m really sorry you’re dealing with that. if you’re not safe, the National Domestic Violence Hotline is there 24/7: <b>1-800-799-7233</b>, or text <b>START</b> to <b>88788</b>. we can take this at your pace.", false],
+  [/laid off|lost my job|got fired|been fired|unemployed/, "oof, i’m sorry. that’s a lot. let’s find you somewhere with more openings.", false],
+  [/lonely|no friends|isolated|so alone/, "that feeling is real, and lots of people move for connection. let’s find you somewhere with your kind of people.", false],
+  [/divorc|break ?up|broke up|widow|passed away|griev|grief/, "i’m sorry. fresh starts are brave. let’s take it one question at a time.", false]];
+const careFor = t => CARE.find(([re]) => re.test(norm(t || "")));
+const EDITABLE = { scene: "backdrop", places: "places", home: "home", age: "age", sign: "sign", industry: "field" };
+function editValue(k){
+  const a = CH.A;
+  if (k === "places") return (a.places || []).map(p => p.label).join(", ") || "not sure yet";
+  if (k === "industry") return listText(industryLabels(a)) || "";
+  return a[k] || (k === "home" || k === "age" ? "skipped" : "");
+}
 const stepName = () => { const s = CH.flow[CH.i]; return s === "fifth" ? (CH.A.reason === "jobs" ? "industry" : "sign") : s; };
 // ---------- rendering ----------
 function addMsg(who, html){
@@ -3612,9 +4140,10 @@ function say(lines){
 }
 let lastFlowChips = null;
 function chips(list, opts = {}, isTopic = false){
+  if (!isTopic && CH && !CH.done && !CH.editing && CH.i > 0 && !list.some(([, v]) => v === "__back")) { list = list.concat([["← back", "__back"]]); opts = { ...opts, quiet: (opts.quiet || []).concat("__back") }; }
   if (!isTopic) lastFlowChips = [list, opts];
   chipsEl.innerHTML = list.map(([label, val, icon]) =>
-    `<button type="button" class="mc-chip${val === "__done" ? " go" : ""}${opts.quiet && opts.quiet.includes(val) ? " quiet" : ""}" data-val="${esc(String(val))}"${opts.multi && val !== "__done" ? ' aria-pressed="false"' : ""}>${icon || ""}<span>${label}</span></button>`).join("");
+    `<button type="button" class="mc-chip${val === "__done" ? " go" : ""}${opts.quiet && opts.quiet.includes(val) ? " quiet" : ""}" data-val="${esc(String(val))}"${opts.multi && val !== "__done" && val !== "__back" ? ' aria-pressed="false"' : ""}>${icon || ""}<span>${label}</span></button>`).join("");
 }
 function clearChips(){ chipsEl.innerHTML = ""; }
 const restoreFlowChips = () => { if (lastFlowChips) chips(lastFlowChips[0], lastFlowChips[1]); };
@@ -3643,39 +4172,69 @@ function renderTopics(){
   const group = (h, keys) => `<p class="mc-th">${h}</p><ul>${keys.map(k => `<li><a href="#" data-topic="${k}">${TOPIC_Q[k]}</a></li>`).join("")}</ul>`;
   const love = group("For Love:", ["dates", "singles", "family", "married", "horoscope"]), jobs = group("For Jobs:", ["pay", "hiring", "fortune500", "business"]);
   topicsEl.innerHTML = MODE === "career" ? jobs + love : love + jobs;
+  topicsEl.appendChild(zenEl);
 }
+// Monie lounging on her meditation cushion under the quick links, sipping tea
+const zenEl = document.createElement("div"); zenEl.className = "mc-zen";
+const zenImg = new Image(); zenImg.decoding = "async";
+zenImg.alt = "Monie lounging on a meditation cushion with a cup of tea"; zenImg.width = 218; zenImg.height = 214;
+zenEl.appendChild(zenImg);
+// Nothing loads until the chat opens. The still (6 KB) shows first; the 15-second sip-and-wink loop (9 KB, animated SVG)
+// replaces it only when motion is allowed and the connection isn't slow or in data-saver mode, and only once it has loaded.
+const zenReduce = matchMedia("(prefers-reduced-motion: reduce)");
+function zenCanAnimate(){
+  if (zenReduce.matches) return false;
+  const c = navigator.connection;
+  return !(c && (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "") || (c.downlink && c.downlink < 1)));
+}
+let zenSlow = false;
+function setZen(){
+  if (panel.hidden || !wide.matches) return;
+  const dark = document.documentElement.getAttribute("data-theme") === "dark" ? "-dark" : "";
+  const still = `images/zen/monie${dark}.svg`, anim = `images/zen/monie-anim${dark}.svg`;
+  if (!zenCanAnimate() || zenSlow) { if (zenImg.dataset.src !== still) { zenImg.dataset.src = still; zenImg.src = still; } return; }
+  if (zenImg.dataset.src === anim) return;
+  zenImg.dataset.src = anim;
+  if (!zenImg.getAttribute("src") || !zenImg.src.includes(`monie${dark}.svg`)) zenImg.src = still;
+  const pre = new Image(), t0 = Date.now(), timer = setTimeout(() => { zenSlow = true; pre.src = ""; setZen(); }, 4000);
+  pre.onload = () => { clearTimeout(timer); if (Date.now() - t0 > 4000) return; if (zenImg.dataset.src === anim) zenImg.src = anim; };
+  pre.onerror = () => clearTimeout(timer);
+  pre.src = anim;
+}
+zenReduce.addEventListener && zenReduce.addEventListener("change", () => { zenImg.dataset.src = ""; setZen(); });
+new MutationObserver(() => setZen()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 function load(){
   if (!loading) loading = fetch(FEED_URL, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => feed = j).catch(() => null);
   return loading;
 }
-const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}Sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
+const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
 const topList = (top, fmt) => !top ? "" : "<ol>" + top.slice(0, 10).map(([c, v]) => `<li>${esc(c)}${v != null && v !== "" ? ` <span style="color:var(--text-subtle)">· ${esc(fmt ? fmt(v) : v)}</span>` : ""}</li>`).join("") + "</ol>";
-const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? " A newer edition of one ranking just came out; Monie's list may be a step behind." : "";
+const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? MONIE_SAYS.reviewNote : "";
 async function topicAnswer(k){
   await load();
-  if (!feed) { await say("I can't reach my notes right now. Try again in a minute?"); return restoreFlowChips(); }
+  if (!feed) { await say(MONIE_SAYS.noFeed); return restoreFlowChips(); }
   const T = feed.topics[k];
-  if (k === "pay") { say("Which industry are you in? I'll show the states with the highest median pay for the closest common job."); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
-  if (k === "horoscope") { say("Just for fun: what's your sign?"); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
+  if (k === "pay") { say(MONIE_SAYS.payAsk); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
+  if (k === "horoscope") { say(MONIE_SAYS.starsAsk); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
   let extra = "";
   if (k === "hiring" && T.live) extra = topList(T.live.states.slice(0, 5).map(s => [s.state, `${s.index} (${s.vsYearAgo >= 0 ? "+" : ""}${s.vsYearAgo} in a year)`]));
   else if (k === "business" && T.live) extra = "<b>Fastest-growing states for new businesses:</b>" + topList(T.live.statesByGrowth.slice(0, 5).map(s => [s.state, `+${s.vsYearAgoPct}% vs. a year ago`]));
   else extra = topList(T.top, k === "fortune500" ? v => v + " HQs" : null);
   const fact = (T.facts || [])[0] && !["married", "family", "business"].includes(k) ? `<br><br>${esc(T.facts[0])}` : "";
-  const fresh = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `Updated ${T.live.asOf}`) : "";
-  await say(`${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`);
+  const live = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `live data updated ${T.live.asOf}`) : "";
+  const fresh = [T.asOf ? `rankings as of ${T.asOf}` : "", live].filter(Boolean).join(" · ");
+  await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`]);
   restoreFlowChips();
 }
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
-  await say(!rows ? `For other industries, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.${srcLine(P.sources)}`
-    : `Top states for <b>${esc(ind)}</b> by median yearly pay:${topList(rows, money)}${srcLine(P.sources, "BLS, May 2025")}`);
+  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`
+    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`);
   restoreFlowChips();
 }
 async function starsFor(sign){
   const H = feed.topics.horoscope, d = feed.topics.dates.top.slice(0, 3).map(x => x[0]);
-  await say(`${esc(sign)}, the stars say it's a good week to be curious. If you're dreaming of a move, start with this year's top date-night cities: ${esc(d.join(", "))}. ` +
-    `Horoscopes are entertainment, not data. For real location astrology, try a free relocation chart at <a href="${esc(H.liveOptions[2][1])}" target="_blank" rel="noopener">Astro.com</a>.`);
+  await say([MONIE_SAYS.stars(esc(sign), esc(listText(d))), MONIE_SAYS.starsNote(esc(H.liveOptions[2][1]))]);
   restoreFlowChips();
 }
 function topicFor(text){
@@ -3686,6 +4245,74 @@ function topicFor(text){
   }
   const hit = ROUTES.find(([, re]) => re.test(s));
   return hit ? () => topicAnswer(hit[0]) : null;
+}
+// where a place shows up in the feed's top-10 lists (cities match by name, states by their cities or the hiring index)
+const PEEK_WHAT = { dates: "on my list of best date-night cities", singles: "on my list of cities with the most singles", married: "on my list of best-value wedding cities",
+  family: "on my list of best cities to raise a family", fortune500: "on my list of metros with the most Fortune 500 HQs", business: "on my list of best cities to start a business" };
+const srcShort = T => ((T.sources || [])[0] || [""])[0].split(":")[0] + (T.asOf ? ", " + T.asOf : "");
+function placeHits(place, keys){
+  if (!feed) return [];
+  const out = [], st = place.type === "state" ? place.value : null, city = place.type === "city" ? norm(place.label) : null;
+  for (const k of keys) {
+    const T = feed.topics[k];
+    if (k === "hiring") {
+      const rows = (T.live && T.live.states) || [], i = rows.findIndex(r => r.code === (st || (place.label.split(", ")[1] || "")));
+      if (i > -1 && i < 10) out.push({ k, rank: i + 1, text: `#${i + 1} of ${rows.length} for job postings vs. before the pandemic`, src: `Indeed Hiring Lab, week of ${T.live.asOf}` });
+      continue;
+    }
+    (T.top || []).slice(0, 10).forEach(([name], i) => {
+      const hit = city ? norm(name) === city : st && name.endsWith(", " + st);
+      if (hit && !out.some(o => o.k === k)) out.push({ k, rank: i + 1, name, text: `#${i + 1} ${PEEK_WHAT[k]}${st ? ` (${name})` : ""}`, src: srcShort(T) });
+    });
+  }
+  return out;
+}
+const LOVE_KEYS = ["dates", "singles", "married", "family"], JOB_KEYS = ["hiring", "fortune500", "business"];
+function peekLine(){
+  if (!feed) return null;
+  const jobs = CH.A.reason === "jobs", keys = jobs ? JOB_KEYS : LOVE_KEYS;
+  for (const p of (CH.A.places || []).slice().sort((a, b) => (a.type === "city" ? 0 : 1) - (b.type === "city" ? 0 : 1))) { const h = placeHits(p, keys)[0]; if (h) return MONIE_SAYS.peekHit(esc(p.label), h.text) + `<span class="mc-src">${esc(h.src)}</span>`; }
+  if (jobs) { const s = (feed.topics.hiring.live || {}).states; return s ? MONIE_SAYS.peekJobs(listText(s.slice(0, 3).map(x => x.state))) + `<span class="mc-src">Indeed Hiring Lab, week of ${esc(feed.topics.hiring.live.asOf)}</span>` : null; }
+  return MONIE_SAYS.peekLove(listText(feed.topics.dates.top.slice(0, 3).map(x => x[0]))) + `<span class="mc-src">${esc(srcShort(feed.topics.dates))}</span>`;
+}
+// looser words for "did you mean…?" when no topic matches exactly
+const GUESS = [["pay", /money|paid|paycheck|rich|afford/], ["hiring", /\bjobs?\b|work|career|hire|employ|remote|opportunit/], ["business", /company|startup|side hustle|own thing/],
+  ["singles", /\bmeet\b|single|guys|girls|\bmen\b|women|people my age|lonely|partner|boyfriend|girlfriend/], ["married", /wed|marr|ring|propos/],
+  ["family", /\bkids?\b|family|school|baby/], ["dates", /love|romanc|\bdate|dating|couple|cute/]];
+const TOPIC_NICE = { dates: "the best cities for dates", singles: "where the most singles are", family: "the best cities for families", married: "the best places to get married",
+  pay: "the highest-paying states for your field", hiring: "who’s hiring right now", fortune500: "where the Fortune 500 HQs are", business: "the best cities to start a business", horoscope: "your horoscope" };
+function topicChips(){
+  const keys = MODE === "career" ? ["hiring", "pay", "business", "fortune500", "dates", "singles"] : ["dates", "singles", "married", "family", "hiring", "pay"];
+  return keys.map(k => [LABELS[k], "__topic:" + k]).concat([["show me the map", "__map"]]);
+}
+// "ask Monie" on a state or city panel
+window.monieAbout = ctx => {
+  const p = ctx.placeType === "city" ? { type: "city", value: ctx.place, label: ctx.place } : { type: "state", value: ctx.state, label: ctx.place };
+  open();
+  const c = CH; queue = queue.then(() => { if (CH !== c) return; addMsg("u", esc(MONIE_SAYS.aboutAsk(p.label))); clearChips(); aboutPlace(p); });
+};
+async function aboutPlace(p){   // not awaited inside the queue: say() adds to the same queue
+  await load();
+  const hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS)), back = CH.done ? [["show me the map", "__map"]] : [["back to our chat", "__resume"]];
+  if (hits.length) {
+    await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>", MONIE_SAYS.aboutMore]);
+    chips([...new Set(hits.map(h => h.k))].slice(0, 4).map(k => [LABELS[k], "__topic:" + k]).concat(back), {}, true);
+  } else { await say(MONIE_SAYS.aboutNot(esc(p.label))); chips(topicChips().filter(([, v]) => v !== "__map").concat(CH.done ? [] : back), {}, true); }
+  logAfterNow();
+}
+async function smartFallback(text){
+  logQuestion(text);
+  await load();
+  const places = feed ? parsePlaces(text) : [];
+  if (places.length) {
+    const p = places[0], hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS));
+    if (hits.length) { await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>"]); }
+    else await say(MONIE_SAYS.placeNot(esc(p.label)));
+    return chips([["show me the map", "__map"], ["something else", "__menu"]], {}, true);
+  }
+  const g = GUESS.find(([, re]) => re.test(norm(text)));
+  if (g) { await say(MONIE_SAYS.guess(TOPIC_NICE[g[0]])); return chips([["yes please", "__topic:" + g[0]], ["something else", "__menu"]], {}, true); }
+  await say(MONIE_SAYS.menu); chips(topicChips(), {}, true);
 }
 const looksLikeQuestion = t => /\?\s*$|^(which|where|what|who|how|best|top|most|any|is|are|can|do)\b/i.test(t.trim());
 function logQuestion(text){
@@ -3717,24 +4344,89 @@ function answerNow(text, val, shown){
   // quick-answer buttons (industry or sign for a quick answer)
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
+  if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
+  if (val === "__menu") { addMsg("u", esc(shown)); clearChips(); say("here’s what i can answer right now:"); chips(topicChips(), {}, true); return logAfterNow(); }
+  if (val === "__map") { addMsg("u", esc(shown)); logChat(); close(); holdHovers(); return; }
+  if (val === "__resume") { addMsg("u", esc(shown)); clearChips(); STEPS[stepName()].ask(stepName() === "reason"); return logAfterNow(); }
+  if (val === "__quiz") { addMsg("u", esc(shown)); logChat(); close(); openQuiz(); return; }
+  if (val === "__browse") { addMsg("u", esc(shown)); clearChips(); say(MONIE_SAYS.browse).then(() => { chips(MONIE_SAYS.reasonChips.slice(0, 3)); return wait(900); }).then(() => { if (!panel.hidden) { close(); holdHovers(); } }); return logAfterNow(); }
+  if (val === "__edit") { addMsg("u", esc(shown)); clearChips(); return editMenu(); }
+  if (val && val.startsWith("__editstep:")) { addMsg("u", esc(shown)); clearChips(); return editStep(val.slice(11)); }
+  const care = !val && careFor(text);
+  if (care) {
+    addMsg("u", esc(text)); clearChips(); say(care[1]); logQuestion("[care] " + text);
+    if (care[2] || CH.done) { chips(CH.done ? MONIE_SAYS.afterChips(otherReason(CH.A.reason)) : (lastFlowChips || [[]])[0], CH.done ? {} : (lastFlowChips || [0, {}])[1]); return logAfterNow(); }
+    const sn = stepName(), st = STEPS[sn]; CH.hush = true;
+    const ok = (sn === "home" ? findCities(text).cities.length > 0 : sn === "comment" || parsesFor(sn, text)) && st.take(text, val); CH.hush = false;
+    if (ok) return advance();
+    st.ask(stepName() === "reason" ? "again" : undefined); return logAfterNow();
+  }
   // a typed question about a topic gets a quick answer, then the conversation carries on
   if (!val && text && looksLikeQuestion(text)) { const go = topicFor(text); if (go) { addMsg("u", esc(text)); clearChips(); go(); return logAfterNow(); } }
   if (CH.done) return afterAnswer(val, text);
-  const st = STEPS[stepName()];
+  // "back", "undo", "change my answer" while answering
+  if (val === "__back" || (!val && /^(go |take me )?back\b|^undo\b|^oops\b|change my (last )?answer|^wait,? (go )?back/.test(norm(text || "")))) { addMsg("u", esc(shown || text)); clearChips(); return goBack(); }
+  const sn = stepName(), st = STEPS[sn];
+  // an off-topic question in the middle: pass it on, then ask the question again (places and home take names, so they parse first)
+  if (!val && text && /\?\s*$/.test(text) && !parsesFor(sn, text)) {
+    addMsg("u", esc(text)); clearChips(); logQuestion(text); say(MONIE_SAYS.midFlowQ); st.ask(sn === "reason"); return logAfterNow();
+  }
   addMsg("u", esc(shown || text)); clearChips();
   if (!st.take(text, val)) {
-    if (!CH.both || st !== STEPS.reason || CH.A.reason) CH.misses++;
+    if (!CH.both || st !== STEPS.reason || CH.A.reason) { CH.misses++; CH.stepMiss = (CH.stepMiss || 0) + 1; }
+    if (CH.stepMiss >= 3 && st.skippable) { say(MONIE_SAYS.skipIt); return advance(); }
+    if (CH.stepMiss >= 3) { say(MONIE_SAYS.quizInstead); const lf = lastFlowChips || [[], {}]; chips(lf[0].filter(([, v]) => v !== "__back" && v !== "__quiz").concat([["take the quick quiz", "__quiz"]]), { ...lf[1], quiet: (lf[1].quiet || []).concat("__quiz") }); return logAfterNow(); }
+    if (CH.stepMiss === 2) say(MONIE_SAYS.easier);
     if (!chipsEl.innerHTML) restoreFlowChips();
     return logAfterNow();
   }
-  CH.i++;
+  advance();
+}
+// does this text answer the current question? (so "Leo?" or "mountains?" count as answers, not questions)
+function parsesFor(sn, text){
+  const t = norm(text);
+  if (sn === "comment") return true;
+  if (sn === "home") return findCities(text).cities.length > 0 || !/^(what|where|which|how|why|who|can|should|is|are|do|does)\b/.test(t);
+  if (sn === "places") return NO.test(t) || parsePlaces(text).length > 0;
+  if (sn === "reason") return !!parseReason(t);
+  if (sn === "scene") return !!parseScene(t);
+  if (sn === "age") return /\b\d{2}\b/.test(t);
+  if (sn === "sign") return !!parseSign(t);
+  if (sn === "industry") return parseIndustries(t).length > 0;
+  return true;
+}
+function advance(){
+  CH.i++; CH.stepMiss = 0;
+  if (CH.flow[CH.i - 1] === "places" && !CH.editing) { const pk = peekLine(); if (pk) say(pk); }
   if (CH.i < CH.flow.length) STEPS[stepName()].ask(); else finishChat();
+  logAfterNow();
+}
+function goBack(){
+  if (CH.editing || CH.i === 0) { say("we’re at the start already 🙂"); STEPS[stepName()].ask(); return logAfterNow(); }
+  CH.i--; CH.stepMiss = 0;
+  const sn = stepName();
+  if (sn === "reason") { CH.both = false; CH.A.reason = null; }
+  say(MONIE_SAYS.back); STEPS[sn].ask(sn === "reason");
+  logAfterNow();
+}
+function editMenu(){
+  const jobs = CH.A.reason === "jobs";
+  const keys = ["scene", "places", "home", jobs ? "industry" : "sign", "age"];
+  say(MONIE_SAYS.editPick);
+  chips(keys.map(k => { const v = editValue(k); return [`${EDITABLE[k]}${v ? ": " + esc(v.length > 28 ? v.slice(0, 26) + "…" : v) : ""}`, "__editstep:" + k]; }), {}, true);
+  logAfterNow();
+}
+function editStep(k){
+  Object.assign(CH, { done: false, editing: true, flow: [k], i: 0, stepMiss: 0 });
+  say(MONIE_SAYS.editGo); STEPS[k].ask();
   logAfterNow();
 }
 function finishChat(){
   const a = CH.A, jobs = a.reason === "jobs";
+  CH.stepMiss = 0;
   const result = { reason: a.reason, scene: a.scene, sign: jobs ? null : a.sign, industries: jobs ? a.industries : [], industryOther: jobs ? a.industryOther : "",
     places: a.places, age: a.age, home: a.home, comment: a.comment, at: new Date().toISOString() };
+  if (a.animal && !jobs) result.animal = a.animal;   // keep the quiz's animal when an answer is edited here
   setRes(a.reason, result);
   sendAnswers({ ...result, via: "Chat" });
   queueLiAsk("Chat", result);   // jobs only: LinkedIn pop-up once the chat is closed
@@ -3743,6 +4435,7 @@ function finishChat(){
   setMode(jobs ? "career" : "love", { quiet: true });
   replayMapIntro(); renderTopics();
   const pairs = PAIRS[result.sign] || [];
+  if (CH.editing) { CH.editing = false; say(MONIE_SAYS.updated); }
   say(jobs ? MONIE_SAYS.doneJobs(listText(industryLabels(result)), result.scene)
     : MONIE_SAYS.doneLove(`<b>${result.sign}</b>`, pairs.length > 1 ? pairs.slice(0, -1).join(", ") + " & " + pairs[pairs.length - 1] : pairs.join(""), result.scene))
     .then(() => jobs ? say(jobsMsg(result)) : null)
@@ -3759,14 +4452,14 @@ function jobsMsg(r){
 }
 function afterAnswer(val, text){
   const t = norm(text || "");
-  const v = val || (/map|show|done|thanks|thank/.test(t) ? "map" : /again|over|restart|reset/.test(t) ? "restart" : /work|job|career|love|dat/.test(t) ? "other" : null);
+  const cmd = !val && t && !looksLikeQuestion(text) && t.split(" ").length <= 4;
+  const v = val || (!cmd ? null : /map|show|done|thanks|thank/.test(t) ? "map" : /again|over|restart|reset/.test(t) ? "restart" : /^(now )?(do )?(work|jobs?|career|love|dating)\b/.test(t) ? "other" : /change|edit|fix/.test(t) ? "__edit" : null);
   if (text) addMsg("u", esc(text));
+  if (v === "__edit") { clearChips(); return editMenu(); }
   if (v === "map") { logChat(); close(); holdHovers(); return; }
   if (v === "restart") return startChat();
   if (v === "other") { const other = otherReason(CH.A.reason); setMode(other === "jobs" ? "career" : "love", { quiet: true }); renderTopics(); return startChat({ reason: other }); }
-  if (text) logQuestion(text);
-  say("good question! i don’t have numbers for that yet, so i’ve passed it to the Move ♥ Me team. try one of the quick answers below in the meantime.");
-  logAfterNow();
+  clearChips(); smartFallback(text || "").then(logAfterNow);
 }
 
 // ---------- full transcripts → "Chats" tab (one row per conversation, updated after each reply) ----------
@@ -3784,14 +4477,14 @@ window.addEventListener("pagehide", () => { if (CH && CH.said && !CH.done) logCh
 // ---------- open / close / input ----------
 const mapRatio = (() => { const svg = document.getElementById("map"), vb = svg && svg.viewBox && svg.viewBox.baseVal; return vb && vb.height ? vb.width / vb.height : 1.6; })();
 document.documentElement.style.setProperty("--map-ratio", mapRatio.toFixed(4));
-wide.addEventListener("change", () => { renderTopics(); if (!panel.hidden) { document.body.classList.toggle("chatting", wide.matches); if (wide.matches) fitMapAbove(); } });
+wide.addEventListener("change", () => { renderTopics(); if (!panel.hidden) { document.body.classList.toggle("chatting", wide.matches); if (wide.matches) fitMapAbove(); } setZen(); });
 // the page no longer glides down to the map when the chat opens; on close it returns to the top
 // so the header and the "your move" card are always in view
 function fitMapAbove(){}
 function backToTop(){ if (window.scrollY > 0) setTimeout(() => window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }), reduceMotion() ? 0 : 120); }
 function open(){
   if (wide.matches) { document.body.classList.add("chatting"); holdHovers(); fitMapAbove(); }
-  panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("seen"); load(); renderTopics();
+  panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("seen"); load(); renderTopics(); setZen();
   if (!CH || !log.children.length) { if (getRes(modeReason())) greetBack(); else startChat(); }
   setTimeout(() => inp.focus(), 50);
 }
@@ -3804,6 +4497,7 @@ $("mcFull").addEventListener("click", () => setFull(!panel.classList.contains("f
 function close(){ setFull(false); panel.hidden = true; panel.classList.remove("tips-open"); document.body.classList.remove("chatting"); fab.setAttribute("aria-expanded", "false"); backToTop(); runLiAsk(700); }
 $("mcTips").addEventListener("click", () => { const on = panel.classList.toggle("tips-open"); $("mcTips").setAttribute("aria-expanded", String(on)); });
 fab.addEventListener("click", () => panel.hidden ? open() : (close(), fab.focus()));
+addEventListener("scroll", () => fab.classList.add("seen"), { once: true, passive: true });
 $("mcClose").addEventListener("click", () => { close(); fab.focus(); });
 panel.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); fab.focus(); } });
 chipsEl.addEventListener("click", e => {
@@ -3882,7 +4576,7 @@ load();
     const cs = getComputedStyle(document.documentElement);
     for (let i = 0; i < 5; i++){
       const col = cs.getPropertyValue("--f" + i).trim() || "#fff";
-      pattern("mmg-" + i, 132, 3, 101 + i * 17, col, .11);
+      pattern("mmg-" + i, 132, 3, 101 + i * 17, col, .18);
       pattern("mmg-" + i + "h", 132, 3, 101 + i * 17, col, .24);
     }
   }
@@ -3932,5 +4626,70 @@ load();
 })();
 </script>
 <script>(function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(m&&m.matches){document.querySelectorAll('.about-art video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}})();</script>
+<script>
+// About copy: links to #quiz / #chat open the quiz or Monie over the map
+document.getElementById("about").addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href="#quiz"], a[href="#chat"]');
+  if (!a || document.getElementById("about").classList.contains("ae-editing")) return;
+  e.preventDefault(); goMap(e);
+  if (a.getAttribute("href") === "#quiz") openQuiz(); else { const c = document.getElementById("chatLink"); if (c) c.click(); }
+});
+</script>
+<script>
+// results card: line its right edge up with the "dark mode" label and its top with the header line
+(function(){
+  const card = document.getElementById("youCard"), label = document.getElementById("themeLabel"), site = document.querySelector("header.site");
+  const texts = ["lede", "quizResult"].map(id => document.getElementById(id)).filter(Boolean);
+  if (!card || !label || !site) return;
+  function align(){
+    const box = card.offsetParent;
+    if (innerWidth < 960 || !box || card.hidden) { card.style.removeProperty("--you-right"); card.style.removeProperty("--you-top"); texts.forEach(el => el.style.maxWidth = ""); return; }
+    const b = box.getBoundingClientRect();
+    card.style.setProperty("--you-right", Math.round(b.right - label.getBoundingClientRect().right) + "px");
+    card.style.setProperty("--you-top", Math.ceil(site.getBoundingClientRect().bottom - b.top) + "px");
+    // keep the intro text clear of the card
+    requestAnimationFrame(() => {
+      const left = card.getBoundingClientRect().left;
+      texts.forEach(el => { el.style.maxWidth = ""; const r = el.getBoundingClientRect(); if (r.right > left - 24) el.style.maxWidth = Math.max(260, Math.floor(left - 24 - r.left)) + "px"; });
+    });
+  }
+  addEventListener("resize", align);
+  new MutationObserver(align).observe(card, { attributes: true, attributeFilter: ["hidden"] });
+  document.getElementById("theme").addEventListener("click", () => requestAnimationFrame(align));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  align(); setTimeout(align, 600);
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="mmFeltMap" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w"/><feTurbulence type="fractalNoise" baseFrequency=".18 .02" numOctaves="2" seed="11" result="s"/>
+<feColorMatrix in="s" type="saturate" values="0" result="sg"/>
+<feComponentTransfer in="sg" result="streak"><feFuncR type="linear" slope=".22" intercept=".86"/><feFuncG type="linear" slope=".22" intercept=".86"/><feFuncB type="linear" slope=".22" intercept=".86"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+<feBlend in="w" in2="streak" mode="multiply" result="m"/><feComposite in="m" in2="w" operator="in"/></filter><filter id="mmFeltShadow" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w"/></filter><filter id="mmFeltI" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse">
+<feTurbulence type="fractalNoise" baseFrequency="0.0831" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.82" xChannelSelector="R" yChannelSelector="G" result="w"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.295 0.0222" numOctaves="3" seed="11" result="s"/>
+<feColorMatrix in="s" type="saturate" values="0" result="sg"/>
+<feComponentTransfer in="sg" result="streak"><feFuncR type="linear" slope="0.75" intercept="0.62"/><feFuncG type="linear" slope="0.75" intercept="0.62"/><feFuncB type="linear" slope="0.75" intercept="0.62"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+<feBlend in="w" in2="streak" mode="multiply" result="m"/>
+<feComposite in="m" in2="w" operator="in" result="tex"/>
+<feMorphology in="w" operator="dilate" radius="1.30" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.203" numOctaves="2" seed="7" result="n2"/>
+<feDisplacementMap in="d" in2="n2" scale="1.56" xChannelSelector="G" yChannelSelector="R" result="d2"/>
+<feFlood flood-color="#1B1B2F"/><feComposite in2="d2" operator="in" result="inkl"/>
+<feMerge><feMergeNode in="inkl"/><feMergeNode in="tex"/></feMerge>
+</filter></defs></svg>
+<script>
+// felt-marker: inline Monie drawings get the same marker filter as the avatar files
+(function(){
+  const SEL = ".monie-chip svg, #youAv > svg";   // Monie in the chat keeps her original look
+  const felt = svg => { if (svg.dataset.felt) return; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("filter", "url(#mmFeltI)"); while (svg.firstChild) g.appendChild(svg.firstChild); svg.appendChild(g); svg.dataset.felt = "1"; };
+  const run = root => (root.querySelectorAll ? root.querySelectorAll(SEL) : []).forEach(felt);
+  run(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) felt(n); run(n); } }))).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>

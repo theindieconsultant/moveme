@@ -994,6 +994,20 @@
   .qz-choice.animal{padding:12px 8px 14px}
   .qz-choice.animal img{display:block;width:100%;height:124px;object-fit:contain;margin:0 auto 6px}
   @media (max-width:520px){ .qz-choices.animals{gap:8px} .qz-choice.animal img{height:84px} }
+  /* animal picker: a deck of colorful playing cards, each its own color, faceted like stained glass */
+  .qz-choices.animals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .qz-choice.animal{position:relative;padding:20px 8px 30px;min-width:0;border-radius:14px;background-color:var(--card);color:#1B1B2F;aspect-ratio:5/7;display:flex;flex-direction:column;justify-content:center;
+    transform:rotate(var(--tilt));box-shadow:3px 4px 0 var(--shadow), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6.5px rgba(27,27,47,.35)}
+  .qz-choice.animal:hover{transform:translate(-2px,-4px) rotate(calc(var(--tilt) * -1));box-shadow:5px 7px 0 var(--shadow), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6.5px rgba(27,27,47,.35)}
+  .qz-choice.animal img{display:block;width:118%;margin-left:-9% !important;height:auto;max-height:130px;aspect-ratio:1;object-fit:contain;margin:0 auto 4px;filter:drop-shadow(0 3px 0 rgba(27,27,47,.18))}
+  .qz-choice.animal b{font-size:15px;line-height:1.1}
+  .qz-choice.animal .pc{position:absolute;font-style:normal;font-family:var(--display);font-weight:700;font-size:11px;line-height:1;text-align:center;color:#1B1B2F;opacity:.8}
+  .qz-choice.animal .pc-tl{top:9px;left:9px} .qz-choice.animal .pc-br{bottom:9px;right:9px;transform:rotate(180deg)}
+  .qz-choice.animal[aria-checked="true"]{background-color:var(--card);transform:translate(-2px,-6px) rotate(0deg) scale(1.04);
+    box-shadow:0 0 0 3px #1B1B2F, 0 0 0 7px #D4F25A, 5px 9px 0 7px var(--shadow), inset 0 0 0 5px rgba(255,255,255,.7), inset 0 0 0 6.5px rgba(27,27,47,.5)}
+  @media (max-width:760px){ .qz-choices.animals{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px} }
+  @media (max-width:520px){ .qz-choices.animals{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px} .qz-choice.animal{padding:16px 4px 17px;border-radius:10px} .qz-choice.animal b{font-size:11px} .qz-choice.animal .pc{font-size:8.5px} .qz-choice.animal .pc-tl{top:6px;left:6px} .qz-choice.animal .pc-br{bottom:6px;right:6px} }
+
   /* results card: the animal's head fills the 64px circle, ears / horns / hats break the top edge */
   .you-av.is-monie.is-animal img{left:-15.5px;top:-28.6px;width:95px;height:auto;clip-path:path("M15.5 0H79.5V60.6A32 32 0 0 1 15.5 60.6Z")}
   /* step 10: their animal dances inside the quiz card */
@@ -1172,6 +1186,17 @@
   @media (max-width:560px){ .ftm-bubble{margin-bottom:34px;padding:10px 14px} }
 </style>
 <style>
+
+  /* ===== felt-marker style: characters, map, paper + watercolor backgrounds ===== */
+  html{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -1.5 .62'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.5'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.06'/%3E%3C/svg%3E");background-size:300px 300px}
+  [data-theme="dark"] html{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -1.3 .5'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.55'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.05'/%3E%3C/svg%3E")}
+  body{background:transparent}
+  .qz-card,.cm-card,.sheet,.you-card,#mcPanel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -1.5 .62'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11  0 0 0 0 .1  0 0 0 0 .2  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.5'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.06'/%3E%3C/svg%3E");background-size:300px 300px}
+  [data-theme="dark"] .qz-card,[data-theme="dark"] .cm-card,[data-theme="dark"] .sheet,[data-theme="dark"] .you-card,[data-theme="dark"] #mcPanel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -1.3 .5'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -2.6 1.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29' opacity='0.55'/%3E%3Crect width='300' height='300' filter='url%28%23f%29' opacity='0.05'/%3E%3C/svg%3E")}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='120' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='3' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .15' result='gr'/%3E%3CfeComposite in='b' in2='gr' operator='in'/%3E%3C/filter%3E%3Cfilter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='1' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url%28%23w%29'%3E%3Cellipse cx='90' cy='40' rx='340' ry='265' fill='%232F4BFF' fill-opacity='0.220' stroke='%232F4BFF' stroke-opacity='0.352' stroke-width='6'/%3E%3Cellipse cx='-60' cy='560' rx='230' ry='179' fill='%232F4BFF' fill-opacity='0.140' stroke='%232F4BFF' stroke-opacity='0.224' stroke-width='6'/%3E%3Cellipse cx='1530' cy='80' rx='320' ry='250' fill='%23FF8A65' fill-opacity='0.260' stroke='%23FF8A65' stroke-opacity='0.416' stroke-width='6'/%3E%3Cellipse cx='820' cy='1030' rx='230' ry='179' fill='%23FF8A65' fill-opacity='0.160' stroke='%23FF8A65' stroke-opacity='0.256' stroke-width='6'/%3E%3Cellipse cx='1480' cy='910' rx='340' ry='265' fill='%23D4F25A' fill-opacity='0.420' stroke='%23D4F25A' stroke-opacity='0.672' stroke-width='6'/%3E%3Cellipse cx='250' cy='1000' rx='210' ry='164' fill='%23D4F25A' fill-opacity='0.320' stroke='%23D4F25A' stroke-opacity='0.512' stroke-width='6'/%3E%3Cellipse cx='1180' cy='-50' rx='210' ry='164' fill='%238A7CFF' fill-opacity='0.180' stroke='%238A7CFF' stroke-opacity='0.288' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+  [data-theme="dark"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cfilter id='w' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='120' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='3' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='4' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 .15' result='gr'/%3E%3CfeComposite in='b' in2='gr' operator='in'/%3E%3C/filter%3E%3Cfilter id='r' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='1' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url%28%23w%29'%3E%3Cellipse cx='90' cy='40' rx='340' ry='265' fill='%232F4BFF' fill-opacity='0.275' stroke='%232F4BFF' stroke-opacity='0.440' stroke-width='6'/%3E%3Cellipse cx='-60' cy='560' rx='230' ry='179' fill='%232F4BFF' fill-opacity='0.175' stroke='%232F4BFF' stroke-opacity='0.280' stroke-width='6'/%3E%3Cellipse cx='1530' cy='80' rx='320' ry='250' fill='%23FF8A65' fill-opacity='0.325' stroke='%23FF8A65' stroke-opacity='0.520' stroke-width='6'/%3E%3Cellipse cx='820' cy='1030' rx='230' ry='179' fill='%23FF8A65' fill-opacity='0.200' stroke='%23FF8A65' stroke-opacity='0.320' stroke-width='6'/%3E%3Cellipse cx='1480' cy='910' rx='340' ry='265' fill='%23D4F25A' fill-opacity='0.525' stroke='%23D4F25A' stroke-opacity='0.840' stroke-width='6'/%3E%3Cellipse cx='250' cy='1000' rx='210' ry='164' fill='%23D4F25A' fill-opacity='0.400' stroke='%23D4F25A' stroke-opacity='0.640' stroke-width='6'/%3E%3Cellipse cx='1180' cy='-50' rx='210' ry='164' fill='%238A7CFF' fill-opacity='0.225' stroke='%238A7CFF' stroke-opacity='0.360' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");opacity:.42}
+  .map .fill,.cm-shape .s-fill{filter:url(#mmFeltMap)}
+  .map .shadow,.cm-shape .s-shadow{filter:url(#mmFeltShadow)}
   /* ===== Stained-glass exploration ===== */
   .map .c0 .fill{fill:url(#mmg-0)} .map .c1 .fill{fill:url(#mmg-1)} .map .c2 .fill{fill:url(#mmg-2)} .map .c3 .fill{fill:url(#mmg-3)} .map .c4 .fill{fill:url(#mmg-4)}
   .map .st.c0:hover .fill,.map .st.c0.on .fill{fill:url(#mmg-0h)} .map .st.c1:hover .fill,.map .st.c1.on .fill{fill:url(#mmg-1h)}
@@ -1440,12 +1465,18 @@
     <section class="qz-screen" data-step="7" hidden>
       <h2 id="qzTitle7">pick which animal resonates with you the most.</h2>
       <div class="qz-choices animals" id="animalGroup" role="radiogroup" aria-labelledby="qzTitle7">
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="panda"><img src="images/avatars/panda/portrait/base-A.svg" alt=""><b>panda</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion"><img src="images/avatars/lion/portrait/base-A.svg" alt=""><b>lion</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon"><img src="images/avatars/dragon/portrait/base-A.svg" alt=""><b>dragon</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="deer"><img src="images/avatars/deer/portrait/base-A.svg" alt=""><b>deer</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bluejay"><img src="images/avatars/bluejay/portrait/base-A.svg" alt=""><b>blue jay</b></button>
-        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dolphin"><img src="images/avatars/dolphin/portrait/base-A.svg" alt=""><b>dolphin</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="panda" style="--card:#D4F25A;--tilt:-1.4deg"><i class="pc pc-tl" aria-hidden="true">A<br>♥</i><i class="pc pc-br" aria-hidden="true">A<br>♥</i><img src="images/real/panda.svg" alt=""><b>panda</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="lion" style="--card:#FF8A65;--tilt:0.9deg"><i class="pc pc-tl" aria-hidden="true">K<br>♦</i><i class="pc pc-br" aria-hidden="true">K<br>♦</i><img src="images/real/lion.svg" alt=""><b>lion</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dragon" style="--card:#A99BFF;--tilt:-0.6deg"><i class="pc pc-tl" aria-hidden="true">Q<br>♣</i><i class="pc pc-br" aria-hidden="true">Q<br>♣</i><img src="images/real/dragon.svg" alt=""><b>dragon</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="deer" style="--card:#E9C46A;--tilt:1.3deg"><i class="pc pc-tl" aria-hidden="true">J<br>♠</i><i class="pc pc-br" aria-hidden="true">J<br>♠</i><img src="images/real/deer.svg" alt=""><b>deer</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bluejay" style="--card:#8DB8FF;--tilt:-1deg"><i class="pc pc-tl" aria-hidden="true">10<br>♥</i><i class="pc pc-br" aria-hidden="true">10<br>♥</i><img src="images/real/bluejay.svg" alt=""><b>blue jay</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="dolphin" style="--card:#6FD8CB;--tilt:0.5deg"><i class="pc pc-tl" aria-hidden="true">9<br>♦</i><i class="pc pc-br" aria-hidden="true">9<br>♦</i><img src="images/real/dolphin.svg" alt=""><b>dolphin</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="raccoon" style="--card:#CDBBFF;--tilt:-1.4deg"><i class="pc pc-tl" aria-hidden="true">8<br>♣</i><i class="pc pc-br" aria-hidden="true">8<br>♣</i><img src="images/real/raccoon.svg" alt=""><b>raccoon</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="otter" style="--card:#FFB892;--tilt:0.9deg"><i class="pc pc-tl" aria-hidden="true">7<br>♠</i><i class="pc pc-br" aria-hidden="true">7<br>♠</i><img src="images/real/otter.svg" alt=""><b>otter</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="owl" style="--card:#F4D774;--tilt:-0.6deg"><i class="pc pc-tl" aria-hidden="true">6<br>♥</i><i class="pc pc-br" aria-hidden="true">6<br>♥</i><img src="images/real/owl.svg" alt=""><b>owl</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="bunny" style="--card:#FFC4D3;--tilt:1.3deg"><i class="pc pc-tl" aria-hidden="true">5<br>♦</i><i class="pc pc-br" aria-hidden="true">5<br>♦</i><img src="images/real/bunny.svg" alt=""><b>bunny</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="squirrel" style="--card:#A9E6B1;--tilt:-1deg"><i class="pc pc-tl" aria-hidden="true">4<br>♣</i><i class="pc pc-br" aria-hidden="true">4<br>♣</i><img src="images/real/squirrel.svg" alt=""><b>squirrel</b></button>
+        <button class="qz-choice animal" type="button" role="radio" aria-checked="false" data-val="turtle" style="--card:#86D3EE;--tilt:0.5deg"><i class="pc pc-tl" aria-hidden="true">3<br>♠</i><i class="pc pc-br" aria-hidden="true">3<br>♠</i><img src="images/real/turtle.svg" alt=""><b>turtle</b></button>
       </div>
     </section>
 
@@ -2854,7 +2885,7 @@ document.getElementById("quizLink").addEventListener("click", e => { e.preventDe
 // Industry Monies ("Monie: character sheet + fan kits"): outfit 1 for each quiz industry, all three Other looks,
 // and the 28 "jobs we missed" for written-in answers
 // user avatars (6 animals, "Prism + Features" style, base + 64 job outfits) live in images/avatars/<animal>/portrait/<slug>.svg
-const AV_BASE = "images/avatars/", ANIMALS = [["panda", "Panda"], ["lion", "Lion"], ["dragon", "Dragon"], ["deer", "Deer"], ["bluejay", "Blue Jay"], ["dolphin", "Dolphin"]];
+const AV_BASE = "images/avatars/", ANIMALS = [["panda", "Panda"], ["lion", "Lion"], ["dragon", "Dragon"], ["deer", "Deer"], ["bluejay", "Blue Jay"], ["dolphin", "Dolphin"], ["raccoon", "Raccoon"], ["otter", "Otter"], ["owl", "Owl"], ["bunny", "Bunny"], ["squirrel", "Squirrel"], ["turtle", "Turtle"]];
 const animalName = k => (ANIMALS.find(a => a[0] === k) || [k, k])[1];
 const MONIE_WORK = {"Tech & software": {"slug": "tech-developer", "label": "software developer"}, "Healthcare": {"slug": "health-doctor", "label": "doctor"}, "Education": {"slug": "edu-teacher", "label": "teacher"}, "Finance & business": {"slug": "finance-banker", "label": "banker"}, "Creative & design": {"slug": "creative-painter", "label": "painter"}, "Retail & hospitality": {"slug": "hospitality-chef", "label": "chef"}, "Trades & construction": {"slug": "trades-builder", "label": "builder"}, "Government & nonprofit": {"slug": "gov-civil-servant", "label": "civil servant"}, "Marketing & media": {"slug": "marketing-marketer", "label": "marketer"}, "Science & research": {"slug": "science-lab", "label": "lab scientist"}, "Transportation & logistics": {"slug": "transport-pilot", "label": "pilot"}}
 const MONIE_OTHER = [{"slug": "other-pro-blazer", "label": "work look"}, {"slug": "other-pro-turtleneck", "label": "work look"}, {"slug": "other-pro-vest", "label": "work look"}]
@@ -2873,9 +2904,15 @@ const ANIMAL_TEXT = {
   bluejay: "The <b>blue jay</b> resonates with you. Likely due to your honest self-expression. You are curious and adaptable, and like the jays, are fiercely protective of what’s yours.",
   dolphin: "The <b>dolphin</b> resonates with you, probably because of your joy. You embrace playfulness and enjoy your freedom. You’re an excellent communicator, and community-oriented.",
   lion: "The <b>lion</b> resonates with you with good reason. You are strong, with a quiet presence and sense of responsibility and pride for your community. You are courageous and protective.",
-  dragon: "The <b>dragon</b> resonates with you because you are a mystical creature who is wise and rising to your inner potential. You know your raw power and are likely undergoing major transformation. Embrace your leadership potential."
+  dragon: "The <b>dragon</b> resonates with you because you are a mystical creature who is wise and rising to your inner potential. You know your raw power and are likely undergoing major transformation. Embrace your leadership potential.",
+  raccoon: "The <b>raccoon</b> resonates with you because you are clever and resourceful. You can make something wonderful out of whatever life hands you, and your curiosity keeps you young at heart. You’re playful, a little mischievous, and loyal to your crew.",
+  otter: "The <b>otter</b> resonates with you, probably because you know how to play and how to hold on to the people you love. You’re joyful, social and quick to adapt, and you find ease in going with the flow.",
+  owl: "The <b>owl</b> resonates with you because you see what others miss. You are wise, observant and calm under pressure, and people come to you for perspective. You trust your intuition, even in the dark.",
+  bunny: "The <b>bunny</b> resonates with you because of your soft heart and quick mind. You are gentle, sensitive and creative, and you notice the little things that make people feel cared for. You bring abundance and fresh starts wherever you hop.",
+  squirrel: "The <b>squirrel</b> resonates with you because you are energetic, prepared and always planning ahead. You balance work and play, you’re resourceful when things get tight, and your enthusiasm is contagious.",
+  turtle: "The <b>turtle</b> resonates with you because you know slow and steady gets you there. You are patient, grounded and wise, you carry home with you wherever you go, and you protect your peace."
 };
-const ANIMAL_PLURAL = { panda: "panda bears", lion: "lions", dragon: "dragons", deer: "deer", bluejay: "blue jays", dolphin: "dolphins" };
+const ANIMAL_PLURAL = { panda: "panda bears", lion: "lions", dragon: "dragons", deer: "deer", bluejay: "blue jays", dolphin: "dolphins", raccoon: "raccoons", otter: "otters", owl: "owls", bunny: "bunnies", squirrel: "squirrels", turtle: "turtles" };
 function danceConfetti(id){
   const conf = document.getElementById(id), cols = ["#2F4BFF", "#D4F25A", "#FF8A65", "#FFFFFF"];
   conf.innerHTML = Array.from({ length: 20 }, (_, i) => {
@@ -4539,7 +4576,7 @@ load();
     const cs = getComputedStyle(document.documentElement);
     for (let i = 0; i < 5; i++){
       const col = cs.getPropertyValue("--f" + i).trim() || "#fff";
-      pattern("mmg-" + i, 132, 3, 101 + i * 17, col, .11);
+      pattern("mmg-" + i, 132, 3, 101 + i * 17, col, .18);
       pattern("mmg-" + i + "h", 132, 3, 101 + i * 17, col, .24);
     }
   }
@@ -4621,6 +4658,37 @@ document.getElementById("about").addEventListener("click", e => {
   document.getElementById("theme").addEventListener("click", () => requestAnimationFrame(align));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
   align(); setTimeout(align, 600);
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="mmFeltMap" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w"/><feTurbulence type="fractalNoise" baseFrequency=".18 .02" numOctaves="2" seed="11" result="s"/>
+<feColorMatrix in="s" type="saturate" values="0" result="sg"/>
+<feComponentTransfer in="sg" result="streak"><feFuncR type="linear" slope=".22" intercept=".86"/><feFuncG type="linear" slope=".22" intercept=".86"/><feFuncB type="linear" slope=".22" intercept=".86"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+<feBlend in="w" in2="streak" mode="multiply" result="m"/><feComposite in="m" in2="w" operator="in"/></filter><filter id="mmFeltShadow" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w"/></filter><filter id="mmFeltI" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse">
+<feTurbulence type="fractalNoise" baseFrequency="0.0831" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.82" xChannelSelector="R" yChannelSelector="G" result="w"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.295 0.0222" numOctaves="3" seed="11" result="s"/>
+<feColorMatrix in="s" type="saturate" values="0" result="sg"/>
+<feComponentTransfer in="sg" result="streak"><feFuncR type="linear" slope="0.75" intercept="0.62"/><feFuncG type="linear" slope="0.75" intercept="0.62"/><feFuncB type="linear" slope="0.75" intercept="0.62"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+<feBlend in="w" in2="streak" mode="multiply" result="m"/>
+<feComposite in="m" in2="w" operator="in" result="tex"/>
+<feMorphology in="w" operator="dilate" radius="1.30" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.203" numOctaves="2" seed="7" result="n2"/>
+<feDisplacementMap in="d" in2="n2" scale="1.56" xChannelSelector="G" yChannelSelector="R" result="d2"/>
+<feFlood flood-color="#1B1B2F"/><feComposite in2="d2" operator="in" result="inkl"/>
+<feMerge><feMergeNode in="inkl"/><feMergeNode in="tex"/></feMerge>
+</filter></defs></svg>
+<script>
+// felt-marker: inline Monie drawings get the same marker filter as the avatar files
+(function(){
+  const SEL = ".monie-chip svg, #youAv > svg";   // Monie in the chat keeps her original look
+  const felt = svg => { if (svg.dataset.felt) return; const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("filter", "url(#mmFeltI)"); while (svg.firstChild) g.appendChild(svg.firstChild); svg.appendChild(g); svg.dataset.felt = "1"; };
+  const run = root => (root.querySelectorAll ? root.querySelectorAll(SEL) : []).forEach(felt);
+  run(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) felt(n); run(n); } }))).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body>
