@@ -1000,39 +1000,43 @@
   .qz-choices.animals.picking .qz-choice.animal:not([aria-checked="true"]){opacity:0;transform:scale(.86) rotate(var(--tilt));transition:opacity .28s ease, transform .28s ease;pointer-events:none}
   .qz-choices.animals.picking .qz-choice.animal[aria-checked="true"]{transform:translate(-2px,-6px) scale(1.1);transition:transform .28s ease}
   .pk-stage{perspective:1600px;display:flex;justify-content:center;padding:6px 0 4px}
-  .pk{position:relative;width:min(372px,100%);aspect-ratio:63/88;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+  .pk{position:relative;width:min(440px,100%);min-height:520px;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
   .pk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2.5px solid #1B1B2F;overflow:hidden;box-shadow:5px 7px 0 var(--shadow)}
   .pk-front{background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1B1B2F;box-shadow:5px 7px 0 var(--shadow), inset 0 0 0 9px rgba(255,255,255,.55), inset 0 0 0 11px rgba(27,27,47,.35)}
   .pk-front img{width:96%;aspect-ratio:1;height:auto}
   .pk-front b{font-family:var(--display);font-weight:600;font-size:28px;text-transform:lowercase}
   .pk-front .pc{position:absolute;font-style:normal;font-family:var(--display);font-weight:700;font-size:18px;line-height:1;text-align:center}
   .pk-front .pc-tl{top:16px;left:16px} .pk-front .pc-br{bottom:16px;right:16px;transform:rotate(180deg)}
-  .pk-back{transform:rotateY(180deg);background:var(--card);padding:9px;color:#1B1B2F;font-family:var(--sans)}
-  #pkBack .pk-in{height:100%;display:flex;flex-direction:column;gap:3px;background:#FBF8F1;border-radius:11px;padding:8px 10px 7px;border:1.5px solid rgba(27,27,47,.5);overflow:hidden}
+  .pk-back{position:relative;inset:auto;transform:rotateY(180deg);background:var(--card);padding:10px;color:#1B1B2F;font-family:var(--sans)}
+  #pkBack .pk-in{display:flex;flex-direction:column;gap:7px;background:#FBF8F1;border-radius:11px;padding:8px 10px 7px;border:1.5px solid rgba(27,27,47,.5);overflow:hidden}
   #pkBack .pk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;line-height:1}
-  #pkBack .pk-stg{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;display:block;margin-bottom:2px}
-  #pkBack .pk-name{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.01em;text-transform:lowercase}
-  #pkBack .pk-hp{display:flex;align-items:center;gap:5px;font-family:var(--display);font-weight:700;font-size:16px;white-space:nowrap} #pkBack .pk-hp small{font-size:8.5px;letter-spacing:.06em}
-  #pkBack .pk-el{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #1B1B2F;font-size:11px;line-height:1}
+  #pkBack .pk-stg{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;display:block;margin-bottom:2px}
+  #pkBack .pk-name{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.01em;text-transform:lowercase}
+  #pkBack .pk-hp{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:20px;white-space:nowrap} #pkBack .pk-hp small{font-size:11px;letter-spacing:.06em}
+  #pkBack .pk-el{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid #1B1B2F;font-size:11px;line-height:1}
   #pkBack .pk-el.fire{background:#FF8A65} #pkBack .pk-el.earth{background:#E9C46A} #pkBack .pk-el.air{background:#CFE3FF} #pkBack .pk-el.water{background:#7FB2FF}
-  #pkBack .pk-art{position:relative;flex:0 0 auto;aspect-ratio:300/150;border:2px solid #1B1B2F;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+  #pkBack .pk-art{position:relative;flex:0 0 auto;aspect-ratio:300/190;border:2px solid #1B1B2F;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
   #pkBack .pk-art svg.pk-scene{position:absolute;inset:0;width:100%;height:100%}
-  #pkBack .pk-art img.pk-animal{position:absolute;left:42%;bottom:-5%;height:112%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 3px 0 rgba(27,27,47,.2))}
-  #pkBack .pk-art .pk-me{position:absolute;right:5px;bottom:5px;width:25%;aspect-ratio:1;border-radius:50%;background:#D4F25A;border:2px solid #1B1B2F;overflow:hidden}
-  #pkBack .pk-art .pk-me img{width:120%;margin:-2% 0 0 -10%}
-  #pkBack .pk-dex{font-size:9px;font-style:italic;text-align:center;background:linear-gradient(90deg,transparent,rgba(27,27,47,.08),transparent);padding:2px 0;margin-top:-1px}
+  #pkBack .pk-art img.pk-animal{position:absolute;left:40%;bottom:-5%;height:108%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 3px 0 rgba(27,27,47,.2))}
+  #pkBack .pk-dex{font-size:13.5px;font-weight:600;line-height:1.35;text-align:center;background:linear-gradient(90deg,transparent,rgba(212,242,90,.45),transparent);padding:4px 6px;border-radius:6px}
   #pkBack .pk-move{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;border-bottom:1px solid rgba(27,27,47,.18);padding:1px 0}
-  #pkBack .pk-move .cost{display:flex;gap:2px} #pkBack .pk-move .cost i{width:12px;height:12px;border-radius:50%;border:1.3px solid #1B1B2F;font-style:normal}
-  #pkBack .pk-move b{font-family:var(--display);font-weight:600;font-size:11.5px} #pkBack .pk-move em{font-style:normal;font-family:var(--display);font-weight:700;font-size:13px}
-  #pkBack .pk-txt{font-size:9.4px;line-height:1.33;margin:0}
+  #pkBack .pk-move .cost{display:flex;gap:2px} #pkBack .pk-move .cost i{width:15px;height:15px;border-radius:50%;border:1.3px solid #1B1B2F;font-style:normal}
+  #pkBack .pk-move b{font-family:var(--display);font-weight:600;font-size:16px} #pkBack .pk-move em{font-style:normal;font-family:var(--display);font-weight:700;font-size:18px}
+  #pkBack .pk-txt{font-size:14px;line-height:1.42;margin:0}
   #pkBack .pk-txt b{font-weight:700;background:#D4F25A;border-radius:3px;padding:0 2px}
-  #pkBack .pk-me-line{font-size:9.4px;line-height:1.3;margin:0;padding:4px 6px;border-radius:6px;background:rgba(212,242,90,.35)}
-  #pkBack .pk-facts{margin:0;padding-left:13px;font-size:8.8px;line-height:1.3} #pkBack .pk-facts li{margin:1px 0}
+  #pkBack .pk-me-line{font-size:14px;line-height:1.4;margin:0;padding:4px 6px;border-radius:6px;background:rgba(212,242,90,.35)}
+  #pkBack .pk-facts{margin:0;padding-left:18px;font-size:13.5px;line-height:1.4} #pkBack .pk-facts li{margin:1px 0}
   #pkBack .pk-bot{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:8.3px;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-top:1.5px solid rgba(27,27,47,.35);padding-top:4px}
   #pkBack .pk-bot div b{display:block;font-size:10px;letter-spacing:0;text-transform:none;margin-top:1px}
-  #pkBack .pk-foot{display:flex;justify-content:space-between;font-size:7.8px;opacity:.75;letter-spacing:.02em}
+  #pkBack .pk-foot{display:flex;justify-content:space-between;font-size:11px;margin-top:2px;opacity:.75;letter-spacing:.02em}
+  #pkBack .pk-side{position:absolute;right:6px;bottom:6px;width:34%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:5px}
+  #pkBack .pk-chip{width:calc(50% - 3px);aspect-ratio:1;border-radius:50%;border:2px solid #1B1B2F;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:2px 2px 0 rgba(27,27,47,.35)}
+  #pkBack .pk-chip.thrive{background:#D4F25A} #pkBack .pk-chip.clash{background:#FF8A65}
+  #pkBack .pk-chip span{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:1px} #pkBack .pk-chip b{font-family:var(--display);font-size:11px;font-weight:700}
+  #pkBack .pk-me{width:80%;aspect-ratio:1;border-radius:50%;background:#2F4BFF;border:2px solid #1B1B2F;overflow:hidden;flex:0 0 auto}
+  #pkBack .pk-me img{width:120%;margin:-2% 0 0 -10%}
   .pk-actions{display:flex;gap:12px;justify-content:space-between;margin-top:16px} .pk-actions .btn-primary{flex:1}
-  @media (max-width:520px){ .pk{width:100%} .pk-back{padding:6px} #pkBack .pk-in{padding:6px 8px 5px;gap:2px} #pkBack .pk-name{font-size:17px} #pkBack .pk-hp{font-size:14px} #pkBack .pk-txt,#pkBack .pk-me-line{font-size:8.4px;line-height:1.28} #pkBack .pk-facts{font-size:8px;line-height:1.25} #pkBack .pk-move b{font-size:10.5px} #pkBack .pk-move em{font-size:12px} #pkBack .pk-dex{font-size:8px} #pkBack .pk-bot{font-size:7.2px} #pkBack .pk-bot div b{font-size:9px} .pk-actions .btn{padding-left:14px;padding-right:14px} }
+  @media (max-width:520px){ .pk{width:100%;min-height:0} .pk-back{padding:7px} #pkBack .pk-in{padding:7px 9px 6px;gap:5px} #pkBack .pk-name{font-size:21px} #pkBack .pk-hp{font-size:17px} #pkBack .pk-txt,#pkBack .pk-me-line,#pkBack .pk-dex,#pkBack .pk-facts{font-size:12.5px} #pkBack .pk-move b{font-size:14px} #pkBack .pk-move em{font-size:16px} #pkBack .pk-chip span{font-size:7px} #pkBack .pk-chip b{display:none} #pkBack .pk-chip .pk-ico{width:18px;height:18px} .pk-actions .btn{padding-left:14px;padding-right:14px} }
   @media (prefers-reduced-motion:reduce){ .pk{transition:none !important} }
   /* animal picker: a deck of colorful playing cards, each its own color, faceted like stained glass */
   .qz-choices.animals{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -2970,21 +2974,27 @@ function replayDance(sel){ qz.querySelectorAll(sel).forEach(el => { el.style.ani
 // ===== trading-card back for the picked animal =====
 const SIGN_EL = { Aries: "fire", Leo: "fire", Sagittarius: "fire", Taurus: "earth", Virgo: "earth", Capricorn: "earth", Gemini: "air", Libra: "air", Aquarius: "air", Cancer: "water", Scorpio: "water", Pisces: "water" };
 const SIGN_GLYPH = { Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋", Leo: "♌", Virgo: "♍", Libra: "♎", Scorpio: "♏", Sagittarius: "♐", Capricorn: "♑", Aquarius: "♒", Pisces: "♓" };
-const EL_ICON = { fire: "🔥", earth: "⛰", air: "☁", water: "💧" };
+const EL_SVG = {
+  fire: '<path d="M12 2.8c.6 3.4 4.8 5.4 4.8 10.2a4.8 4.8 0 0 1-9.6 0c0-2.4 1.3-3.9 2.3-5 .2 1.6.9 2.6 2 3 0-3 .1-5.6.5-8.2z" fill="#FF8A65"/><path d="M12 13.4c.4 1.4 2 2 2 3.8a2 2 0 0 1-4 0c0-1.3.9-1.9 1.4-2.6" fill="#D4F25A"/>',
+  earth: '<path d="M2.8 19.5 9.4 7.6l4.1 6.6 2.3-3.3 5.4 8.6z" fill="#D4F25A"/><path d="m9.4 7.6 1.9 3.1-1.9.8-1.6-1.3z" fill="#F5F1E8"/>',
+  air: '<path d="M3 9.5h10.4a2.6 2.6 0 1 0-2.6-2.6M3 13.6h15.2a2.7 2.7 0 1 1-2.7 2.7M5.5 17.6H11" fill="none"/><circle cx="19.4" cy="9" r="1.6" fill="#D4F25A"/>',
+  water: '<path d="M12 3c2.6 3.6 6 7.3 6 10.9a6 6 0 0 1-12 0C6 10.3 9.4 6.6 12 3z" fill="#7FB2FF"/><path d="M9 14.2a3 3 0 0 0 3 3" fill="none" stroke="#F5F1E8"/>'
+};
+const elIcon = (el, size = 16) => `<svg class="pk-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="#1B1B2F" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${EL_SVG[el] || ""}</svg>`;
 const EL_FRIEND = { fire: "air", air: "fire", earth: "water", water: "earth" }, EL_CLASH = { fire: "water", water: "fire", earth: "air", air: "earth" };
 const PK = {
-  panda:  { el: "earth", hp: 120, scene: "bamboo", dex: "Giant panda · 4–6 ft long · 220–330 lb", moves: [["Gentle Strength", 40], ["Bamboo Balance", 80]], facts: ["Spends 10–16 hours a day eating bamboo.", "A newborn cub is about 1/900th of its mom’s weight."] },
-  lion:   { el: "fire", hp: 150, scene: "savanna", dex: "African lion · 6–7 ft long · 265–420 lb", moves: [["Quiet Presence", 50], ["Pride Roar", 100]], facts: ["The only big cat that lives in family groups, called prides.", "A roar can carry up to 5 miles."] },
-  octopus:{ el: "water", hp: 110, scene: "ocean", dex: "Common octopus · 1–3 ft · 7–22 lb", moves: [["Ink Escape", 30], ["Eight-Arm Juggle", 90]], facts: ["Has three hearts and blue blood.", "Most of its neurons live in its arms, so each arm can taste and think."] },
-  goat:   { el: "earth", hp: 110, scene: "mountain", dex: "Mountain goat · 4–5 ft long · 100–300 lb", moves: [["Sure Footing", 40], ["Summit Climb", 80]], facts: ["Rectangular pupils give goats a wide, panoramic view.", "One of the first animals people domesticated, about 10,000 years ago."], extra: "2027 is the Year of the Goat (starts Feb 6, 2027)" },
-  bluejay:{ el: "air", hp: 80, scene: "forest", dex: "Blue jay · 10–12 in long · 2.5–3.5 oz", moves: [["Honest Call", 30], ["Fierce Protector", 60]], facts: ["Can mimic a hawk’s call to scare off rivals.", "Buries thousands of acorns a fall, which helps plant oak forests."] },
-  dolphin:{ el: "water", hp: 120, scene: "ocean", dex: "Bottlenose dolphin · 6–13 ft · 330–1,400 lb", moves: [["Joy Splash", 40], ["Pod Chorus", 90]], facts: ["Each dolphin has its own signature whistle, like a name.", "Sleeps with one half of its brain at a time."] },
-  eagle:  { el: "air", hp: 130, scene: "sky", dex: "Bald eagle · 28–40 in · 6.5–14 lb", moves: [["Big Picture", 50], ["Soaring Dive", 100]], facts: ["Eyesight is about 4–8 times sharper than ours.", "Nests can weigh up to a ton after years of add-ons."] },
-  frog:   { el: "water", hp: 70, scene: "pond", dex: "Green frog · 2–4 in · 0.6–3 oz", moves: [["Fresh Start", 30], ["Big Leap", 70]], facts: ["Frogs drink water through their skin.", "Some can jump more than 20 times their body length."] },
-  owl:    { el: "air", hp: 100, scene: "night", dex: "Great horned owl · 18–25 in · 2–5.5 lb", moves: [["Night Vision", 40], ["Silent Wing", 80]], facts: ["Can turn its head about 270 degrees.", "Fringed feathers make its flight almost silent."] },
-  bunny:  { el: "earth", hp: 70, scene: "meadow", dex: "Cottontail rabbit · 14–18 in · 2–4 lb", moves: [["Soft Heart", 20], ["Happy Binky", 60]], facts: ["Its teeth never stop growing.", "Eyes on the sides of its head see almost all the way around."] },
-  deer:   { el: "earth", hp: 100, scene: "forest", dex: "White-tailed deer · 4.5–7 ft · 90–300 lb", moves: [["Graceful Step", 30], ["Antler Renewal", 70]], facts: ["Antlers fall off and regrow every year.", "Antlers are one of the fastest-growing tissues of any mammal."] },
-  turtle: { el: "water", hp: 140, scene: "beach", dex: "Green sea turtle · 3–4 ft · 150–420 lb", moves: [["Slow & Steady", 30], ["Shell Shield", 80]], facts: ["Turtles have been around for over 200 million years.", "The shell is part of its skeleton, including the ribs and spine."] }
+  panda:   { el: "earth", hp: 120, scene: "bamboo", us: "Did you know giant pandas live at just three U.S. zoos: San Diego, Washington, D.C., and Atlanta?", moves: [["Gentle Strength", 40], ["Bamboo Balance", 80]], facts: ["Spends 10–16 hours a day eating bamboo.", "A newborn cub is about 1/900th of its mom’s weight."] },
+  lion:    { el: "fire", hp: 150, scene: "savanna", us: "Did you know a mountain lion named P-22 lived in Los Angeles’s Griffith Park for about ten years?", moves: [["Quiet Presence", 50], ["Pride Roar", 100]], facts: ["The only big cat that lives in family groups, called prides.", "A roar can carry up to 5 miles."] },
+  octopus: { el: "water", hp: 110, scene: "ocean", us: "Did you know the world’s largest octopus, the giant Pacific octopus, lives in Washington’s Puget Sound?", moves: [["Ink Escape", 30], ["Eight-Arm Juggle", 90]], facts: ["Has three hearts and blue blood.", "Most of its neurons live in its arms, so each arm can taste and think."] },
+  goat:    { el: "earth", hp: 110, scene: "mountain", us: "Did you know mountain goats climb the cliffs of Glacier National Park in Montana?", moves: [["Sure Footing", 40], ["Summit Climb", 80]], facts: ["Rectangular pupils give goats a wide, panoramic view.", "One of the first animals people domesticated, about 10,000 years ago."], extra: "2027 is the Year of the Goat (starts Feb 6, 2027)" },
+  bluejay: { el: "air", hp: 80, scene: "forest", us: "Did you know blue jays live year-round across the eastern U.S., from Maine to Florida?", moves: [["Honest Call", 30], ["Fierce Protector", 60]], facts: ["Can mimic a hawk’s call to scare off rivals.", "Buries thousands of acorns a fall, which helps plant oak forests."] },
+  dolphin: { el: "water", hp: 120, scene: "ocean", us: "Did you know Sarasota Bay, Florida, is home to the world’s longest-running study of wild dolphins?", moves: [["Joy Splash", 40], ["Pod Chorus", 90]], facts: ["Each dolphin has its own signature whistle, like a name.", "Sleeps with one half of its brain at a time."] },
+  eagle:   { el: "air", hp: 130, scene: "sky", us: "Did you know Alaska has more bald eagles than any other state?", moves: [["Big Picture", 50], ["Soaring Dive", 100]], facts: ["Eyesight is about 4–8 times sharper than ours.", "Nests can weigh up to a ton after years of add-ons."] },
+  frog:    { el: "water", hp: 70, scene: "pond", us: "Did you know the tiny coquí frog from Puerto Rico now sings through the night in Hawaii?", moves: [["Fresh Start", 30], ["Big Leap", 70]], facts: ["Frogs drink water through their skin.", "Some can jump more than 20 times their body length."] },
+  owl:     { el: "air", hp: 100, scene: "night", us: "Did you know the great horned owl lives in nearly every U.S. state, from Alaska’s forests to Arizona’s deserts?", moves: [["Night Vision", 40], ["Silent Wing", 80]], facts: ["Can turn its head about 270 degrees.", "Fringed feathers make its flight almost silent."] },
+  bunny:   { el: "earth", hp: 70, scene: "meadow", us: "Did you know the eastern cottontail is the most widespread rabbit in the U.S., found from Florida to North Dakota?", moves: [["Soft Heart", 20], ["Happy Binky", 60]], facts: ["Its teeth never stop growing.", "Eyes on the sides of its head see almost all the way around."] },
+  deer:    { el: "earth", hp: 100, scene: "forest", us: "Did you know the white-tailed deer is a state symbol of about a dozen states, including Pennsylvania?", moves: [["Graceful Step", 30], ["Antler Renewal", 70]], facts: ["Antlers fall off and regrow every year.", "Antlers are one of the fastest-growing tissues of any mammal."] },
+  turtle:  { el: "water", hp: 140, scene: "beach", us: "Did you know most sea turtle nests in the continental U.S. are laid on Florida’s beaches?", moves: [["Slow & Steady", 30], ["Shell Shield", 80]], facts: ["Turtles have been around for over 200 million years.", "The shell is part of its skeleton, including the ribs and spine."] }
 };
 const SCENES = {
   bamboo:  ["#E8F6D2", "#BFE3A0", g => `<g fill="#6FA84A">${[30,62,96,210,246,276].map((x, i) => `<rect x="${x}" y="${10 + (i % 3) * 8}" width="${9 - i % 2 * 2}" height="190" rx="3"/><rect x="${x - 1}" y="${60 + i * 7}" width="${11 - i % 2 * 2}" height="3" fill="#4E8A34"/><path d="M${x + 8} ${40 + i * 9} l22 -8 l-18 12z" fill="#8CC56A"/>`).join("")}</g><path d="M0 150 Q80 132 160 146 T300 140 V178 H0Z" fill="#7FB55A"/>`],
@@ -3007,15 +3017,16 @@ function cardBack(a){
   const dot = el => `<i class="pk-el ${el}" title="${el}" style="width:12px;height:12px"></i>`;
   const rank = btn ? btn.querySelector(".pc-tl").innerHTML.replace("<br>", "") : "", idx = btn ? [...btn.parentElement.children].indexOf(btn) + 1 : 1;
   return `<div class="pk-in">
-    <div class="pk-top"><div><span class="pk-stg">basic · ${d.el} type</span><span class="pk-name">${esc(name)}</span></div><div class="pk-hp"><small>VIBE</small>${d.hp}<span class="pk-el ${d.el}">${EL_ICON[d.el]}</span></div></div>
-    <div class="pk-art">${sceneSVG(d.scene)}<img class="pk-animal" src="images/real/${a}.svg" alt="">${mon || sign ? `<div class="pk-me" title="you"><img src="${avatarSrc("portrait", mon ? mon.slug : "base-A", a)}" alt="your character"></div>` : ""}</div>
-    <div class="pk-dex">${d.dex}</div>
+    <div class="pk-top"><div><span class="pk-stg">basic · ${d.el} type</span><span class="pk-name">${esc(name)}</span></div><div class="pk-hp"><small>VIBE</small>${d.hp}<span class="pk-el ${d.el}">${elIcon(d.el, 18)}</span></div></div>
+    <div class="pk-art">${sceneSVG(d.scene)}<img class="pk-animal" src="images/real/${a}.svg" alt="">
+      <div class="pk-side"><div class="pk-chip thrive" title="thrives with ${EL_FRIEND[d.el]}">${elIcon(EL_FRIEND[d.el], 22)}<span>thrives</span><b>${EL_FRIEND[d.el]}</b></div><div class="pk-chip clash" title="clashes with ${EL_CLASH[d.el]}">${elIcon(EL_CLASH[d.el], 22)}<span>clashes</span><b>${EL_CLASH[d.el]}</b></div>
+      <div class="pk-me" title="you"><img src="${avatarSrc("portrait", mon ? mon.slug : "base-A", a)}" alt="your character"></div></div></div>
+    <div class="pk-dex">${d.us || ""}</div>
     <div class="pk-move"><span class="cost">${dot(d.el)}</span><b>${d.moves[0][0]}</b><em>${d.moves[0][1]}</em></div>
     <p class="pk-txt">${ANIMAL_TEXT[a] || ""}</p>
     <div class="pk-move"><span class="cost">${dot(d.el)}${dot(sel || d.el)}</span><b>${d.moves[1][0]}</b><em>${d.moves[1][1]}</em></div>
     <p class="pk-me-line">You vibe with <b>${esc(ANIMAL_PLURAL[a] || name)}</b>.${sign ? ` You’re ${/^[aeiou]/i.test(sign) ? "an" : "a"} <b>${SIGN_GLYPH[sign] || ""} ${esc(sign)}</b>` : " You"}${inds.length ? ` who works in <b>${esc(listText(inds))}</b>` : ""}.${match ? ` <b>${match}% vibe match</b> (${why}).` : ""}</p>
     <ul class="pk-facts">${d.facts.map(f => `<li>${f}</li>`).join("")}${d.extra ? `<li><b>${d.extra}</b></li>` : ""}</ul>
-    <div class="pk-bot"><div>thrives with<b>${EL_ICON[EL_FRIEND[d.el]]} ${EL_FRIEND[d.el]}</b></div><div>clashes with<b>${EL_ICON[EL_CLASH[d.el]]} ${EL_CLASH[d.el]}</b></div><div>your sign<b>${sign ? (SIGN_GLYPH[sign] || "") + " " + sel : "—"}</b></div></div>
     <div class="pk-foot"><span>illus. move ♥ me</span><span>${rank} · ★ ${idx}/12</span></div>
   </div>`;
 }
