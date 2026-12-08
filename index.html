@@ -59,10 +59,10 @@
   .about p a:hover{color:var(--text)}
   .about p a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
   /* about portrait: looping stained-glass video that fades into the page */
-  .about-art{float:right;width:min(56%,375px);margin:-12px -32px 8px 8px;shape-outside:ellipse(42% 50%);pointer-events:none}
+  .about-art{float:right;width:min(56%,375px);margin:-12px -32px 12px 24px;pointer-events:none}
   .about-art .vid{display:block;width:100%;height:auto;aspect-ratio:540/676;
-    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%);
-            mask-image:radial-gradient(ellipse 50% 50% at 50% 48%,#000 72%,transparent 100%)}
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+            mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
   .about-art .vid-dark{display:none}
   [data-theme="dark"] .about-art .vid-light{display:none}
   [data-theme="dark"] .about-art .vid-dark{display:block}
@@ -1212,7 +1212,7 @@
   <p class="eyebrow">About Move ♥ Me</p>
   <h1>for love, for work, or <span class="hl">both</span>.</h1>
   <figure class="about-art">
-    <video class="vid vid-light" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-light-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-light.webm" type="video/webm"><source src="assets/about/about-heatherlee-light.mp4" type="video/mp4"></video><video class="vid vid-dark" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-dark-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses"><source src="assets/about/about-heatherlee-dark.webm" type="video/webm"><source src="assets/about/about-heatherlee-dark.mp4" type="video/mp4"></video>
+    <video class="vid vid-light" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-light-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses, drawn in ink and watercolor in a cozy room at night"><source src="assets/about/about-heatherlee-light.webm" type="video/webm"><source src="assets/about/about-heatherlee-light.mp4" type="video/mp4"></video><video class="vid vid-dark" autoplay muted loop playsinline preload="metadata" poster="assets/about/about-heatherlee-dark-poster.jpg" aria-label="Heatherlee as a stained-glass illustration in a blue checkered hoodie, switching between two poses, drawn in ink and watercolor in a cozy room at night"><source src="assets/about/about-heatherlee-dark.webm" type="video/webm"><source src="assets/about/about-heatherlee-dark.mp4" type="video/mp4"></video>
   </figure>
   <p>This experience is for the movers &amp; shakers. Post pandemic, studies show people in the US are increasingly willing to move for love, or move for a job, sometimes for both. In fact, as 2026 closes some folks are getting a bit more desperate, and a lot more bold and curious about switching things up and bouncing between states. I personally know mid-career job switchers, divorcees, newlyweds, widowers, single moms, and multi-state workaholics finally looking to settle down. All of them are curious about crossing state borders to start something new.</p>
   <p>We love love and we love our careers. And with both the dating scene and job markets feeling scary and uncertain at the moment, gathering as much information as possible is always worth it.</p>
