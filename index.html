@@ -1465,7 +1465,7 @@
 </head>
 <body>
 <script>
-  (function(){var t='light';try{t=localStorage.getItem('mm-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
+  (function(){var t='light';try{t=localStorage.getItem('mm-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <header class="site">
   <div class="site-brand">
@@ -1632,7 +1632,6 @@
     <section class="qz-screen" data-step="0">
       <p class="eyebrow">Welcome to Move ♥ Me</p>
       <h2 class="big" id="qzTitle0">for love, for work, or <span class="hl">both</span>.</h2>
-      <p>We love love, we love our careers. But both the dating scene and job market are uncertain at the moment (iykyk)..</p>
       <p class="strong" style="color:var(--text);font-weight:500">Are you someone who’d book a trip for a date, a job interview, both maybe? Explore this map to see the places in America most likely to move you..</p>
       <div class="qz-actions">
         <button class="btn btn-primary" type="button" id="qzStart">Take quick quiz <span class="arr" aria-hidden="true">→</span></button>
