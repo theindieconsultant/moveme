@@ -335,6 +335,9 @@
   .cm-facts .src{color:var(--text-subtle);font-size:13px}
   .cm-foot{margin-top:20px;padding-top:16px;border-top:2px dashed var(--border)}
   .cm-foot p{font-size:14px;line-height:1.55;color:var(--text-muted);margin:0 0 14px}
+  #cmAsk{display:none}
+  .peek-x{display:none;position:absolute;right:10px;top:10px;width:40px;height:40px;place-items:center;border:2px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;padding:0}
+  .peek-x svg{width:18px;height:18px}
   .cm-btns{display:flex;gap:10px;flex-wrap:wrap}
   .soon-wrap{position:relative;flex:1 1 180px;display:flex}
   .soon-wrap .btn{flex:1;margin:0;width:auto;opacity:.6;cursor:not-allowed}
@@ -1127,8 +1130,11 @@
     .m-strip{display:block;border-bottom:2px solid var(--border)}
     .ms-cta{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;background:var(--chartreuse);color:#1B1B2F;text-decoration:none;font:500 14px/1.2 var(--sans)}
     .ms-cta b{flex:1;font-weight:800}
-    .ms-cta .ms-go{font-weight:800;font-size:13px;white-space:nowrap}
-    .ms-q{width:28px;height:34px;flex:none;display:grid;place-items:center;border:2px solid #1B1B2F;border-radius:5px;background:var(--cobalt);color:#fff;font:600 15px/1 var(--display)}
+    .ms-cta .ms-go{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:2px solid #1B1B2F;border-radius:10px;background:var(--cobalt);color:#fff;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:2px 3px 0 #1B1B2F}
+    .ms-q{position:relative;width:34px;height:38px;flex:none}
+    .ms-q i{position:absolute;width:26px;height:33px;border:2px solid #1B1B2F;border-radius:5px;display:grid;place-items:center;font:600 15px/1 var(--display);font-style:normal;color:#1B1B2F}
+    .ms-q i:first-child{left:7px;top:0;background:#FBF8F1;transform:rotate(10deg)}
+    .ms-q i:last-child{left:0;top:4px;background:var(--coral);transform:rotate(-6deg);box-shadow:2px 2px 0 #1B1B2F}
     .ms-res{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px 0 12px;background:var(--surface)}
     .ms-res[hidden],.ms-cta[hidden]{display:none}
     .ms-me{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:48px;border:0;background:none;padding:0;color:var(--text);text-align:left;cursor:pointer}
@@ -1154,7 +1160,18 @@
     #mapView header{padding:0 16px}
     #mapView .stage{margin-left:0;margin-right:0}
     #mapView .stage > .now{margin-left:16px}
-    .map-vp{border-top:2px solid var(--border);border-bottom:2px solid var(--border)}
+    .map-vp{border-top:2px solid var(--border);border-bottom:2px solid var(--border);margin-top:16px}
+    #mapView .stage > .now{margin-bottom:0 !important}
+    /* the state snapshot is a sheet pinned to the bottom of the screen, over the map, with a close button */
+    .peek.show{position:fixed !important;left:8px;right:8px;bottom:8px;z-index:70;margin:0 !important;max-height:min(52dvh,430px);overflow-y:auto;overscroll-behavior:contain;box-shadow:4px 5px 0 var(--sticker-shadow,#1B1B2F)}
+    .peek .peek-x{display:grid}
+    body.peek-open .mc-fab{opacity:0;pointer-events:none}
+    body.peek-open #mapView{padding-bottom:min(52dvh,430px) !important}
+    /* city pop-up: the actions stay at the bottom of the card */
+    .cm-foot{position:sticky;bottom:-20px;margin:16px -18px -20px;padding:12px 18px 16px;background:var(--bg);z-index:2}
+    .cm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .cm-btns .btn{width:100%;justify-content:center;padding-left:10px;padding-right:10px;font-size:14px}
+    .cm-btns .btn-primary{grid-column:1 / -1}
   }
 
   /* love quiz: animal picker */
@@ -1480,7 +1497,7 @@
   </nav>
 </header>
 <div class="m-strip" id="mStrip">
-  <a class="ms-cta" id="msCta" href="#quiz"><span class="ms-q" aria-hidden="true">?</span><b>Find your animal card</b><span class="ms-go">2-min quiz <span aria-hidden="true">→</span></span></a>
+  <a class="ms-cta" id="msCta" href="#quiz"><span class="ms-q" aria-hidden="true"><i></i><i>?</i></span><b>Which cities move you?</b><span class="ms-go">2-min quiz <span aria-hidden="true">→</span></span></a>
   <div class="ms-res" id="msRes" hidden>
     <button class="ms-me" id="msMe" type="button" aria-label="Show your card"><img id="msAv" src="" alt="" width="38" height="38"><span><b id="msName"></b><small id="msInd"></small></span></button>
     <nav class="ms-maps" aria-label="Map"><a href="#love-map" id="msLove">Love Map</a><i aria-hidden="true"></i><a href="#career-map" id="msJobs">Jobs Map</a></nav>
@@ -1591,6 +1608,7 @@
     <svg class="map intro" id="map" role="group" aria-label="Map of the United States. Hover or tap a state for its love snapshot."></svg>
     <div class="cpeek" id="cpeek" aria-hidden="true"><p class="over" id="cpOver">hot spot</p><h3 id="cpName">city</h3><div class="set-chips sm" id="cpSets"></div><div class="cm-shape" id="cpShapeWrap"><svg id="cpShape" preserveAspectRatio="xMidYMid meet"></svg></div><p class="hint">Click for 3 local facts</p></div>
     <div class="peek" id="peek" role="dialog" aria-label="State love snapshot">
+      <button class="peek-x" id="peekX" type="button" aria-label="Close snapshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <p class="over" id="pOver">love snapshot</p>
       <h2 id="pName">colorado</h2>
       <div class="stat">
@@ -2220,8 +2238,11 @@ const MZ = (() => {
     VH = Math.round(phone() ? Math.max(B * R, Math.min(innerHeight * .64, B * 1.9)) : B * R);
     vp.style.height = VH + "px";
   }
+  const SAVE = () => "mm-zoom-" + (phone() ? "phone" : "wide");
+  function save(){ try { const [mw, mh] = dims(); localStorage.setItem(SAVE(), JSON.stringify({ z, cx: (B / 2 - tx) / mw, cy: (VH / 2 - ty) / mh, at: Date.now() })); } catch (e) {} }
+  function saved(){ try { const v = JSON.parse(localStorage.getItem(SAVE())); return v && v.z >= 1 && v.z <= ZMAX && isFinite(v.cx) && isFinite(v.cy) ? v : null; } catch (e) { return null; } }
   function commit(){
-    [tx, ty] = clampV(z, tx, ty); zc = z; live = null;
+    [tx, ty] = clampV(z, tx, ty); zc = z; live = null; if (B) save();
     const [mw] = dims();
     svg.style.transition = ""; svg.style.width = mw + "px"; svg.style.transform = `translate(${tx}px,${ty}px)`;
     resize(); ui();
@@ -2313,7 +2334,13 @@ const MZ = (() => {
   // open zoomed in on this list's hot spots so it's clear the map moves
   function intro(){
     size();
-    const z0 = phone() ? 2.1 : 1.15;
+    const back = saved();
+    if (back) {   // a returning visitor gets the map as they left it
+      z = back.z; const [mw, mh] = dims(); tx = B / 2 - back.cx * mw; ty = VH / 2 - back.cy * mh;
+      commit();
+      return;
+    }
+    const z0 = phone() ? 1 : 1.15;
     const xs = pinEls.map(p => p.c.x), ys = pinEls.map(p => p.c.y);
     const cxu = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : CX, cyu = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : CY;
     const mw = B * z0, mh = mw * R;
@@ -2449,7 +2476,19 @@ function showPeek(abbr, opts = {}){
   peek.classList.add("show");
   syncPin();
   requestAnimationFrame(() => placePeek(abbr));
-  if (opts.scroll && !floating()) peek.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (innerWidth <= 600) { document.body.classList.add("peek-open"); requestAnimationFrame(() => keepAboveSheet(abbr)); }
+  else if (opts.scroll && !floating()) peek.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+// phones: if the tapped state sits under the snapshot sheet (or off screen), scroll so it shows above the sheet
+function keepAboveSheet(abbr){
+  const r = byAbbr[abbr].g.querySelector(".fill").getBoundingClientRect(), top = innerHeight - peek.offsetHeight - 8;
+  const cy = (r.top + r.bottom) / 2, want = Math.max(80, top / 2);
+  if (cy > top - 24 || cy < 60) window.scrollBy({ top: cy - want, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function closePeek(){
+  pinned = false; peek.classList.remove("show"); document.body.classList.remove("peek-open");
+  if (current) { byAbbr[current].g.classList.remove("on"); current = null; }
+  try { syncPin(); } catch (e) {}
 }
 // Hover intent: the snapshot card stays put while the cursor travels from the state toward it, even across
 // neighbouring states. "Toward" = inside the shape spanned by where the cursor left the state and the card.
@@ -2492,6 +2531,8 @@ function inSafeZone(pt){
   for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (inTri(pt, exitPt, cs[i], cs[j])) return true;
   return false;
 }
+document.getElementById("peekX").addEventListener("click", e => { e.stopPropagation(); closePeek(); });
+new MutationObserver(() => { if (!peek.classList.contains("show")) document.body.classList.remove("peek-open"); }).observe(peek, { attributes: true, attributeFilter: ["class"] });
 function hidePeekSoon(delay = 450){
   if (pinned || !floating()) return;
   clearTimeout(hideT);
