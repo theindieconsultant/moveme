@@ -345,14 +345,14 @@
       "divorceRate": 2.9
      },
      {
-      "state": "Florida",
-      "marriageRate": 7.0,
-      "divorceRate": 2.8
-     },
-     {
       "state": "Alabama",
       "marriageRate": 7.0,
       "divorceRate": 2.9
+     },
+     {
+      "state": "Florida",
+      "marriageRate": 7.0,
+      "divorceRate": 2.8
      },
      {
       "state": "Connecticut",
@@ -1520,7 +1520,7 @@
    "topic": "dates",
    "label": "WalletHub: Best Places for Valentine's Day 2026",
    "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Best Places for Valentine’s Day in 2026",
    "modified": "",
    "sig": "20e3a38c41c77e26",
@@ -1532,7 +1532,7 @@
    "topic": "singles",
    "label": "SmartAsset: Where Most People Are Single or Married, 2026",
    "url": "https://smartasset.com/data-studies/single-married-2026",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Where Most People Are Single or Married – 2026 Study",
    "modified": "2026-02-04T16:14:02.000Z",
    "sig": "ed415ee7d881f0f5",
@@ -1544,7 +1544,7 @@
    "topic": "singles",
    "label": "WalletHub: Best & Worst Cities for Singles 2026",
    "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Best &amp; Worst Cities for Singles in 2025",
    "modified": "",
    "sig": "b211e7ac0b611e71",
@@ -1556,7 +1556,7 @@
    "topic": "married",
    "label": "The Knot: average wedding cost",
    "url": "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "This Is the Average Wedding Cost, Backed By Data",
    "modified": "2026-11-04",
    "sig": "6b1aa90b52bc8d71",
@@ -1568,7 +1568,7 @@
    "topic": "married",
    "label": "Self: wedding costs by state",
    "url": "https://www.self.inc/info/average-wedding-costs/",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Average Cost of Weddings: How Couples Pay For It | Self Financial",
    "modified": "2026-10-23",
    "sig": "099184297b6ef1f4",
@@ -1580,7 +1580,7 @@
    "topic": "hiring",
    "label": "BLS: job openings rates by state, 2025",
    "url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": null,
    "modified": null,
    "sig": null,
@@ -1592,7 +1592,7 @@
    "topic": "business",
    "label": "WalletHub: Best Large Cities to Start a Business 2026",
    "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Best Large Cities to Start a Business (2026)",
    "modified": "",
    "sig": "a8660423aa10b904",
@@ -1604,7 +1604,7 @@
    "topic": "fortune500",
    "label": "Fortune: Texas leads Fortune 500 HQs, 2026",
    "url": "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Texas is the new capital of the Fortune 500—taking California’s crown | Fortune",
    "modified": "2026-06-03T13:38:53-00:00",
    "sig": "8f2acd4a820032d3",
@@ -1616,14 +1616,14 @@
    "topic": "business",
    "label": "LendingTree: business applications study",
    "url": "https://www.lendingtree.com/business/small/starting-business-study/",
-   "checked": "2026-12-01",
+   "checked": "2026-12-09",
    "title": "Gen Z Fuels Startup Interest | LendingTree",
-   "modified": "2026-05-26T15:22:38Z",
-   "sig": "2a24a8b436e562b6",
-   "lastChanged": "2026-12-01",
+   "modified": "2026-05-26T08:56:44Z",
+   "sig": "d8f7e38ad0e0210f",
+   "lastChanged": "2026-12-09",
    "needsReview": true,
    "status": "ok"
   }
  ],
- "generatedAt": "2026-12-01T16:14:53Z"
+ "generatedAt": "2026-12-09T00:42:47Z"
 }
