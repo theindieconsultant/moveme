@@ -338,6 +338,66 @@
   #cmAsk{display:none}
   .peek-x{display:none;position:absolute;right:10px;top:10px;width:40px;height:40px;place-items:center;border:2px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;padding:0}
   .peek-x svg{width:18px;height:18px}
+  /* ===== talk back: :30 audio notes ===== */
+  .cm-icons{display:flex;gap:8px}
+  .btn.icon-only{width:52px;min-width:52px;padding:0;justify-content:center;flex:0 0 auto}
+  .btn.icon-only .monie-chip{margin:0}
+  .tb-open svg{width:22px;height:22px;flex:none}
+  .tb-open:not(.icon-only){display:inline-flex;align-items:center;gap:8px}
+  .tb-main{justify-content:center}
+  .tb-main svg{width:22px;height:22px}
+  .sheet-ask .tb-main{order:-1}
+  .sheet-ask .tb-open{flex:0 0 auto;width:auto;margin:0;padding-left:22px;padding-right:18px}
+  .tb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(27,27,47,.42)}
+  [data-theme="dark"] .tb{background:rgba(7,6,16,.7)}
+  .tb[hidden]{display:none}
+  .tb-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--bg);color:var(--text);border:2.5px solid var(--border);border-radius:24px;box-shadow:6px 7px 0 var(--sticker-shadow,#1B1B2F);padding:22px 22px 20px;animation:tbIn .3s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes tbIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .tb-card .tb-x{position:absolute !important;left:auto !important;right:14px !important;top:14px !important;margin:0 !important}
+  .cm-btns .btn.icon-only{width:52px !important;min-width:52px}
+  .cm-icons .btn{flex:0 0 52px !important;width:52px !important}
+  .tb-card .eyebrow{margin:0 0 6px}
+  .tb-card h2{font:600 22px/1.15 var(--display);letter-spacing:-.01em;text-transform:lowercase;margin:0 52px 8px 0}
+  .tb-sub{margin:0 0 16px;font-size:14px;line-height:1.5;color:var(--text-muted)}
+  .tb-rec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px}
+  .tb-btn{position:relative;width:104px;height:104px;border-radius:50%;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+  .tb-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .tb-ring circle{fill:var(--surface);stroke:var(--border);stroke-width:4}
+  .tb-ring .tb-prog{fill:none;stroke:var(--coral);stroke-width:8;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289}
+  .tb-ic{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--cobalt);border:2.5px solid #1B1B2F;box-shadow:2px 3px 0 #1B1B2F;color:#fff}
+  .tb-mic svg{width:34px;height:34px}
+  .tb-mic svg rect{fill:#fff}
+  .tb-stop{display:none}
+  .tb-stop::after{content:"";width:24px;height:24px;border-radius:5px;background:#fff}
+  .tb-rec[data-state="recording"] .tb-mic{display:none}
+  .tb-rec[data-state="recording"] .tb-stop{display:grid;background:var(--coral);animation:tbPulse 1.2s ease-in-out infinite}
+  .tb-rec[data-state="done"]{display:none}
+  @keyframes tbPulse{50%{box-shadow:2px 3px 0 #1B1B2F,0 0 0 8px rgba(255,138,101,.25)}}
+  .tb-bars{display:flex;align-items:center;gap:3px;height:28px}
+  .tb-bars i{width:4px;height:4px;border-radius:2px;background:var(--text);opacity:.25;transition:height .08s}
+  .tb-rec[data-state="recording"] .tb-bars i{opacity:.9}
+  .tb-time{margin:0;font:700 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--text-muted)}
+  .tb-review{display:flex;align-items:center;gap:12px;margin:6px 0 4px;padding:10px 14px 10px 10px;border:2px solid var(--border);border-radius:14px;background:var(--surface)}
+  .tb-review[hidden]{display:none}
+  .tb-play{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #1B1B2F;background:var(--chartreuse);display:grid;place-items:center;cursor:pointer;padding:0}
+  .tb-play svg{width:20px;height:20px;fill:#1B1B2F}
+  .tb-play .pa,.tb-play.on .pl{display:none} .tb-play.on .pa{display:block}
+  .tb-track{flex:1;height:8px;border-radius:4px;background:var(--border-soft,#E6E0D3);overflow:hidden}
+  .tb-track span{display:block;height:100%;width:0;background:var(--coral)}
+  .tb-len{font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+  .tb-tip{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--text-subtle);text-align:center}
+  .tb-msg{margin:8px 0 0;font-size:14px;line-height:1.45;text-align:center;font-weight:700}
+  .tb-msg:empty{display:none}
+  .tb-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+  .tb-actions[hidden]{display:none}
+  .tb-actions .btn{width:100%;justify-content:center}
+  .tb-sent .tb-rec,.tb-sent .tb-review,.tb-sent .tb-actions,.tb-sent .tb-tip{display:none !important}
+  .tb-listen{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 14px 8px 8px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 13px/1.2 var(--sans);cursor:pointer}
+  .tb-listen[hidden]{display:none}
+  .tb-listen i{width:28px;height:28px;border-radius:50%;background:var(--chartreuse);border:2px solid #1B1B2F;display:grid;place-items:center;font-style:normal}
+  @media (prefers-reduced-motion:reduce){ .tb-card,.tb-rec[data-state="recording"] .tb-stop{animation:none} }
+
+
   .cm-btns{display:flex;gap:10px;flex-wrap:wrap}
   .soon-wrap{position:relative;flex:1 1 180px;display:flex}
   .soon-wrap .btn{flex:1;margin:0;width:auto;opacity:.6;cursor:not-allowed}
@@ -1607,6 +1667,34 @@
     <button class="now" id="now" type="button" aria-label="Refresh for 10 new hot spots" aria-describedby="nowTip"><span class="now-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.4 8.6A8 8 0 1 0 20 13"/><path d="M20.2 3.8 19.6 8.9 14.6 8"/></svg></span><span class="now-n" id="nowN">#1 of 20</span><span id="nowName">best cities for singles</span><span class="tip" id="nowTip" role="tooltip">refresh for 10 new hotspots</span></button>
     <svg class="map intro" id="map" role="group" aria-label="Map of the United States. Hover or tap a state for its love snapshot."></svg>
     <div class="cpeek" id="cpeek" aria-hidden="true"><p class="over" id="cpOver">hot spot</p><h3 id="cpName">city</h3><div class="set-chips sm" id="cpSets"></div><div class="cm-shape" id="cpShapeWrap"><svg id="cpShape" preserveAspectRatio="xMidYMid meet"></svg></div><p class="hint">Click for 3 local facts</p></div>
+    <div class="tb" id="tb" hidden>
+  <div class="tb-card" role="dialog" aria-modal="true" aria-labelledby="tbTitle" aria-describedby="tbSub">
+    <button class="x tb-x" id="tbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <p class="eyebrow" id="tbOver">audio note</p>
+    <h2 id="tbTitle">record a :30 second audio note about <span id="tbPlace">this place</span></h2>
+    <p class="tb-sub" id="tbSub">All audio notes are randomly shared with other site viewers (anonymously, of course. Your identity is protected).</p>
+    <div class="tb-rec" id="tbRec" data-state="idle">
+      <button class="tb-btn" id="tbBtn" type="button" aria-label="Start recording">
+        <svg class="tb-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="tb-prog" id="tbProg" cx="50" cy="50" r="46"/></svg>
+        <span class="tb-ic tb-mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="tb-ic tb-stop" aria-hidden="true"></span>
+      </button>
+      <div class="tb-bars" id="tbBars" aria-hidden="true"></div>
+      <p class="tb-time" id="tbTime" aria-live="polite">Tap to record · 0:30 max</p>
+    </div>
+    <div class="tb-review" id="tbReview" hidden>
+      <button class="tb-play" id="tbPlay" type="button" aria-label="Play your note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/></svg></button>
+      <div class="tb-track"><span id="tbTrack"></span></div>
+      <span class="tb-len" id="tbLen">0:00</span>
+    </div>
+    <p class="tb-tip" id="tbTip">Tip: share what it’s really like there. Please don’t say your name or anyone else’s.</p>
+    <p class="tb-msg" id="tbMsg" role="status"></p>
+    <div class="tb-actions" id="tbActions" hidden>
+      <button class="btn btn-secondary" id="tbRedo" type="button">Re-record</button>
+      <button class="btn btn-primary" id="tbSend" type="button">Send note <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</div>
     <div class="peek" id="peek" role="dialog" aria-label="State love snapshot">
       <button class="peek-x" id="peekX" type="button" aria-label="Close snapshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       <p class="over" id="pOver">love snapshot</p>
@@ -1818,6 +1906,7 @@
       <button class="x" id="cmClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
     <h2 id="cmName">denver</h2>
     <div class="set-chips" id="cmSets"></div>
+    <button class="tb-listen" id="cmListen" type="button" hidden><i aria-hidden="true">▶</i><span id="cmListenTxt">Hear a note from someone who knows this place</span></button>
     <div class="cm-body">
       <div class="cm-shape" id="cmShapeWrap"><svg id="cmShape" role="img" aria-label="State outline"></svg></div>
       <ol class="cm-facts" id="cmFacts" aria-label="Three things to know"></ol>
@@ -1826,8 +1915,8 @@
     <div class="cm-foot">
       <p id="cmAsk"></p>
       <div class="cm-btns">
-        <button class="btn btn-primary ask-btn" type="button" data-ask="question" data-from="city">Ask a question</button>
-        <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="city">Post a comment</button>
+        <button class="btn btn-primary tb-open tb-main" type="button" data-tb="city">Add audio note <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="btn btn-secondary ask-btn" type="button" data-ask="question" data-from="city">Post a question</button>
         <button class="btn btn-secondary mc-ask" type="button" data-monie="city"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </div>
@@ -1844,7 +1933,7 @@
       </button>
     </div>
     <section id="askForm">
-      <h2 id="askTitle">ask a question about this state or city..</h2>
+      <h2 id="askTitle">post a question about this state or city..</h2>
       <p id="askSub">About love &amp; dating in Minnesota.</p>
       <label class="sr-only" for="askText" id="askLabel">Your question</label>
       <textarea class="qz-textarea" id="askText" maxlength="1000" placeholder="Type your question…"></textarea>
@@ -2008,11 +2097,11 @@
     <div id="sAcc"></div>
     <p class="cm-jobs" id="sJobs" hidden></p>
     <section class="sheet-ask" aria-labelledby="sAskTitle">
-      <h3 id="sAskTitle">add a question or comment</h3>
-      <p id="sAsk">Ask a question or post a random fact about this state. Please only comment if you know this place well. We count on accurate content from our users, thanks.</p>
+      <h3 id="sAskTitle">add an audio note or question</h3>
+      <p id="sAsk">Know this state well? Record a :30 audio note, or post a question for people who live there.</p>
       <div class="cm-btns">
-        <button class="btn btn-secondary ask-btn" type="button" data-ask="question" data-from="sheet">Ask a question</button>
-        <button class="btn btn-secondary ask-btn" type="button" data-ask="comment" data-from="sheet">Post a comment</button>
+        <button class="btn btn-primary tb-open tb-main" type="button" data-tb="sheet">Add audio note <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="btn btn-secondary ask-btn" type="button" data-ask="question" data-from="sheet">Post a question</button>
         <button class="btn btn-secondary mc-ask" type="button" data-monie="sheet"><span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>ask Monie</button>
       </div>
     </section>
@@ -2645,7 +2734,7 @@ function acc(id, title, html, open){
 let sheetCtx = null, cityCtx = null;   // what the Ask / Comment buttons are about
 function setSheetAsk(name, abbr){
   sheetCtx = { place: name, placeType: "state", state: abbr || "" };
-  document.getElementById("sAsk").textContent = `Ask a question or post a random fact about ${name}. Please only comment if you know this place well. We count on accurate content from our users, thanks.`;
+  document.getElementById("sAsk").textContent = `Know ${name} well? Record a :30 audio note, or post a question for people who live there.`;
 }
 function buildCareerSheet(abbr){
   const I = info(abbr), d = I.d, s = I.s, C = CR.states[abbr], w = C.work, U = CR.us;
@@ -2820,6 +2909,7 @@ document.getElementById("sAcc").addEventListener("click", e => {
 
 function openSheet(abbr){
   buildSheet(abbr);
+  TB_STATE = { name: byAbbr[abbr].s.name, st: abbr, kind: "state" };
   lastFocus = document.activeElement;
   sheet.scrollTop = 0;
   sheet.setAttribute("aria-hidden", "false");
@@ -3130,6 +3220,115 @@ function sendAnswers(r){
   // The response can't be read in this mode, so failures are silent and never block the visitor.
   try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
 }
+
+
+// ===== talk back: record a :30 audio note about a place =====
+// Recording happens in the browser (MediaRecorder, ~24 kbps, so a full note is about 100 KB). Notes go to the same
+// Apps Script as the quiz once it answers "audio" to a GET; until then the recorder works but says notes aren't on yet.
+let TB_PLACE = { name: "this place", st: "", kind: "state" };
+let audioOn = false;
+try { fetch(RESPONSES_URL).then(r => r.text()).then(t => { audioOn = /audio/i.test(t); if (audioOn) document.documentElement.classList.add("audio-on"); }).catch(() => {}); } catch (e) {}
+const TB = (() => {
+  const box = document.getElementById("tb"), card = box.querySelector(".tb-card"), rec = document.getElementById("tbRec"), btn = document.getElementById("tbBtn");
+  const prog = document.getElementById("tbProg"), time = document.getElementById("tbTime"), bars = document.getElementById("tbBars"), msg = document.getElementById("tbMsg");
+  const review = document.getElementById("tbReview"), actions = document.getElementById("tbActions"), play = document.getElementById("tbPlay"), track = document.getElementById("tbTrack"), len = document.getElementById("tbLen");
+  const MAX = 30, N = 24; bars.innerHTML = "<i></i>".repeat(N);
+  const barEls = [...bars.children];
+  let stream = null, mr = null, chunks = [], blob = null, started = 0, tick = 0, an = null, ac = null, audio = null, lastFocus = null, dur = 0;
+  const fmt = t => `0:${String(Math.min(MAX, Math.floor(t))).padStart(2, "0")}`;
+  const mime = () => ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  function reset(){
+    stopAll(); blob = null; dur = 0; card.classList.remove("tb-sent");
+    rec.dataset.state = "idle"; review.hidden = true; actions.hidden = true; msg.textContent = "";
+    prog.style.strokeDashoffset = 289; time.textContent = `Tap to record · ${fmt(MAX)} max`; btn.setAttribute("aria-label", "Start recording");
+    barEls.forEach(b => b.style.height = "4px");
+  }
+  function stopAll(){
+    clearInterval(tick); if (an) cancelAnimationFrame(an); an = null;
+    if (mr && mr.state !== "inactive") try { mr.stop(); } catch (e) {}
+    if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+    if (ac) { try { ac.close(); } catch (e) {} ac = null; }
+    if (audio) { audio.pause(); }
+  }
+  async function start(){
+    msg.textContent = "";
+    if (!navigator.mediaDevices || !window.MediaRecorder) { msg.textContent = "This browser can’t record audio. Try Chrome or Safari on your phone."; return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { msg.textContent = "We need your microphone to record. Allow it in your browser, then tap again."; return; }
+    const type = mime(); chunks = [];
+    mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { blob = new Blob(chunks, { type: mr.mimeType || type || "audio/webm" }); dur = Math.min(MAX, (performance.now() - started) / 1000); done(); };
+    mr.start(250); started = performance.now();
+    rec.dataset.state = "recording"; btn.setAttribute("aria-label", "Stop recording");
+    try {   // live level bars
+      ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaStreamSource(stream), a = ac.createAnalyser(); a.fftSize = 64; src.connect(a);
+      const d = new Uint8Array(a.frequencyBinCount);
+      const loop = () => { a.getByteFrequencyData(d); barEls.forEach((b, i) => b.style.height = (4 + d[(i * 2) % d.length] / 255 * 24) + "px"); an = requestAnimationFrame(loop); }; loop();
+    } catch (e) {}
+    tick = setInterval(() => {
+      const t = (performance.now() - started) / 1000;
+      prog.style.strokeDashoffset = 289 * (1 - Math.min(1, t / MAX));
+      time.textContent = `${fmt(t)} / ${fmt(MAX)} · tap to stop`;
+      if (t >= MAX) stop();
+    }, 100);
+  }
+  function stop(){ clearInterval(tick); if (mr && mr.state !== "inactive") mr.stop(); if (stream) stream.getTracks().forEach(t => t.stop()); if (an) cancelAnimationFrame(an); }
+  function done(){
+    if (dur < 1.5) { reset(); msg.textContent = "That was very short. Tap and talk for a few seconds."; return; }
+    rec.dataset.state = "done"; review.hidden = false; actions.hidden = false; len.textContent = fmt(dur);
+    if (audio) audio.pause();
+    audio = new Audio(URL.createObjectURL(blob));
+    audio.ontimeupdate = () => { track.style.width = Math.min(100, audio.currentTime / dur * 100) + "%"; };
+    audio.onended = audio.onpause = () => { play.classList.remove("on"); play.setAttribute("aria-label", "Play your note"); };
+    audio.onplay = () => { play.classList.add("on"); play.setAttribute("aria-label", "Pause"); };
+    document.getElementById("tbSend").focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", () => rec.dataset.state === "recording" ? stop() : start());
+  play.addEventListener("click", () => { if (!audio) return; audio.paused ? audio.play() : audio.pause(); });
+  document.getElementById("tbRedo").addEventListener("click", () => { reset(); start(); });
+  document.getElementById("tbSend").addEventListener("click", async () => {
+    if (!blob) return;
+    if (!audioOn) { msg.textContent = "Audio notes aren’t switched on yet, so this one wasn’t sent. Thanks for trying it!"; return; }
+    const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.readAsDataURL(blob); });
+    const payload = { type: "audio", place: TB_PLACE.name, state: TB_PLACE.st, kind: TB_PLACE.kind, map: MODE === "career" ? "Jobs" : "Love",
+      seconds: Math.round(dur), mime: blob.type, audio: b64, source: SITE_SOURCE };
+    try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
+    card.classList.add("tb-sent"); msg.textContent = `Thank you! Your note about ${TB_PLACE.name} is in review, then it may be played for other visitors.`;
+  });
+  function open(place){
+    TB_PLACE = place; document.getElementById("tbPlace").textContent = place.name;
+    document.getElementById("tbOver").textContent = `audio note · ${place.kind === "city" ? "hot spot" : "state"}`;
+    lastFocus = document.activeElement; reset(); box.hidden = false; btn.focus({ preventScroll: true });
+  }
+  function close(){ stopAll(); box.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  document.getElementById("tbClose").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  box.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.stopPropagation(); close(); }
+    if (e.key === "Tab") { const f = [...card.querySelectorAll("button:not([hidden])")].filter(x => x.offsetParent); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+  });
+  document.addEventListener("click", e => { const b = e.target.closest(".tb-open"); if (!b) return; e.preventDefault(); open(b.dataset.tb === "city" ? TB_CITY : TB_STATE); });
+  return { open, close };
+})();
+let TB_CITY = TB_PLACE, TB_STATE = TB_PLACE;
+// listening: once notes are switched on, the city pop-up offers one approved note about that place, picked at random
+let noteAudio = null;
+function loadNote(place, st){
+  const b = document.getElementById("cmListen"); b.hidden = true; if (noteAudio) { noteAudio.pause(); noteAudio = null; }
+  if (!audioOn) return;
+  fetch(`${RESPONSES_URL}?audio=1&place=${encodeURIComponent(place)}&state=${encodeURIComponent(st)}`).then(r => r.json()).then(n => {
+    if (!n || !n.count || !n.audio || TB_CITY.name !== place) return;
+    const type = String(n.mime || "audio/webm");
+    if (!document.createElement("audio").canPlayType(type.split(";")[0])) return;
+    noteAudio = new Audio(`data:${type};base64,${n.audio}`);
+    document.getElementById("cmListenTxt").textContent = `Hear a note from someone who knows ${place} (0:${String(n.seconds || 0).padStart(2, "0")})`;
+    b.hidden = false;
+    noteAudio.onplay = () => b.querySelector("i").textContent = "❚❚"; noteAudio.onpause = noteAudio.onended = () => b.querySelector("i").textContent = "▶";
+  }).catch(() => {});
+}
+document.getElementById("cmListen").addEventListener("click", () => { if (noteAudio) noteAudio.paused ? noteAudio.play() : noteAudio.pause(); });
 
 // --- flow
 const indOk = () => !!(A.industries.length && (!A.industries.includes("Other") || A.industryOther.trim()));
@@ -4046,6 +4245,7 @@ function cityHoverOff(p){
 
 function openCity(c, pinG){
   const s = byAbbr[c.st].s, place = `${c.name}, ${s.name}`;
+  TB_CITY = { name: c.name, st: c.st, kind: "city" }; loadNote(c.name, c.st);
   cmLastFocus = document.activeElement;
   if (cmPin) cmPin.classList.remove("big");
   cmPin = pinG; pinG.classList.add("big");          // the city name grows 5x on the map
@@ -4060,11 +4260,12 @@ function openCity(c, pinG){
     return `<li><span class="n" aria-hidden="true">${i + 1}</span><span>${m ? `${m[1]} <span class="src">(${m[2]})</span>` : f}</span></li>`;
   }).join("");
   cityCtx = { place: `${c.name}, ${c.st}`, placeType: "city", state: c.st };
-  document.getElementById("cmAsk").textContent = `Ask a question or post a random fact about ${place}. Please only comment if you know this place well. We count on accurate content from our users, thanks.`;
+  document.getElementById("cmAsk").textContent = `Know ${place} well? Record a :30 audio note, or post a question.`;
   cm.hidden = false; document.body.classList.add("locked");
   setTimeout(() => document.getElementById("cmClose").focus({ preventScroll: true }), 50);
 }
 function closeCity(){
+  if (noteAudio) noteAudio.pause();
   if (cm.hidden) return;
   cm.hidden = true; document.body.classList.remove("locked");
   if (cmPin) { cmPin.classList.remove("big"); cmPin = null; }
@@ -4088,9 +4289,9 @@ function openAsk(kind, ctx, from){
   askLast = from || document.activeElement;
   askM.classList.toggle("career", career);
   document.getElementById("askMeta").textContent = topic;
-  document.getElementById("askTitle").textContent = kind === "question" ? `ask a question about ${ctx.place}..` : `leave a comment about ${ctx.place}..`;
+  document.getElementById("askTitle").textContent = kind === "question" ? `post a question about ${ctx.place}..` : `leave a comment about ${ctx.place}..`;
   document.getElementById("askSub").textContent = kind === "question"
-    ? `Ask anything about ${topic} in ${ctx.place}. We read every question.`
+    ? `Post anything you want to know about ${topic} in ${ctx.place}. We read every question.`
     : `Share what ${topic} is really like in ${ctx.place}. Only comment if you know this place well.`;
   document.getElementById("askLabel").textContent = kind === "question" ? "Your question" : "Your comment";
   askText.placeholder = kind === "question" ? "Type your question…" : "Type your comment…";
