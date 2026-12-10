@@ -5,6 +5,9 @@
 // Feedback       → emailed to Heatherlee + logged in the "Feedback" tab
 // Monie chats    → "Chats" tab, one row per conversation, updated after every reply
 //                  (finished chats also save their answers to "Responses", with Via = Chat)
+// Monie extras   → questions a visitor agreed to send are emailed to Heatherlee (+ the Questions tab);
+//                  "data didn't load" reports are emailed and logged in "Monie errors"; thumbs go to "Ratings";
+//                  a visitor who opts out has their chat row deleted. Chats are kept 12 months (run setupMonieRetention once).
 // LinkedIn links → "Contacts" tab, kept apart from the anonymous answers and chats, + an email to Heatherlee
 // Feed the Map   → its own Sheet (FEED_SHEET_ID), one row per comment, + an email to Heatherlee for each one
 // Copy requests  → emails the visitor a copy of their comment; their address is only saved ("Opt-ins" tab of the
@@ -44,7 +47,8 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.audio)
     return ContentService.createTextOutput(JSON.stringify(audioNotes_(e.parameter.place, e.parameter.state))).setMimeType(ContentService.MimeType.JSON);
   // the site looks for the word "audio" here before it sends any audio notes
-  return ContentService.createTextOutput('Move ♥ Me script: chats + contacts + feed the map + comment type + copies + audio notes (Dec 9 2026)');
+  // the site looks for "chats version" before it saves chats, and "monie v3" before it sends owner questions, ratings and error reports
+  return ContentService.createTextOutput('Move ♥ Me script: chats version 3 + monie v3 + contacts + feed the map + comment type + copies + audio notes (Dec 10 2026)');
 }
 
 function doPost(e) {
@@ -58,7 +62,11 @@ function doPost(e) {
     if (d.type === 'feed-copy') return sendFeedCopy(d);
     if (d.type === 'feed' || d.placeType === 'feed') return saveFeed(d);   // before saveNote: the site sends these as comments
     if (d.type === 'question' || d.type === 'comment') return saveNote(ss, d);
+    if (d.type === 'chat' && d.remove) return removeChat_(ss, d);
     if (d.type === 'chat') return saveChat(ss, d);
+    if (d.type === 'owner-question') return ownerQuestion_(ss, d);
+    if (d.type === 'monie-error') return monieError_(ss, d);
+    if (d.type === 'rating') return saveRating_(ss, d);
     if (d.type === 'contact') return d.remove ? removeContact(ss, d) : saveContact(ss, d);
     return saveQuiz(ss, d);
   } finally {
@@ -181,7 +189,7 @@ function authorizeEmail() {
 const CHAT_HEADS = ['Started', 'Last updated', 'Chat ID', 'Source', 'Map', 'Journey', 'Status', 'Messages', 'Misses', 'Transcript'];
 function saveChat(ss, d) {
   const id = String(d.chatId || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
-  const transcript = String(d.transcript == null ? '' : d.transcript).slice(0, 45000).trim();
+  const transcript = scrub_(String(d.transcript == null ? '' : d.transcript)).slice(0, 45000).trim();
   if (!id || !transcript) return ContentService.createTextOutput('empty');
   const sheet = ss.getSheetByName('Chats') || ss.insertSheet('Chats');
   if (sheet.getLastRow() === 0) {
@@ -421,3 +429,120 @@ function audioNotes_(place, state) {
 }
 // Run this once from the editor (select it, click Run) to approve Drive access and create the folder and tab.
 function setupAudioNotes() { audioFolder_(); audioSheet_(); }
+
+
+// ---------- Monie: privacy, owner questions, error reports, ratings, retention ----------
+// A second pass on the server, matching the site's: no emails, phones, links or street addresses are stored.
+function scrub_(t) {
+  return String(t || '')
+    .replace(/(https?:\/\/)?([a-z0-9-]+\.)?linkedin\.com\/\S*/gi, '[LinkedIn link removed]')
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email removed]')
+    .replace(/(https?:\/\/|www\.)\S+/gi, '[link removed]')
+    .replace(/(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g, '[phone removed]')
+    .replace(/\b\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){0,4}(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|way|place|pl|terrace|ter|circle|cir|parkway|pkwy|highway|hwy)\b\.?(?:\s*(?:apt|unit|suite|ste|#)\s*[\w-]+)?/gi, '[address removed]');
+}
+
+function tab_(ss, name, heads) {
+  const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(heads); sheet.setFrozenRows(1); sheet.getRange(1, 1, 1, heads.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+const safe_ = v => { const t = String(v == null ? '' : v); return /^[=+\-@]/.test(t) ? "'" + t : t; };
+
+// The visitor tapped "yes, send it": email Heatherlee, and keep a row in Questions.
+function ownerQuestion_(ss, d) {
+  const q = scrub_(d.question).slice(0, 1000).trim();
+  if (!q) return ContentService.createTextOutput('empty');
+  const why = ({ 'no data': 'Monie had no data for it', 'asked for a person': 'they asked for a person', 'stuck': 'Monie couldn’t understand them 3 times' })[d.why] || 'sent from the chat';
+  saveNote(ss, { type: 'question', map: d.map, topic: 'Monie chat: sent to owner', place: 'Monie chat', placeType: 'chat', state: '', text: q, source: d.source });
+  try {
+    MailApp.sendEmail({ to: FEEDBACK_TO, subject: 'Monie question for you: ' + q.slice(0, 60),
+      body: ['A visitor asked Monie a question and agreed to send it to you.', '', 'Question: ' + q, 'Why it came to you: ' + why,
+             'Map: ' + (d.map === 'career' ? 'Career' : 'Love'), 'Source: ' + sourceOf(d), 'When: ' + new Date(), '',
+             'It is also in the Questions tab, topic "Monie chat: sent to owner". There is no way to reply to the visitor.'].join('\n') });
+  } catch (err) {}
+  return ContentService.createTextOutput('ok');
+}
+
+// Monie's data file didn't load: log it, and email at most once an hour per kind of failure.
+function monieError_(ss, d) {
+  const what = String(d.what || 'unknown').slice(0, 60), detail = String(d.detail || '').slice(0, 500);
+  tab_(ss, 'Monie errors', ['Timestamp', 'What failed', 'Detail', 'Page', 'Visitor online', 'Browser', 'Source', 'Status'])
+    .appendRow([new Date(), safe_(what), safe_(detail), safe_(d.page), d.online ? 'yes' : 'no', safe_(String(d.browser || '').slice(0, 160)), sourceOf(d), 'Flagged for enhancement']);
+  const cache = CacheService.getScriptCache(), key = 'monie-err-' + what.replace(/\W/g, '');
+  if (!cache.get(key)) {
+    cache.put(key, '1', 3600);
+    const hint = ({ 'server error': 'The site answered with an error code. Check that data/monie-feed.json exists on GitHub and that the last "Refresh Monie data feed" run passed.',
+                    'broken data file': 'data/monie-feed.json downloaded but is not valid. Look at the latest commit to that file.',
+                    'timeout': 'The file took over 9 seconds. Usually GitHub Pages being slow, or a very slow connection.',
+                    'no connection': 'The visitor was offline. Usually nothing to fix.',
+                    'network error': 'The request failed before any answer. Often a blocker, a captive Wi-Fi page or a brief GitHub outage.' })[what] || '';
+    try {
+      MailApp.sendEmail({ to: FEEDBACK_TO, subject: "Flagged for enhancement: Monie data didn't load",
+        body: ['Monie could not load her data for a visitor.', '', 'What failed: ' + what, 'Detail: ' + (detail || 'none'), 'Likely cause: ' + (hint || 'unknown'),
+               'Page: ' + (d.page || ''), 'Visitor online: ' + (d.online ? 'yes' : 'no'), 'Browser: ' + (d.browser || ''), 'Source: ' + sourceOf(d), '',
+               'Logged in the "Monie errors" tab. Repeats of the same failure within an hour are logged but not emailed.'].join('\n') });
+    } catch (err) {}
+  }
+  return ContentService.createTextOutput('ok');
+}
+
+function saveRating_(ss, d) {
+  tab_(ss, 'Ratings', ['Timestamp', 'Chat ID', 'Map', 'Answer', 'Rating', 'Comment', 'Source'])
+    .appendRow([new Date(), safe_(String(d.chatId || '').slice(0, 40)), d.map === 'career' ? 'Career' : 'Love', safe_(String(d.topic || '').slice(0, 80)),
+                ({ up: '👍 helpful', down: '👎 not helpful', comment: 'what was off' })[d.rating] || '', safe_(scrub_(d.comment).slice(0, 1000)), sourceOf(d)]);
+  return ContentService.createTextOutput('ok');
+}
+
+// The visitor opted out of saving this chat: delete its row.
+function removeChat_(ss, d) {
+  const id = String(d.chatId || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
+  const sheet = ss.getSheetByName('Chats');
+  if (!id || !sheet || sheet.getLastRow() < 2) return ContentService.createTextOutput('none');
+  const heads = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h).toLowerCase().trim());
+  const idCol = heads.indexOf('chat id') + 1; if (!idCol) return ContentService.createTextOutput('none');
+  const hit = sheet.getRange(2, idCol, sheet.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
+  if (hit) sheet.deleteRow(hit.getRow());
+  return ContentService.createTextOutput(hit ? 'removed' : 'none');
+}
+
+// ---------- 12-month retention for the Chats tab ----------
+// Run setupMonieRetention once from the editor. Every Monday morning monieRetention:
+//   1. marks chats that turn 12 months old within 3 weeks with a "Delete after" date (at least 14 days away) and emails Heatherlee;
+//   2. deletes chats whose "Delete after" date has passed. Nothing is deleted without that warning email first.
+function setupMonieRetention() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'monieRetention').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('monieRetention').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
+  monieRetention();
+}
+function monieRetention() {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Chats');
+  if (!sheet || sheet.getLastRow() < 2) return;
+  let heads = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h).toLowerCase().trim());
+  if (heads.indexOf('delete after') < 0) { sheet.getRange(1, heads.length + 1).setValue('Delete after').setFontWeight('bold'); heads.push('delete after'); }
+  const upd = heads.indexOf('last updated'), del = heads.indexOf('delete after');
+  const DAY = 864e5, now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, heads.length).getValues();
+  const marked = [], gone = [];
+  rows.forEach((row, i) => {
+    const last = row[upd] instanceof Date ? row[upd] : new Date(row[upd]);
+    if (isNaN(last)) return;
+    const turns = new Date(last.getTime() + 365 * DAY);
+    if (!row[del] && turns.getTime() - today.getTime() <= 21 * DAY) {
+      const when = new Date(Math.max(turns.getTime(), today.getTime() + 14 * DAY));
+      sheet.getRange(i + 2, del + 1).setValue(when); marked.push(when);
+    } else if (row[del] instanceof Date && row[del].getTime() <= today.getTime()) gone.push(i + 2);
+  });
+  gone.reverse().forEach(r => sheet.deleteRow(r));   // bottom-up, so row numbers stay right
+  if (marked.length) {
+    const first = new Date(Math.min.apply(null, marked)), tz = Session.getScriptTimeZone();
+    try {
+      MailApp.sendEmail({ to: FEEDBACK_TO, subject: 'Heads-up: ' + marked.length + ' Monie chats will be deleted from ' + Utilities.formatDate(first, tz, 'MMM d'),
+        body: [marked.length + ' chats in the Chats tab reach 12 months old soon and will be deleted on or after ' + Utilities.formatDate(first, tz, 'EEEE, MMM d, yyyy') + '.',
+               'Each row shows its date in the "Delete after" column.', '', 'To keep a chat, copy it elsewhere before then, or clear its "Delete after" cell.',
+               'Open the Sheet: https://docs.google.com/spreadsheets/d/' + SHEET_ID].join('\n') });
+    } catch (err) {}
+  }
+}

@@ -29,20 +29,52 @@ def settle(pg):
         quiet = 0 if pg.query_selector("#mcLog .mc-dots") else quiet + 1
         if quiet >= 5: return
 
+AXE = ROOT / "node_modules" / "axe-core" / "axe.min.js"
+def a11y(pg):
+    """Screen-reader basics in the chat, plus axe-core (serious and critical issues) when it's installed."""
+    out = []
+    chk = pg.evaluate(r"""() => {
+      const log = document.getElementById('mcLog'), dots = document.querySelector('#mcLog .mc-dots'), chips = document.getElementById('mcChips');
+      const msgs = [...document.querySelectorAll('#mcLog .mc-msg:not(.mc-dots)')];
+      return { role: log.getAttribute('role'), live: log.getAttribute('aria-live'), dotsHidden: !dots || dots.getAttribute('aria-hidden') === 'true',
+        group: chips.getAttribute('role') === 'group' && !!chips.getAttribute('aria-label'),
+        speakers: msgs.every(m => /^(Monie|You): $/.test((m.querySelector('.sr-only') || {}).textContent || '')),
+        emojiHidden: [...document.querySelectorAll('#mcLog .mc-msg')].every(m => !/[\u{1F300}-\u{1FAFF}]/u.test([...m.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(''))),
+        focus: document.activeElement && document.activeElement.id };
+    }""")
+    if chk["role"] != "log" or chk["live"] != "polite": out.append("log needs role=log, aria-live=polite")
+    if not chk["dotsHidden"]: out.append("typing dots are not hidden from screen readers")
+    if not chk["group"]: out.append("answer buttons need a labeled group")
+    if not chk["speakers"]: out.append("messages need a hidden speaker name")
+    if not chk["emojiHidden"]: out.append("emoji in messages are read aloud")
+    if chk["focus"] != "mcIn": out.append("opening the chat should focus the message box (got %s)" % chk["focus"])
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    if pg.evaluate("document.activeElement && document.activeElement.id") != "mcFab": out.append("Escape should return focus to the ask Monie button")
+    pg.click("#mcFab"); settle(pg)
+    if AXE.exists():
+        pg.add_script_tag(path=str(AXE))
+        res = pg.evaluate("async () => (await axe.run('#mcPanel', { resultTypes: ['violations'] })).violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => v.id + ': ' + v.nodes.length + ' (' + v.help + ')')")
+        out += ["axe: " + r for r in res]
+    return out
+
 fails = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
     for c in CASES:
         if only and only not in c["name"].lower(): continue
         ctx = b.new_context(viewport={"width": 1280, "height": 860}, reduced_motion="reduce")
-        ctx.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
-        pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        block = c.get("blockFeed")
+        def route(r, block=block):   # Playwright calls this with (route, request): keep block out of the call
+            return r.abort() if "127.0.0.1" not in r.request.url or (block and "monie-feed" in r.request.url) else r.continue_()
+        ctx.route("**/*", lambda r, req=None: route(r))
+        pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)));
         pg.goto(URL); pg.wait_for_timeout(600); pg.click("#mcFab"); settle(pg)
         mark, problems = 0, []
         try:
             for st in c["steps"]:
                 mark = pg.eval_on_selector_all("#mcLog .mc-msg", "e => e.length")
-                if isinstance(st, dict): pg.locator("#mcChips .mc-chip", has_text=st["chip"]).first.click(timeout=4000)
+                if isinstance(st, dict) and "click" in st: pg.locator(st["click"]).last.click(timeout=4000)
+                elif isinstance(st, dict): pg.locator("#mcChips .mc-chip", has_text=st["chip"]).first.click(timeout=4000)
                 else: pg.fill("#mcIn", st); pg.press("#mcIn", "Enter")
                 settle(pg)
         except Exception as e:
@@ -55,6 +87,7 @@ with sync_playwright() as p:
         problems += ["unwanted /%s/" % x for x in c.get("not", []) if re.search(x, scope, re.I | re.M)]
         problems += ["no button /%s/" % x for x in c.get("chips", []) if not any(re.search(x, t, re.I) for t in chips)]
         problems += ["page error: " + e for e in errs]
+        if c.get("a11y"): problems += a11y(pg)
         print(("PASS  " if not problems else "FAIL  ") + c["name"])
         if problems:
             fails += 1

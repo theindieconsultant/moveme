@@ -1,36 +1,883 @@
 {
  "about": "Golden conversations for the Monie chat. Each case starts a fresh chat. Steps are typed text or {\"chip\": label}. 'expect' is a list of case-insensitive regexes that must all match Monie's messages after the last step (the whole log if 'anywhere' is true); 'chips' must each match a reply button; 'not' must not match. Run: python3 tests/monie_test.py",
  "cases": [
-  {"name": "greeting offers love, work, both and the map", "steps": [], "expect": ["i’m Monie", "what are you moving for"], "chips": ["for love", "for work", "both", "just show me the map"]},
-  {"name": "typed reason: love", "steps": ["i want to find my person"], "expect": ["first date"]},
-  {"name": "typed reason: work", "steps": ["moving for my career"], "expect": ["dream job"]},
-  {"name": "both asks which first", "steps": [{"chip": "both"}], "expect": ["which first"]},
-  {"name": "unclear reason gets a gentle retry", "steps": ["hmm"], "expect": ["love, or work"]},
-  {"name": "scene from free text", "steps": [{"chip": "for love"}, "somewhere by the ocean"], "expect": ["beach person"]},
-  {"name": "places: not sure", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk"], "expect": ["what the map is for", "top date-night cities"]},
-  {"name": "places: named city gets a sourced peek", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "Denver"], "expect": ["Denver, CO", "#6 on my list of best date-night cities", "WalletHub, Feb 2026"]},
-  {"name": "places: Portland, ME stays in Maine", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "Portland, ME"], "expect": ["Portland, ME"]},
-  {"name": "jobs peek credits Indeed with a date", "steps": [{"chip": "for work"}, {"chip": "City"}, "not sure yet"], "expect": ["job postings are hottest", "Indeed Hiring Lab, week of \\d{4}-\\d\\d-\\d\\d"]},
-  {"name": "home can be skipped", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}], "expect": ["keep that a mystery", "what’s your sign"]},
-  {"name": "home: state asks for a city", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", "Ohio"], "expect": ["which city in Ohio"]},
-  {"name": "sign from a birthday", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, "aug 3"], "expect": ["Leo"]},
-  {"name": "three sign misses offer the quiz", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, "purple", "blah", "nope nope"], "expect": ["quick quiz instead"], "chips": ["take the quick quiz"]},
-  {"name": "age can be declined", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, "i'd rather not say"], "expect": ["skipped, no worries", "what’s dating like"]},
-  {"name": "age is asked honestly", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}], "expect": ["5-year range", "skipping is totally fine"], "not": ["between us"]},
-  {"name": "off-topic question mid-chat is passed on, question re-asked", "steps": [{"chip": "for love"}, "what's the weather like?"], "expect": ["passed it to the Move ♥ Me team", "first date"]},
-  {"name": "back goes back", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "go back"], "expect": ["let’s go back", "first date"]},
-  {"name": "love result is tagged just for fun", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, {"chip": "skip"}, {"chip": "skip"}], "expect": ["pair nicely with .*just for fun", "lit up the love map"], "chips": ["show me the map", "change an answer"]},
-  {"name": "jobs result links openings", "steps": [{"chip": "for work"}, {"chip": "City"}, "Austin, TX", "Chicago", "nurse", {"chip": "skip"}, {"chip": "skip"}], "expect": ["you work in", "browse openings"]},
-  {"name": "change an answer redoes one step", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, {"chip": "skip"}, {"chip": "skip"}, {"chip": "change an answer"}, {"chip": "backdrop"}, {"chip": "Beach"}], "expect": ["updated ✅", "beach people"]},
-  {"name": "topic: singles has a lead-in, sources and a date", "steps": ["which cities have the most singles?"], "expect": ["where the singles are", "rankings as of", "sources:"]},
-  {"name": "topic: pay asks for a field", "steps": ["which states pay the most?"], "expect": ["which field are you in"]},
-  {"name": "topic: horoscope is just for fun", "steps": ["what do the stars say?", {"chip": "Leo"}], "expect": ["just for fun", "not data"]},
-  {"name": "after the chat: a named place gets its rankings", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, {"chip": "skip"}, {"chip": "skip"}, "is dating good in Atlanta?"], "expect": ["Atlanta, GA.*in my notes", "date-night"]},
-  {"name": "after the chat: close match is offered", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, {"chip": "skip"}, {"chip": "skip"}, "what about remote work?"], "expect": ["who’s hiring right now.*want that"], "chips": ["yes please"]},
-  {"name": "after the chat: unknown gets the menu", "steps": [{"chip": "for love"}, {"chip": "Mountains"}, "idk", {"chip": "skip"}, {"chip": "Leo"}, {"chip": "skip"}, {"chip": "skip"}, "what's the cost of living?"], "expect": ["passed your question", "can answer right now"], "chips": ["Best cities for dates"]},
-  {"name": "care: unsafe situation gets the hotline", "steps": ["i need to get away from my ex"], "expect": ["1-800-799-7233", "what are you moving for"], "not": ["ha, fair"]},
-  {"name": "care: crisis gets 988 and no questions", "steps": ["honestly i don't want to be here anymore"], "expect": ["988"], "not": ["what are you moving for\\?$"]},
-  {"name": "care: laid off, then carries on to work", "steps": [{"chip": "for work"}, {"chip": "City"}, "idk", "Chicago", "i just got laid off"], "expect": ["sorry", "what field"]},
-  {"name": "voice: no sentence-case Monie lines", "steps": ["which cities have the most singles?", "what do the stars say?"], "anywhere": true, "not": ["I can't reach", "Which industry are you in", "Just for fun:"]}
+  {
+   "name": "greeting offers love, work, both and the map",
+   "steps": [],
+   "expect": [
+    "i’m Monie",
+    "automated guide \\(a bot, not a person\\)",
+    "where should we start"
+   ],
+   "chips": [
+    "take me through it"
+   ]
+  },
+  {
+   "name": "typed reason: love",
+   "steps": [
+    "i want to find my person"
+   ],
+   "expect": [
+    "first date"
+   ]
+  },
+  {
+   "name": "typed reason: work",
+   "steps": [
+    "moving for my career"
+   ],
+   "expect": [
+    "dream job"
+   ]
+  },
+  {
+   "name": "both asks which first",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    "both"
+   ],
+   "expect": [
+    "which first"
+   ]
+  },
+  {
+   "name": "unclear reason gets a gentle retry",
+   "steps": [
+    "hmm"
+   ],
+   "expect": [
+    "love, or work"
+   ]
+  },
+  {
+   "name": "scene from free text",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    "somewhere by the ocean"
+   ],
+   "expect": [
+    "beach person"
+   ]
+  },
+  {
+   "name": "places: not sure",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk"
+   ],
+   "expect": [
+    "what the map is for",
+    "top date-night cities"
+   ]
+  },
+  {
+   "name": "places: named city gets a sourced peek",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "Denver"
+   ],
+   "expect": [
+    "Denver, CO",
+    "#6 on my list of best date-night cities",
+    "WalletHub, Feb 2026"
+   ]
+  },
+  {
+   "name": "places: Portland, ME stays in Maine",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "Portland, ME"
+   ],
+   "expect": [
+    "Portland, ME"
+   ]
+  },
+  {
+   "name": "jobs peek credits Indeed with a date",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for a job"
+    },
+    {
+     "chip": "City"
+    },
+    "not sure yet"
+   ],
+   "expect": [
+    "job postings are hottest",
+    "Indeed Hiring Lab, week of \\d{4}-\\d\\d-\\d\\d"
+   ]
+  },
+  {
+   "name": "home can be skipped",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    }
+   ],
+   "expect": [
+    "keep that a mystery",
+    "what’s your sign"
+   ]
+  },
+  {
+   "name": "home: state asks for a city",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    "Ohio"
+   ],
+   "expect": [
+    "which city in Ohio"
+   ]
+  },
+  {
+   "name": "sign from a birthday",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    "aug 3"
+   ],
+   "expect": [
+    "Leo"
+   ]
+  },
+  {
+   "name": "three sign misses offer the quiz",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    "purple",
+    "blah",
+    "nope nope"
+   ],
+   "expect": [
+    "quick quiz instead"
+   ],
+   "chips": [
+    "take the quick quiz"
+   ]
+  },
+  {
+   "name": "age can be declined",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    "i'd rather not say"
+   ],
+   "expect": [
+    "skipped, no worries",
+    "what’s dating like"
+   ]
+  },
+  {
+   "name": "age is asked honestly",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    }
+   ],
+   "expect": [
+    "5-year range",
+    "skipping is totally fine"
+   ],
+   "not": [
+    "between us"
+   ]
+  },
+  {
+   "name": "off-topic question mid-chat is passed on, question re-asked",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    "what's the weather like?"
+   ],
+   "expect": [
+    "passed it to the Move ♥ Me team",
+    "first date"
+   ]
+  },
+  {
+   "name": "back goes back",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "go back"
+   ],
+   "expect": [
+    "let’s go back",
+    "first date"
+   ]
+  },
+  {
+   "name": "love result is tagged just for fun",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    }
+   ],
+   "expect": [
+    "pair nicely with .*just for fun",
+    "lit up the love map"
+   ],
+   "chips": [
+    "show me the map",
+    "change an answer"
+   ]
+  },
+  {
+   "name": "jobs result links openings",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for a job"
+    },
+    {
+     "chip": "City"
+    },
+    "Austin, TX",
+    "Chicago",
+    "nurse",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    }
+   ],
+   "expect": [
+    "you work in",
+    "browse openings"
+   ]
+  },
+  {
+   "name": "change an answer redoes one step",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "change an answer"
+    },
+    {
+     "chip": "backdrop"
+    },
+    {
+     "chip": "Beach"
+    }
+   ],
+   "expect": [
+    "updated ✅",
+    "beach people"
+   ]
+  },
+  {
+   "name": "topic: singles has a lead-in, sources and a date",
+   "steps": [
+    "which cities have the most singles?"
+   ],
+   "expect": [
+    "where the singles are",
+    "rankings as of",
+    "sources:"
+   ]
+  },
+  {
+   "name": "topic: pay asks for a field",
+   "steps": [
+    "which states pay the most?"
+   ],
+   "expect": [
+    "which field are you in"
+   ]
+  },
+  {
+   "name": "topic: horoscope is just for fun",
+   "steps": [
+    "what do the stars say?",
+    {
+     "chip": "Leo"
+    }
+   ],
+   "expect": [
+    "just for fun",
+    "not data"
+   ]
+  },
+  {
+   "name": "after the chat: a named place gets its rankings",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    "is dating good in Atlanta?"
+   ],
+   "expect": [
+    "Atlanta, GA.*in my notes",
+    "date-night"
+   ]
+  },
+  {
+   "name": "after the chat: close match is offered",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    "what about remote work?"
+   ],
+   "expect": [
+    "who’s hiring right now.*want that"
+   ],
+   "chips": [
+    "yes please"
+   ]
+  },
+  {
+   "name": "after the chat: unknown offers to send it to the owner",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    "what's the cost of living?"
+   ],
+   "expect": [
+    "data we’re still working on",
+    "ok to send it"
+   ],
+   "chips": [
+    "yes, send it",
+    "no thanks"
+   ]
+  },
+  {
+   "name": "care: unsafe situation gets the hotline",
+   "steps": [
+    "i need to get away from my ex"
+   ],
+   "expect": [
+    "1-800-799-7233",
+    "what are you moving for"
+   ],
+   "not": [
+    "ha, fair"
+   ]
+  },
+  {
+   "name": "care: crisis gets 988 and no questions",
+   "steps": [
+    "honestly i don't want to be here anymore"
+   ],
+   "expect": [
+    "988"
+   ],
+   "not": [
+    "what are you moving for\\?$"
+   ]
+  },
+  {
+   "name": "care: laid off, then carries on to work",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for a job"
+    },
+    {
+     "chip": "City"
+    },
+    "idk",
+    "Chicago",
+    "i just got laid off"
+   ],
+   "expect": [
+    "sorry",
+    "what field"
+   ]
+  },
+  {
+   "name": "voice: no sentence-case Monie lines",
+   "steps": [
+    "which cities have the most singles?",
+    "what do the stars say?"
+   ],
+   "anywhere": true,
+   "not": [
+    "I can't reach",
+    "Which industry are you in",
+    "Just for fun:"
+   ]
+  },
+  {
+   "name": "start button asks what they're moving for",
+   "steps": [
+    {
+     "chip": "take me through it"
+    }
+   ],
+   "expect": [
+    "what are you moving for"
+   ],
+   "chips": [
+    "for love",
+    "for a job"
+   ]
+  },
+  {
+   "name": "asking for a person offers to send",
+   "steps": [
+    "can i talk to a real person?"
+   ],
+   "expect": [
+    "i’m a bot",
+    "Heatherlee",
+    "ok to send it"
+   ],
+   "chips": [
+    "yes, send it",
+    "no thanks"
+   ]
+  },
+  {
+   "name": "sending: yes confirms and carries on",
+   "steps": [
+    "can i talk to a real person?",
+    {
+     "chip": "yes, send it"
+    }
+   ],
+   "expect": [
+    "sent, thank you",
+    "what are you moving for"
+   ]
+  },
+  {
+   "name": "sending after the chat: no thanks",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    "what's the cost of living?",
+    {
+     "chip": "no thanks"
+    }
+   ],
+   "expect": [
+    "no problem. what else can i try answering"
+   ],
+   "chips": [
+    "Best cities for dates"
+   ]
+  },
+  {
+   "name": "3 misses on a required question offer the owner",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    "purple",
+    "blah",
+    "nope nope"
+   ],
+   "chips": [
+    "take the quick quiz",
+    "message the site’s owner"
+   ]
+  },
+  {
+   "name": "abuse gets a calm boundary",
+   "steps": [
+    "fuck you"
+   ],
+   "expect": [
+    "i don’t respond to messages like that"
+   ]
+  },
+  {
+   "name": "three abusive messages end with a break",
+   "steps": [
+    "fuck you",
+    "fuck you",
+    "fuck off"
+   ],
+   "expect": [
+    "take a break"
+   ],
+   "chips": [
+    "explore the map"
+   ]
+  },
+  {
+   "name": "place names aren't mistaken for abuse",
+   "steps": [
+    "i love Middlesex and Essex"
+   ],
+   "not": [
+    "don’t respond to messages like that"
+   ]
+  },
+  {
+   "name": "hard moments beat the abuse filter",
+   "steps": [
+    "he abused me and called me a bitch"
+   ],
+   "expect": [
+    "1-800-799-7233"
+   ],
+   "not": [
+    "don’t respond"
+   ]
+  },
+  {
+   "name": "data down: says so, reports it, offers the map",
+   "blockFeed": true,
+   "steps": [
+    "which cities have the most singles?"
+   ],
+   "expect": [
+    "hard time pulling that data",
+    "sent it to the site’s owner"
+   ],
+   "chips": [
+    "explore the map"
+   ]
+  },
+  {
+   "name": "thumbs up says thanks",
+   "steps": [
+    "which cities have the most singles?",
+    {
+     "click": ".mc-rate button[data-rate=up]"
+    }
+   ],
+   "expect": [
+    "thanks for the feedback",
+    "anything else i can help with"
+   ],
+   "chips": [
+    "explore the map"
+   ]
+  },
+  {
+   "name": "thumbs down asks what was off",
+   "steps": [
+    "which cities have the most singles?",
+    {
+     "click": ".mc-rate button[data-rate=down]"
+    },
+    "the list felt old"
+   ],
+   "expect": [
+    "got it, thank you"
+   ]
+  },
+  {
+   "name": "opt-out asks about the rest of the chat",
+   "steps": [
+    {
+     "click": "#mcOptOut"
+    }
+   ],
+   "expect": [
+    "we won’t send this transcript",
+    "is it ok to use the rest"
+   ],
+   "chips": [
+    "yes, that’s fine",
+    "no, do not log"
+   ]
+  },
+  {
+   "name": "opt-out: no is respected",
+   "steps": [
+    {
+     "click": "#mcOptOut"
+    },
+    {
+     "chip": "no, do not log"
+    }
+   ],
+   "expect": [
+    "totally respect that",
+    "how else can i help today"
+   ]
+  },
+  {
+   "name": "opt-out only asks once per visit",
+   "steps": [
+    {
+     "click": "#mcOptOut"
+    },
+    {
+     "chip": "yes, that’s fine"
+    },
+    {
+     "click": "#mcOptOut"
+    }
+   ],
+   "expect": [
+    "we won’t send this transcript",
+    "how else can i help today"
+   ],
+   "not": [
+    "is it ok to use the rest"
+   ]
+  },
+  {
+   "name": "a place at the greeting gets an answer",
+   "steps": [
+    "tell me about Denver"
+   ],
+   "expect": [
+    "Denver, CO.*in my notes"
+   ],
+   "chips": [
+    "back to our chat"
+   ]
+  },
+  {
+   "name": "screen readers: log, labels and hidden dots",
+   "steps": [],
+   "a11y": true
+  }
  ]
 }

@@ -33,6 +33,7 @@ jobs:
         run: gh issue create --title "Monie sources updated $(date +%F)" --body-file changed_sources.md
       # weekly review: replay the golden conversations against this week's data, then open a review issue
       - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: npm install --no-save axe-core@4   # accessibility check in the golden tests
       - name: Golden conversations
         id: golden
         continue-on-error: true

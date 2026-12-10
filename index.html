@@ -4626,6 +4626,15 @@ ftmSend.addEventListener("click", () => {
   .mc-topics a{color:var(--text-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb, var(--text-subtle) 45%, transparent)}
   .mc-topics a:hover{color:var(--text);text-decoration-color:var(--coral)}
   .mc-chips:empty{display:none}
+  .mc-optout{border:0;background:none;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+  .mc-main{position:relative}
+  .mc-log{position:relative}
+  .mc-new{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--mc-new-bottom,120px));z-index:2;border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 14px;font:700 12.5px var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .mc-rate{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--hair);font-size:12.5px;color:var(--text-subtle)}
+  .mc-rate button{min-width:32px;min-height:32px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);cursor:pointer;font-size:15px;line-height:1}
+  .mc-rate button[aria-pressed="true"]{background:var(--accent-soft)}
+  .mc-rate button:disabled{cursor:default;opacity:.6}
+  .mc-rate button[aria-pressed="true"]:disabled{opacity:1}
   .mc-fun,.fun-tag{display:inline-block;margin-left:2px;padding:1px 7px;border-radius:999px;border:1px dashed currentColor;font:600 11px/1.5 var(--sans);color:var(--text-subtle);white-space:nowrap;vertical-align:1px}
   .mc-ask{display:inline-flex;align-items:center;gap:8px}
   .mc-ask .monie-chip{margin:0}
@@ -4711,14 +4720,15 @@ ftmSend.addEventListener("click", () => {
     <button class="mc-x" id="mcClose" type="button" aria-label="Hide chat">×</button></div>
   <div class="mc-body">
   <div class="mc-main">
-  <div class="mc-log" id="mcLog" aria-live="polite"></div>
-  <div class="mc-chips" id="mcChips"></div>
+  <div class="mc-log" id="mcLog" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Monie"></div>
+  <button type="button" class="mc-new" id="mcNew" hidden>new message ↓</button>
+  <div class="mc-chips" id="mcChips" role="group" aria-label="answer options"></div>
   <form class="mc-form" id="mcForm" autocomplete="off">
     <label class="sr-only" for="mcIn">Ask Monie a question</label>
     <input id="mcIn" maxlength="300" placeholder="Ask about dates, singles, pay, jobs…">
     <button type="submit">send</button>
   </form>
-  <p class="mc-fine">Monie saves this chat and your answers to improve Move ♥ Me. She won’t ask your name, and every personal question can be skipped.</p>
+  <p class="mc-fine">Chats are kept for 12 months, with personal details removed, so Monie can keep learning. <button type="button" class="mc-optout" id="mcOptOut">Opt out of saving this chat</button>.</p>
   </div>
   <aside class="mc-topics" id="mcTopics" aria-label="Questions for Monie"></aside>
   </div>
@@ -4736,8 +4746,11 @@ const wait = ms => new Promise(r => setTimeout(r, reduceMotion() ? Math.min(ms, 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => "$" + Number(n).toLocaleString("en-US");
 const MONIE_SAYS = {
-  hello: ["hey, i’m <b>Monie</b> 👋🏽", "i help people find the places in America most likely to move them. so, what are you moving for?"],
-  reasonChips: [["for love ♥", "love"], ["for work 💼", "jobs"], ["honestly, both", "both"], ["just show me the map", "__browse"]],
+  hello: ["hi, i’m <b>Monie</b> 👋🏽", "i’m an automated guide (a bot, not a person) for exploring cities and states across the U.S.",
+    "i help people find the places in America most likely to move them, and i can answer questions about specific places. where should we start?"],
+  startChips: [["take me through it", "__start"]],
+  reasonAsk: "what are you moving for?",
+  reasonChips: [["for love ♥", "love"], ["for a job 💼", "jobs"]],
   reasonAgain: "ok, from the top: what are you moving for?",
   browse: "go for it 🗺️ hover any state for its snapshot. i’ll be right here if you want me.",
   both: "love that. let’s do one now and the other right after. which first?",
@@ -4785,8 +4798,33 @@ const MONIE_SAYS = {
   editGo: "ok, let’s redo that one.",
   updated: "updated ✅",
   midFlowQ: "good question! i passed it to the Move ♥ Me team 💌 back to you:",
+  // 1. route to a person
+  sendAsk: "that’s the kind of data we’re still working on. to keep my answers accurate, i’d like to take your question to the site’s owner and log it as something to learn more about. ok to send it?",
+  humanAsk: "i’m a bot, so i can’t connect you live. i can send your message to Heatherlee, the site’s owner. ok to send it?",
+  sendChips: [["yes, send it", "__send"], ["no thanks", "__nosend"]],
+  sent: "sent, thank you 💌 what else can i try answering for you?",
+  notSent: "no problem. what else can i try answering for you?",
+  sentFlow: "sent, thank you 💌 back to our chat:",
+  notSentFlow: "no problem. back to our chat:",
+  ownerWhat: "sure. what would you like me to send to the site’s owner?",
+  ownerChip: [["message the site’s owner", "__ownerq"]],
+  // 2. opting out of saving this chat
+  optOut1: "sounds good, we won’t send this transcript.",
+  optOut2: "to be clear, is it ok to use the rest of our conversation to help me learn? Heatherlee, the site’s owner, removes personal details from these logs, and they’re used only to make this chat better.",
+  optChips: [["yes, that’s fine", "__logyes"], ["no, do not log", "__logno"]],
+  optYes: "thank you 💛 let’s keep going. how else can i help today?",
+  optNo: ["got it, totally respect that.", "let’s keep going. how else can i help today?"],
+  optAlready: "you’re all set: nothing from this chat is being saved.",
+  // 3. abusive or explicit messages
+  boundary: "i don’t respond to messages like that. want to try again?",
+  boundaryEnd: "let’s take a break here. the map is all yours.",
+  // 8. was this helpful?
+  rateThanks: "thanks for the feedback, this helps us improve everyone’s experience here 😊",
+  rateMore: "anything else i can help with?",
+  rateWhy: "what was off? (optional)",
+  rateGot: "got it, thank you. anything else i can help with?",
   // quick answers from the data feed
-  noFeed: "hmm, i can’t reach my notes right now. try me again in a minute?",
+  noFeed: "sorry, i’m having a hard time pulling that data right now. i’ve logged it and sent it to the site’s owner. you can explore the map on your own, or try asking another way.",
   lead: { dates: "ooh, my favorite topic 💘 here’s what the numbers say:", singles: "here’s where the singles are 👀", family: "for putting down roots 🏡",
     married: "if you’re planning to say “i do” 💍", hiring: "here’s who’s hiring right now 💼", fortune500: "big-company energy 🏢 here’s where they’re based:", business: "for the founders 🚀" },
   payAsk: "which field are you in? i’ll show the states with the highest median pay for the closest common job.",
@@ -4802,12 +4840,12 @@ const MONIE_SAYS = {
   peekJobs: states => `quick peek while we chat: job postings are hottest right now in ${states}.`,
   // questions Monie can't answer exactly
   guess: label => `i don’t have numbers for that exact question yet, but i do know <b>${label}</b>. want that?`,
-  menu: "i don’t have numbers for that yet, so i passed your question to the Move ♥ Me team 💌 here’s what i <i>can</i> answer right now:",
+  menu: "here’s what i <i>can</i> answer right now:",
   placeIn: place => `<b>${place}</b> is in my notes 📍`,
   aboutAsk: place => `tell me about ${place}`,
   aboutNot: place => `<b>${place}</b> isn’t in my top-10 lists yet. its snapshot on the map has the local numbers, and i can show you the top cities for any of these:`,
   aboutMore: "want the full list for any of these?",
-  placeNot: place => `<b>${place}</b> isn’t in my top-10 lists yet, so i passed your question to the team 💌 tap it on the map for its snapshot in the meantime.`
+  placeNot: place => `<b>${place}</b> isn’t in my top-10 lists yet. tap it on the map for its snapshot.`
 };
 // ---------- understanding free text ----------
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ,&'.-]/g, " ").replace(/\s+/g, " ").trim();
@@ -4893,7 +4931,10 @@ const titleCase = s => s.replace(/\b([a-z])/g, c => c.toUpperCase());
 // and returns true when the step is answered.
 const STEPS = {
   reason: {
-    ask(again){ say(again ? MONIE_SAYS.reasonAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.reasonChips); },
+    ask(again){
+      if (again) { say(again === "start" ? MONIE_SAYS.reasonAsk : MONIE_SAYS.reasonAgain); return chips(MONIE_SAYS.reasonChips); }
+      say(MONIE_SAYS.hello); chips(MONIE_SAYS.startChips);
+    },
     take(text, val){
       const r = val || parseReason(norm(text));
       if (r === "both" && CH.hush) return false;
@@ -4993,10 +5034,62 @@ function editValue(k){
 }
 const stepName = () => { const s = CH.flow[CH.i]; return s === "fifth" ? (CH.A.reason === "jobs" ? "industry" : "sign") : s; };
 // ---------- rendering ----------
-function addMsg(who, html){
+// personal details never reach the Sheet: emails, phones, links, street addresses, LinkedIn profiles
+function scrub(t){
+  return String(t || "")
+    .replace(/(https?:\/\/)?([a-z0-9-]+\.)?linkedin\.com\/\S*/gi, "[LinkedIn link removed]")
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[email removed]")
+    .replace(/(https?:\/\/|www\.)\S+/gi, "[link removed]")
+    .replace(/(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g, "[phone removed]")
+    .replace(/\b\d{1,6}\s+(?:[A-Za-z0-9.'-]+\s+){0,4}(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|drive|dr|court|ct|way|place|pl|terrace|ter|circle|cir|parkway|pkwy|highway|hwy)\b\.?(?:\s*(?:apt|unit|suite|ste|#)\s*[\w-]+)?/gi, "[address removed]");
+}
+// emoji are decoration: screen readers skip them ("waving hand, medium skin tone" adds nothing)
+function hideEmoji(el){
+  const re = /(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])(?:\uFE0F|\u200D(?:\p{Extended_Pictographic})|[\u{1F3FB}-\u{1F3FF}])*/u;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (re.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const f = document.createDocumentFragment();
+    n.nodeValue.split(new RegExp("(" + re.source + ")", "u")).forEach(part => {
+      if (!part) return;
+      if (re.test(part)) { const sp = document.createElement("span"); sp.setAttribute("aria-hidden", "true"); sp.textContent = part; f.appendChild(sp); }
+      else f.appendChild(document.createTextNode(part));
+    });
+    n.replaceWith(f);
+  });
+  return el;
+}
+// 6. scrolling: follow along only when the visitor is at the bottom; a long message lands with its first line in view
+const nearBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+const newBtn = $("mcNew"); let firstUnseen = null;
+function showMsg(d, follow){
+  if (!follow) { if (!firstUnseen) firstUnseen = d; newBtn.hidden = false; return; }
+  log.scrollTop = d.offsetHeight > log.clientHeight - 24 ? d.offsetTop - 10 : log.scrollHeight;
+}
+newBtn.addEventListener("click", () => { const d = firstUnseen; firstUnseen = null; newBtn.hidden = true; if (d) log.scrollTop = d.offsetTop - 10; });
+log.addEventListener("scroll", () => { if (!newBtn.hidden && nearBottom()) { newBtn.hidden = true; firstUnseen = null; } }, { passive: true });
+// 8. "was this helpful?" buttons inside a data answer
+log.addEventListener("click", e => {
+  const b = e.target.closest(".mc-rate button"); if (!b || b.disabled || !CH) return;
+  const row = b.closest(".mc-rate"), up = b.dataset.rate === "up", k = row.dataset.topic, c = CH;
+  row.querySelectorAll("button").forEach(x => { x.disabled = true; x.setAttribute("aria-pressed", String(x === b)); });
+  queue = queue.then(() => {
+    if (CH !== c) return;
+    clearChips(); if (CH.log) CH.log.push("You: [" + (up ? "helpful" : "not helpful") + ": " + k + "]");
+    if (!CH.noLog && scriptV3) post({ type: "rating", chatId: CH.id, map: MODE, topic: k, rating: up ? "up" : "down", comment: "" });
+    if (up) { say([MONIE_SAYS.rateThanks, MONIE_SAYS.rateMore]); chips(anythingElse(), {}, true); }
+    else { CH.awaitWhy = k; say([MONIE_SAYS.rateThanks, MONIE_SAYS.rateWhy]); chips([["skip", "__whyskip"]], { quiet: ["__whyskip"] }, true); }
+    logAfterNow();
+  });
+});
+function addMsg(who, html, opts = {}){
+  const follow = who === "u" || nearBottom();
   const d = document.createElement("div"); d.className = "mc-msg " + who; d.innerHTML = html;
-  log.appendChild(d); log.scrollTop = log.scrollHeight;
-  if (CH && CH.log) { CH.log.push((who === "m" ? "Monie: " : "You: ") + (who === "u" && LI_RE.test(d.textContent) ? "[LinkedIn link shared]" : d.textContent.trim())); if (who === "u") CH.said++; }
+  const said = (() => { const c = d.cloneNode(true); c.querySelectorAll(".mc-rate").forEach(x => x.remove()); return c.textContent.trim(); })();
+  hideEmoji(d);
+  d.insertAdjacentHTML("afterbegin", `<span class="sr-only">${who === "m" ? "Monie" : "You"}: </span>`);
+  log.appendChild(d); showMsg(d, follow);
+  if (CH && CH.log) { CH.log.push((who === "m" ? "Monie: " : "You: ") + (opts.redact ? "[message removed]" : who === "u" ? scrub(said) : said)); if (who === "u") CH.said++; }
   return d;
 }
 function say(lines){
@@ -5004,8 +5097,8 @@ function say(lines){
   queue = queue.then(async () => {
     for (const html of lines) {
       if (g !== gen) return;
-      const t = document.createElement("div"); t.className = "mc-msg m mc-dots"; t.setAttribute("aria-label", "Monie is typing"); t.innerHTML = "<i></i><i></i><i></i>";
-      log.appendChild(t); log.scrollTop = log.scrollHeight;
+      const t = document.createElement("div"); t.className = "mc-msg m mc-dots"; t.setAttribute("aria-hidden", "true"); t.innerHTML = "<i></i><i></i><i></i>";
+      const atEnd = nearBottom(); log.appendChild(t); if (atEnd) log.scrollTop = log.scrollHeight;
       await wait(350 + Math.min(850, html.replace(/<[^>]+>/g, "").length * 10));
       t.remove(); if (g !== gen) return; addMsg("m", html); await wait(120);
     }
@@ -5018,6 +5111,7 @@ function chips(list, opts = {}, isTopic = false){
   if (!isTopic) lastFlowChips = [list, opts];
   chipsEl.innerHTML = list.map(([label, val, icon]) =>
     `<button type="button" class="mc-chip${val === "__done" ? " go" : ""}${opts.quiet && opts.quiet.includes(val) ? " quiet" : ""}" data-val="${esc(String(val))}"${opts.multi && val !== "__done" && val !== "__back" ? ' aria-pressed="false"' : ""}>${icon || ""}<span>${label}</span></button>`).join("");
+  chipsEl.querySelectorAll(".mc-chip > span:last-child").forEach(sp => { sp.dataset.label = sp.textContent; hideEmoji(sp); });
 }
 function clearChips(){ chipsEl.innerHTML = ""; }
 const restoreFlowChips = () => { if (lastFlowChips) chips(lastFlowChips[0], lastFlowChips[1]); };
@@ -5077,16 +5171,32 @@ function setZen(){
 }
 zenReduce.addEventListener && zenReduce.addEventListener("change", () => { zenImg.dataset.src = ""; setZen(); });
 new MutationObserver(() => setZen()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+let feedError = null;
 function load(){
-  if (!loading) loading = fetch(FEED_URL, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => feed = j).catch(() => null);
+  if (feed) return Promise.resolve(feed);
+  if (!loading) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null, timer = setTimeout(() => ctl && ctl.abort(), 9000);
+    loading = fetch(FEED_URL, { cache: "no-cache", signal: ctl && ctl.signal })
+      .then(r => { if (!r.ok) throw { kind: "server error", detail: "HTTP " + r.status + " for " + FEED_URL }; return r.text(); })
+      .then(t => { try { return JSON.parse(t); } catch (e) { throw { kind: "broken data file", detail: String(e.message || e).slice(0, 200) }; } })
+      .then(j => { if (!j || !j.topics) throw { kind: "broken data file", detail: "no topics in " + FEED_URL }; feedError = null; return feed = j; })
+      .catch(e => {
+        feedError = e && e.kind ? e : { kind: !navigator.onLine ? "no connection" : e && e.name === "AbortError" ? "timeout" : "network error", detail: String((e && e.message) || e || "").slice(0, 200) };
+        loading = null; return null;   // try again next time
+      })
+      .finally(() => clearTimeout(timer));
+  }
   return loading;
 }
+const anythingElse = () => [["explore the map", "__map"]].concat(CH && !CH.done && CH.flow.length ? [["back to our chat", "__resume"]] : []);
+async function feedDown(){ await say(MONIE_SAYS.noFeed); reportFeedError(feedError); chips(anythingElse(), {}, true); }
 const srcLine = (sources, extra) => `<span class="mc-src">${extra ? esc(extra) + " · " : ""}sources: ${(sources || []).slice(0, 3).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</span>`;
 const topList = (top, fmt) => !top ? "" : "<ol>" + top.slice(0, 10).map(([c, v]) => `<li>${esc(c)}${v != null && v !== "" ? ` <span style="color:var(--text-subtle)">· ${esc(fmt ? fmt(v) : v)}</span>` : ""}</li>`).join("") + "</ol>";
+const rateRow = k => `<div class="mc-rate" data-topic="${esc(k)}">was this helpful? <button type="button" data-rate="up" aria-label="yes, this was helpful" aria-pressed="false">👍</button><button type="button" data-rate="down" aria-label="no, this wasn’t helpful" aria-pressed="false">👎</button></div>`;
 const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.needsReview) ? MONIE_SAYS.reviewNote : "";
 async function topicAnswer(k){
   await load();
-  if (!feed) { await say(MONIE_SAYS.noFeed); return restoreFlowChips(); }
+  if (!feed) return feedDown();
   const T = feed.topics[k];
   if (k === "pay") { say(MONIE_SAYS.payAsk); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
   if (k === "horoscope") { say(MONIE_SAYS.starsAsk); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
@@ -5097,13 +5207,13 @@ async function topicAnswer(k){
   const fact = (T.facts || [])[0] && !["married", "family", "business"].includes(k) ? `<br><br>${esc(T.facts[0])}` : "";
   const live = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `live data updated ${T.live.asOf}`) : "";
   const fresh = [T.asOf ? `rankings as of ${T.asOf}` : "", live].filter(Boolean).join(" · ");
-  await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}`]);
+  await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}${rateRow(k)}`]);
   restoreFlowChips();
 }
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
-  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`
-    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}`);
+  await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}${rateRow("pay: other")}`
+    : `${MONIE_SAYS.payTop(esc(ind))}${topList(rows, money)}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}${rateRow("pay: " + ind)}`);
   restoreFlowChips();
 }
 async function starsFor(sign){
@@ -5167,6 +5277,7 @@ window.monieAbout = ctx => {
 };
 async function aboutPlace(p){   // not awaited inside the queue: say() adds to the same queue
   await load();
+  if (!feed) return feedDown();
   const hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS)), back = CH.done ? [["show me the map", "__map"]] : [["back to our chat", "__resume"]];
   if (hits.length) {
     await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>", MONIE_SAYS.aboutMore]);
@@ -5177,19 +5288,33 @@ async function aboutPlace(p){   // not awaited inside the queue: say() adds to t
 async function smartFallback(text){
   logQuestion(text);
   await load();
+  if (!feed) return feedDown();
   const places = feed ? parsePlaces(text) : [];
   if (places.length) {
     const p = places[0], hits = placeHits(p, LOVE_KEYS.concat(JOB_KEYS));
     if (hits.length) { await say([MONIE_SAYS.placeIn(esc(p.label)), "<ul class=\"mc-jobs\">" + hits.slice(0, 4).map(h => `<li>${esc(h.text)} <span style="color:var(--text-subtle)">· ${esc(h.src)}</span></li>`).join("") + "</ul>"]); }
-    else await say(MONIE_SAYS.placeNot(esc(p.label)));
+    else { await say(MONIE_SAYS.placeNot(esc(p.label))); return offerSend(text, "no data"); }
     return chips([["show me the map", "__map"], ["something else", "__menu"]], {}, true);
   }
   const g = GUESS.find(([, re]) => re.test(norm(text)));
   if (g) { await say(MONIE_SAYS.guess(TOPIC_NICE[g[0]])); return chips([["yes please", "__topic:" + g[0]], ["something else", "__menu"]], {}, true); }
-  await say(MONIE_SAYS.menu); chips(topicChips(), {}, true);
+  offerSend(text, "no data");
 }
+function offerSend(q, why, human){
+  CH.pendingSend = { q, why };
+  say(human ? MONIE_SAYS.humanAsk : MONIE_SAYS.sendAsk); chips(MONIE_SAYS.sendChips, {}, true);
+}
+function afterSend(sentIt){
+  if (CH.done || !CH.flow.length) { say(sentIt ? MONIE_SAYS.sent : MONIE_SAYS.notSent); return chips(topicChips(), {}, true); }
+  say(sentIt ? MONIE_SAYS.sentFlow : MONIE_SAYS.notSentFlow); STEPS[stepName()].ask(stepName() === "reason" ? (CH.started ? "start" : "again") : undefined);
+}
+// 3. a short list matched as whole words, so places like Essex or Middlesex never trip it
+const ABUSE = /\b(f+u+c*k+\s*(you|u|off|urself|yourself)|suck\s+my|blow\s*jobs?|hand\s*jobs?|nudes?|send\s+pics|dick|cock|pussy|cunt|tits|boobs|horny|have\s+sex|sex\s+with\s+(you|me)|bitch(es)?|whores?|sluts?|n[i1]gg(a|er|ah|as|ers)|f[a@]gg?(ot|ots)?|retard(ed|s)?|trann(y|ies)|kikes?|spics?|chinks?|wetbacks?|dykes?)\b/i;
+const HUMAN = /\b(real person|a human|talk to (a |an )?(human|person|someone|somebody|heatherlee|the owner)|speak (to|with) (a |an )?(human|person|someone)|contact (you|the owner|heatherlee|someone)|customer service|are you (a )?(real|human|bot))\b/i;
 const looksLikeQuestion = t => /\?\s*$|^(which|where|what|who|how|best|top|most|any|is|are|can|do)\b/i.test(t.trim());
 function logQuestion(text){
+  if (CH && CH.noLog) return;
+  text = scrub(text);
   try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ type: "question", map: MODE, topic: "Monie chat", place: "Monie chat", placeType: "chat", state: "", text: text.slice(0, 1000), source: SITE_SOURCE }) }).catch(() => {}); } catch (e) {}
 }
@@ -5198,7 +5323,7 @@ function logQuestion(text){
 function startChat(opts = {}){
   gen++; log.innerHTML = ""; clearChips(); queue = Promise.resolve(); lastFlowChips = null;
   const reason = opts.reason || modeReason(), prev = getRes(otherReason(reason));
-  CH = { A: blank(), flow: FULL_CHAT, i: 0, pick: [], both: false, ...newLog() };
+  CH = { A: blank(), flow: FULL_CHAT, i: 0, pick: [], both: false, ...newLog(), noLog: optedOut() };
   if (opts.reason || (prev && !getRes(reason))) {
     const p = prev || {};
     CH.flow = p.reason ? SHORT_CHAT : FULL_CHAT.slice(1);
@@ -5210,18 +5335,50 @@ function startChat(opts = {}){
 function greetBack(){
   gen++; log.innerHTML = ""; clearChips(); queue = Promise.resolve();
   const r = getRes(modeReason()), other = otherReason(r.reason), both = !!getRes(other);
-  CH = { A: Object.assign(blank(), r), flow: [], i: 0, pick: [], done: true, ...newLog() };
+  CH = { A: Object.assign(blank(), r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut() };
   say(MONIE_SAYS.hiAgain(r.reason, both)).then(() => chips(both ? MONIE_SAYS.afterBoth : MONIE_SAYS.afterChips(other)));
 }
 function answer(text, val, shown){ if (!CH) return; const c = CH; queue = queue.then(() => { if (CH === c) answerNow(text, val, shown); }); }
 function answerNow(text, val, shown){
+  // 1. send to owner
+  if (val === "__send" || val === "__nosend") {
+    addMsg("u", esc(shown)); clearChips(); const ps = CH.pendingSend; CH.pendingSend = null;
+    if (val === "__send" && ps) sendToOwner(ps.q, ps.why);
+    afterSend(val === "__send" && !!ps); return logAfterNow();
+  }
+  if (val === "__start") { addMsg("u", esc(shown)); clearChips(); CH.started = true; STEPS.reason.ask("start"); return logAfterNow(); }
+  if (val === "__ownerq") { addMsg("u", esc(shown)); clearChips(); CH.awaitOwner = true; say(MONIE_SAYS.ownerWhat); return logAfterNow(); }
+  if (CH.awaitOwner && !val && text) { CH.awaitOwner = false; addMsg("u", esc(text)); clearChips(); sendToOwner(text, "stuck"); afterSend(true); return logAfterNow(); }
+  // 2. opt-out answers
+  if (val === "__logyes" || val === "__logno") {
+    clearChips();
+    if (val === "__logyes") { CH.log = []; CH.said = 0; CH.id = newLog().id; CH.noLog = false; addMsg("u", esc(shown)); say(MONIE_SAYS.optYes); }
+    else { addMsg("u", esc(shown)); CH.noLog = true; try { sessionStorage.setItem("mmChatOptOut", "1"); } catch (e) {} say(MONIE_SAYS.optNo); }
+    queue = queue.then(() => restoreFlowChips()); return logAfterNow();
+  }
+  // 8. ratings: an optional "what was off?"
+  if (val === "__whyskip") { addMsg("u", esc(shown)); clearChips(); CH.awaitWhy = null; say(MONIE_SAYS.rateMore); chips(anythingElse(), {}, true); return logAfterNow(); }
+  if (CH.awaitWhy && !val && text) {
+    const k = CH.awaitWhy; CH.awaitWhy = null; addMsg("u", esc(text)); clearChips();
+    if (!CH.noLog && scriptV3) post({ type: "rating", chatId: CH.id, map: MODE, topic: k, rating: "comment", comment: scrub(text).slice(0, 1000) });
+    say(MONIE_SAYS.rateGot); chips(anythingElse(), {}, true); return logAfterNow();
+  }
+  // 3. abusive or explicit: one calm line, and the words aren't saved (hard moments are checked first)
+  if (!val && text && ABUSE.test(text) && !careFor(text)) {
+    addMsg("u", esc(text), { redact: true }); clearChips(); CH.abuse = (CH.abuse || 0) + 1;
+    if (CH.abuse >= 3) { say(MONIE_SAYS.boundaryEnd); chips([["explore the map", "__map"]], {}, true); }
+    else { say(MONIE_SAYS.boundary); queue = queue.then(() => CH.done ? chips(topicChips(), {}, true) : restoreFlowChips()); }
+    return logAfterNow();
+  }
+  // 1. asking for a person
+  if (!val && text && HUMAN.test(text) && !careFor(text)) { addMsg("u", esc(text)); clearChips(); offerSend(text, "asked for a person", true); return logAfterNow(); }
   // quick-answer buttons (industry or sign for a quick answer)
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
   if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
   if (val === "__menu") { addMsg("u", esc(shown)); clearChips(); say("here’s what i can answer right now:"); chips(topicChips(), {}, true); return logAfterNow(); }
   if (val === "__map") { addMsg("u", esc(shown)); logChat(); close(); holdHovers(); return; }
-  if (val === "__resume") { addMsg("u", esc(shown)); clearChips(); STEPS[stepName()].ask(stepName() === "reason"); return logAfterNow(); }
+  if (val === "__resume") { addMsg("u", esc(shown)); clearChips(); STEPS[stepName()].ask(stepName() === "reason" ? (CH.started ? "start" : "again") : undefined); return logAfterNow(); }
   if (val === "__quiz") { addMsg("u", esc(shown)); logChat(); close(); openQuiz(); return; }
   if (val === "__browse") { addMsg("u", esc(shown)); clearChips(); say(MONIE_SAYS.browse).then(() => { chips(MONIE_SAYS.reasonChips.slice(0, 3)); return wait(900); }).then(() => { if (!panel.hidden) { close(); holdHovers(); } }); return logAfterNow(); }
   if (val === "__edit") { addMsg("u", esc(shown)); clearChips(); return editMenu(); }
@@ -5241,6 +5398,11 @@ function answerNow(text, val, shown){
   // "back", "undo", "change my answer" while answering
   if (val === "__back" || (!val && /^(go |take me )?back\b|^undo\b|^oops\b|change my (last )?answer|^wait,? (go )?back/.test(norm(text || "")))) { addMsg("u", esc(shown || text)); clearChips(); return goBack(); }
   const sn = stepName(), st = STEPS[sn];
+  // a place named mid-chat that isn't an answer: say what she knows about it, then offer to carry on
+  if (!val && text && !["places", "home", "comment"].includes(sn) && !parsesFor(sn, text)) {
+    const pl = parsePlaces(text);
+    if (pl.length) { addMsg("u", esc(text)); clearChips(); aboutPlace(pl[0]); return logAfterNow(); }
+  }
   // an off-topic question in the middle: pass it on, then ask the question again (places and home take names, so they parse first)
   if (!val && text && /\?\s*$/.test(text) && !parsesFor(sn, text)) {
     addMsg("u", esc(text)); clearChips(); logQuestion(text); say(MONIE_SAYS.midFlowQ); st.ask(sn === "reason"); return logAfterNow();
@@ -5249,7 +5411,7 @@ function answerNow(text, val, shown){
   if (!st.take(text, val)) {
     if (!CH.both || st !== STEPS.reason || CH.A.reason) { CH.misses++; CH.stepMiss = (CH.stepMiss || 0) + 1; }
     if (CH.stepMiss >= 3 && st.skippable) { say(MONIE_SAYS.skipIt); return advance(); }
-    if (CH.stepMiss >= 3) { say(MONIE_SAYS.quizInstead); const lf = lastFlowChips || [[], {}]; chips(lf[0].filter(([, v]) => v !== "__back" && v !== "__quiz").concat([["take the quick quiz", "__quiz"]]), { ...lf[1], quiet: (lf[1].quiet || []).concat("__quiz") }); return logAfterNow(); }
+    if (CH.stepMiss >= 3) { say(MONIE_SAYS.quizInstead); const lf = lastFlowChips || [[], {}]; chips(lf[0].filter(([, v]) => v !== "__back" && v !== "__quiz" && v !== "__ownerq").concat([["take the quick quiz", "__quiz"]], MONIE_SAYS.ownerChip), { ...lf[1], quiet: (lf[1].quiet || []).concat("__quiz", "__ownerq") }); return logAfterNow(); }
     if (CH.stepMiss === 2) say(MONIE_SAYS.easier);
     if (!chipsEl.innerHTML) restoreFlowChips();
     return logAfterNow();
@@ -5339,13 +5501,56 @@ function afterAnswer(val, text){
 // ---------- full transcripts → "Chats" tab (one row per conversation, updated after each reply) ----------
 function newLog(){ return { id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), log: [], said: 0, misses: 0 }; }
 function logChat(status){
-  if (!chatLogOn || !CH || !CH.said) return;
+  if (!chatLogOn || !CH || !CH.said || CH.noLog) return;
   const payload = { type: "chat", chatId: CH.id, status: status || (CH.done ? "finished" : "in progress"), map: MODE, reason: CH.A.reason || "",
     messages: CH.said, misses: CH.misses, transcript: CH.log.join("\n"), source: SITE_SOURCE };
   try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {}
 }
 // only log chats once the Sheet's script knows about them (older versions would put them in Responses)
-try { fetch(RESPONSES_URL).then(r => r.text()).then(t => { chatLogOn = /chats version/i.test(t); }).catch(() => {}); } catch (e) {}
+let scriptV3 = false;   // the Sheet's script can email the owner, delete opted-out chats and keep ratings
+try { fetch(RESPONSES_URL).then(r => r.text()).then(t => { chatLogOn = /chats version/i.test(t); scriptV3 = /monie v3/i.test(t); flushPendingError(); }).catch(() => {}); } catch (e) {}
+function post(payload){
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ ...payload, source: SITE_SOURCE }) }).catch(() => {}); } catch (e) {}
+}
+const optedOut = () => { try { return sessionStorage.getItem("mmChatOptOut") === "1"; } catch (e) { return false; } };
+// 1. a question the visitor agreed to send to the site's owner (emailed by the script; the Questions tab before it's updated)
+function sendToOwner(q, why){
+  const text = scrub(q).slice(0, 1000);
+  if (scriptV3) post({ type: "owner-question", map: MODE, why, question: text, chatId: CH && CH.id });
+  else post({ type: "question", map: MODE, topic: "Monie chat: sent to owner", place: "Monie chat", placeType: "chat", state: "", text });
+}
+// 5. what failed when the data wouldn't load: emailed at most once a day per visitor, sent later if they're offline
+function reportFeedError(err){
+  let last = ""; try { last = localStorage.getItem("mmErrSent") || ""; } catch (e) {}
+  const today = new Date().toISOString().slice(0, 10); if (last === today) return;
+  const report = { type: "monie-error", what: (err && err.kind) || "unknown", detail: (err && err.detail) || "", page: location.href.split("?")[0],
+    online: navigator.onLine, browser: navigator.userAgent.slice(0, 160), at: new Date().toISOString() };
+  try { localStorage.setItem("mmErrSent", today); localStorage.setItem("mmPendingErr", JSON.stringify(report)); } catch (e) {}
+  flushPendingError();
+}
+function flushPendingError(){
+  let rep = null; try { rep = JSON.parse(localStorage.getItem("mmPendingErr") || "null"); } catch (e) {}
+  if (!rep || !navigator.onLine || !scriptV3) return;
+  post(rep); try { localStorage.removeItem("mmPendingErr"); } catch (e) {}
+}
+addEventListener("online", flushPendingError);
+$("mcOptOut").addEventListener("click", () => {
+  if (!CH) return; const c = CH;
+  queue = queue.then(() => {
+    if (CH !== c) return;
+    clearChips();
+    if (CH.noLog && (CH.optAsked || optedOut())) { say(MONIE_SAYS.optAlready); queue = queue.then(() => restoreFlowChips()); return; }
+    if (scriptV3 && CH.said) post({ type: "chat", chatId: CH.id, remove: true });   // drop what's been saved so far
+    CH.noLog = true;
+    let asked = false; try { asked = sessionStorage.getItem("mmOptAsked") === "1"; sessionStorage.setItem("mmOptAsked", "1"); } catch (e) {}
+    if (CH.optAsked || asked) {   // asked once already this visit: don't ask again
+      try { sessionStorage.setItem("mmChatOptOut", "1"); } catch (e) {}
+      say([MONIE_SAYS.optOut1, MONIE_SAYS.optNo[1]]); queue = queue.then(() => restoreFlowChips()); return;
+    }
+    CH.optAsked = true; say([MONIE_SAYS.optOut1, MONIE_SAYS.optOut2]); chips(MONIE_SAYS.optChips, {}, true);
+  });
+});
 window.addEventListener("pagehide", () => { if (CH && CH.said && !CH.done) logChat("left"); });
 
 // ---------- open / close / input ----------
@@ -5376,7 +5581,7 @@ $("mcClose").addEventListener("click", () => { close(); fab.focus(); });
 panel.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); close(); fab.focus(); } });
 chipsEl.addEventListener("click", e => {
   const b = e.target.closest(".mc-chip"); if (!b) return;
-  const val = b.dataset.val, label = b.querySelector(":scope > span:last-child").textContent;
+  const sp = b.querySelector(":scope > span:last-child"), val = b.dataset.val, label = sp.dataset.label || sp.textContent;
   if (b.hasAttribute("aria-pressed")) {   // industries: tap to toggle, then "done"
     const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
     CH.pick = on ? CH.pick.concat(val) : CH.pick.filter(x => x !== val);
