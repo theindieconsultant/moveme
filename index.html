@@ -1806,7 +1806,6 @@
       <button class="btn btn-ghost" type="button" id="qzBack">← Back</button>
       <button class="btn btn-primary" type="button" id="qzNext" aria-disabled="true">Next <span class="arr" aria-hidden="true">→</span></button>
     </div>
-    <button class="qz-skip" type="button" id="qzSkip" hidden>skip for now</button>
   </div>
 </div>
 
@@ -3153,7 +3152,6 @@ function show(s, dir = 1){
   screens.forEach(sc => { const on = +sc.dataset.step === s; sc.hidden = !on; sc.classList.toggle("back", on && dir < 0); if (on) { sc.style.animation = "none"; void sc.offsetWidth; sc.style.animation = ""; } });
   const q = s > 0;
   document.getElementById("qzNav").hidden = !q || s === 10 || s === 11 || s === 12;
-  document.getElementById("qzSkip").hidden = !q || s === 10 || s === 11 || s === 12;
   document.getElementById("qzDots").parentElement.style.visibility = q && s !== 12 ? "visible" : "hidden";
   const FL = curFlow().filter(x => x !== 10 && x !== 11), pos = FL.indexOf(s === 10 ? 9 : s === 11 ? 7 : s), dots = document.getElementById("qzDots");
   if (dots.children.length !== FL.length) dots.innerHTML = "<i></i>".repeat(FL.length);
@@ -3261,7 +3259,6 @@ function replayMapIntro(){
 document.getElementById("qzStart").addEventListener("click", () => show(1));
 document.getElementById("qzExplore").addEventListener("click", () => closeQuiz());
 document.getElementById("qzClose").addEventListener("click", () => closeQuiz());
-document.getElementById("qzSkip").addEventListener("click", () => closeQuiz());
 backBtn.addEventListener("click", () => { const FL = curFlow(); let i = Math.max(0, FL.indexOf(step) - 1); while (i > 0 && (FL[i] === 10 || FL[i] === 11)) i--; show(FL[i], -1); });
 nextBtn.addEventListener("click", () => {
   if (!valid(step)) { nextBtn.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 260 }); return; }
