@@ -435,14 +435,14 @@
       "divorceRate": 2.4
      },
      {
-      "state": "Arizona",
-      "marriageRate": 5.8,
-      "divorceRate": 2.1
-     },
-     {
       "state": "Georgia",
       "marriageRate": 5.8,
       "divorceRate": 2.2
+     },
+     {
+      "state": "Arizona",
+      "marriageRate": 5.8,
+      "divorceRate": 2.1
      },
      {
       "state": "Texas",
@@ -732,7 +732,7 @@
    "asOf": "2025",
    "live": {
     "label": "Job postings vs. Feb 1, 2020 (100 = pre-pandemic level)",
-    "asOf": "2026-11-13",
+    "asOf": "2026-12-04",
     "source": [
      "Indeed Hiring Lab Job Postings Index",
      "https://github.com/hiring-lab/job_postings_tracker"
@@ -742,312 +742,312 @@
      {
       "state": "Alaska",
       "code": "AK",
-      "index": 159.0,
-      "vsYearAgo": 6.3
+      "index": 160.1,
+      "vsYearAgo": 7.1
      },
      {
       "state": "South Dakota",
       "code": "SD",
-      "index": 147.7,
-      "vsYearAgo": 12.2
+      "index": 146.8,
+      "vsYearAgo": 10.0
      },
      {
       "state": "West Virginia",
       "code": "WV",
-      "index": 137.8,
-      "vsYearAgo": 2.4
+      "index": 138.5,
+      "vsYearAgo": 1.4
      },
      {
       "state": "Alabama",
       "code": "AL",
-      "index": 137.7,
-      "vsYearAgo": 13.1
-     },
-     {
-      "state": "North Dakota",
-      "code": "ND",
-      "index": 134.8,
-      "vsYearAgo": 3.9
+      "index": 138.2,
+      "vsYearAgo": 12.7
      },
      {
       "state": "Idaho",
       "code": "ID",
-      "index": 133.0,
-      "vsYearAgo": 13.1
+      "index": 135.0,
+      "vsYearAgo": 12.2
+     },
+     {
+      "state": "North Dakota",
+      "code": "ND",
+      "index": 132.5,
+      "vsYearAgo": 0.5
      },
      {
       "state": "Mississippi",
       "code": "MS",
-      "index": 129.0,
-      "vsYearAgo": 8.3
-     },
-     {
-      "state": "Montana",
-      "code": "MT",
-      "index": 128.6,
-      "vsYearAgo": -2.4
+      "index": 129.4,
+      "vsYearAgo": 7.0
      },
      {
       "state": "South Carolina",
       "code": "SC",
-      "index": 126.9,
-      "vsYearAgo": 1.2
+      "index": 129.3,
+      "vsYearAgo": 2.0
      },
      {
-      "state": "Wyoming",
-      "code": "WY",
-      "index": 126.8,
-      "vsYearAgo": 6.7
+      "state": "Montana",
+      "code": "MT",
+      "index": 129.2,
+      "vsYearAgo": -3.0
      },
      {
       "state": "Nebraska",
       "code": "NE",
-      "index": 124.7,
-      "vsYearAgo": 14.6
+      "index": 127.0,
+      "vsYearAgo": 14.2
      },
      {
-      "state": "Nevada",
-      "code": "NV",
-      "index": 121.7,
-      "vsYearAgo": 8.6
+      "state": "Wyoming",
+      "code": "WY",
+      "index": 126.9,
+      "vsYearAgo": 6.7
      },
      {
       "state": "Louisiana",
       "code": "LA",
-      "index": 121.6,
-      "vsYearAgo": 7.1
+      "index": 122.7,
+      "vsYearAgo": 6.7
      },
      {
       "state": "Texas",
       "code": "TX",
-      "index": 121.5,
-      "vsYearAgo": 10.5
+      "index": 122.2,
+      "vsYearAgo": 10.3
+     },
+     {
+      "state": "Nevada",
+      "code": "NV",
+      "index": 121.9,
+      "vsYearAgo": 8.0
      },
      {
       "state": "Georgia",
       "code": "GA",
-      "index": 121.1,
+      "index": 121.8,
       "vsYearAgo": 5.6
-     },
-     {
-      "state": "Iowa",
-      "code": "IA",
-      "index": 120.7,
-      "vsYearAgo": 13.3
-     },
-     {
-      "state": "Kansas",
-      "code": "KS",
-      "index": 120.0,
-      "vsYearAgo": 9.7
      },
      {
       "state": "Maine",
       "code": "ME",
-      "index": 119.3,
-      "vsYearAgo": 0.9
+      "index": 121.3,
+      "vsYearAgo": 1.0
      },
      {
-      "state": "Oklahoma",
-      "code": "OK",
-      "index": 118.5,
-      "vsYearAgo": 8.2
+      "state": "Iowa",
+      "code": "IA",
+      "index": 121.1,
+      "vsYearAgo": 11.9
      },
      {
       "state": "Tennessee",
       "code": "TN",
-      "index": 118.3,
-      "vsYearAgo": 5.4
+      "index": 120.9,
+      "vsYearAgo": 6.9
+     },
+     {
+      "state": "Oklahoma",
+      "code": "OK",
+      "index": 119.9,
+      "vsYearAgo": 8.4
+     },
+     {
+      "state": "Kansas",
+      "code": "KS",
+      "index": 119.1,
+      "vsYearAgo": 8.5
      },
      {
       "state": "Arkansas",
       "code": "AR",
-      "index": 117.7,
-      "vsYearAgo": 0.9
-     },
-     {
-      "state": "Arizona",
-      "code": "AZ",
-      "index": 114.8,
-      "vsYearAgo": 7.5
+      "index": 118.8,
+      "vsYearAgo": 0.6
      },
      {
       "state": "New Hampshire",
       "code": "NH",
-      "index": 114.0,
-      "vsYearAgo": 3.7
-     },
-     {
-      "state": "North Carolina",
-      "code": "NC",
-      "index": 113.7,
-      "vsYearAgo": 2.9
+      "index": 116.8,
+      "vsYearAgo": 5.7
      },
      {
       "state": "New Mexico",
       "code": "NM",
-      "index": 113.5,
-      "vsYearAgo": -2.5
+      "index": 115.8,
+      "vsYearAgo": -1.9
+     },
+     {
+      "state": "Arizona",
+      "code": "AZ",
+      "index": 115.1,
+      "vsYearAgo": 6.3
      },
      {
       "state": "Connecticut",
       "code": "CT",
-      "index": 112.8,
-      "vsYearAgo": 3.1
+      "index": 114.0,
+      "vsYearAgo": 2.5
      },
      {
-      "state": "Rhode Island",
-      "code": "RI",
-      "index": 111.0,
-      "vsYearAgo": -0.8
-     },
-     {
-      "state": "Ohio",
-      "code": "OH",
-      "index": 111.0,
-      "vsYearAgo": 7.0
+      "state": "North Carolina",
+      "code": "NC",
+      "index": 113.9,
+      "vsYearAgo": 2.5
      },
      {
       "state": "Wisconsin",
       "code": "WI",
-      "index": 110.7,
-      "vsYearAgo": 7.9
+      "index": 111.7,
+      "vsYearAgo": 7.8
      },
      {
-      "state": "Missouri",
-      "code": "MO",
-      "index": 110.2,
-      "vsYearAgo": 3.3
-     },
-     {
-      "state": "Florida",
-      "code": "FL",
-      "index": 109.7,
-      "vsYearAgo": 3.1
+      "state": "Ohio",
+      "code": "OH",
+      "index": 111.6,
+      "vsYearAgo": 7.7
      },
      {
       "state": "Hawaii",
       "code": "HI",
+      "index": 110.2,
+      "vsYearAgo": -7.0
+     },
+     {
+      "state": "Florida",
+      "code": "FL",
+      "index": 110.1,
+      "vsYearAgo": 2.4
+     },
+     {
+      "state": "Rhode Island",
+      "code": "RI",
+      "index": 110.0,
+      "vsYearAgo": -5.1
+     },
+     {
+      "state": "Missouri",
+      "code": "MO",
       "index": 109.6,
-      "vsYearAgo": -7.5
+      "vsYearAgo": 1.3
      },
      {
       "state": "Delaware",
       "code": "DE",
-      "index": 107.3,
-      "vsYearAgo": 5.4
-     },
-     {
-      "state": "Utah",
-      "code": "UT",
-      "index": 106.0,
-      "vsYearAgo": 10.7
+      "index": 108.6,
+      "vsYearAgo": 5.1
      },
      {
       "state": "Vermont",
       "code": "VT",
-      "index": 105.9,
-      "vsYearAgo": -4.1
+      "index": 107.5,
+      "vsYearAgo": -5.5
      },
      {
       "state": "Michigan",
       "code": "MI",
-      "index": 105.8,
-      "vsYearAgo": 3.2
+      "index": 106.8,
+      "vsYearAgo": 3.5
      },
      {
-      "state": "Virginia",
-      "code": "VA",
-      "index": 104.9,
-      "vsYearAgo": 7.9
+      "state": "Utah",
+      "code": "UT",
+      "index": 106.8,
+      "vsYearAgo": 8.1
      },
      {
       "state": "Kentucky",
       "code": "KY",
-      "index": 103.8,
-      "vsYearAgo": 3.4
+      "index": 106.6,
+      "vsYearAgo": 4.1
+     },
+     {
+      "state": "Virginia",
+      "code": "VA",
+      "index": 105.7,
+      "vsYearAgo": 8.0
      },
      {
       "state": "Pennsylvania",
       "code": "PA",
-      "index": 100.3,
-      "vsYearAgo": 2.1
+      "index": 101.1,
+      "vsYearAgo": 3.0
      },
      {
       "state": "Indiana",
       "code": "IN",
-      "index": 98.2,
+      "index": 98.9,
       "vsYearAgo": 4.4
      },
      {
       "state": "New Jersey",
       "code": "NJ",
-      "index": 93.9,
-      "vsYearAgo": -2.2
-     },
-     {
-      "state": "Minnesota",
-      "code": "MN",
-      "index": 93.5,
-      "vsYearAgo": 7.9
+      "index": 94.9,
+      "vsYearAgo": -2.7
      },
      {
       "state": "New York",
       "code": "NY",
-      "index": 92.7,
-      "vsYearAgo": 2.2
+      "index": 94.8,
+      "vsYearAgo": 3.1
+     },
+     {
+      "state": "Minnesota",
+      "code": "MN",
+      "index": 93.8,
+      "vsYearAgo": 7.2
      },
      {
       "state": "Oregon",
       "code": "OR",
-      "index": 92.3,
-      "vsYearAgo": 2.1
-     },
-     {
-      "state": "Colorado",
-      "code": "CO",
-      "index": 92.2,
-      "vsYearAgo": 6.6
+      "index": 93.7,
+      "vsYearAgo": 2.4
      },
      {
       "state": "Illinois",
       "code": "IL",
-      "index": 92.2,
-      "vsYearAgo": 4.4
+      "index": 93.5,
+      "vsYearAgo": 5.0
      },
      {
-      "state": "Massachusetts",
-      "code": "MA",
-      "index": 90.6,
-      "vsYearAgo": 5.7
+      "state": "Colorado",
+      "code": "CO",
+      "index": 93.3,
+      "vsYearAgo": 5.8
      },
      {
       "state": "Maryland",
       "code": "MD",
-      "index": 90.5,
-      "vsYearAgo": 5.2
+      "index": 92.8,
+      "vsYearAgo": 7.7
+     },
+     {
+      "state": "Massachusetts",
+      "code": "MA",
+      "index": 90.8,
+      "vsYearAgo": 4.9
      },
      {
       "state": "California",
       "code": "CA",
-      "index": 88.3,
-      "vsYearAgo": 5.1
+      "index": 88.9,
+      "vsYearAgo": 4.5
      },
      {
       "state": "Washington",
       "code": "WA",
-      "index": 77.8,
-      "vsYearAgo": 3.4
+      "index": 79.2,
+      "vsYearAgo": 4.2
      },
      {
       "state": "District of Columbia",
       "code": "DC",
-      "index": 73.2,
-      "vsYearAgo": 9.1
+      "index": 72.9,
+      "vsYearAgo": 7.2
      }
     ]
    },
-   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (159.0), South Dakota (147.7) and West Virginia (137.8), where 100 = Feb 2020. They're weakest in California (88.3), Washington (77.8) and District of Columbia (73.2). (Indeed Hiring Lab, week of 2026-11-13.)"
+   "saysNow": "Right now job postings are furthest above their pre-pandemic level in Alaska (160.1), South Dakota (146.8) and West Virginia (138.5), where 100 = Feb 2020. They're weakest in California (88.9), Washington (79.2) and District of Columbia (72.9). (Indeed Hiring Lab, week of 2026-12-04.)"
   },
   "fortune500": {
    "question": "Which cities have the most Fortune 500 companies?",
@@ -1174,323 +1174,323 @@
    "asOf": "Apr 2026",
    "live": {
     "label": "New business applications, seasonally adjusted (EIN filings)",
-    "asOf": "2026-10",
-    "us": 501609,
-    "usVsYearAgoPct": -1.0,
+    "asOf": "2026-11",
+    "us": 513508,
+    "usVsYearAgoPct": -6.2,
     "source": [
      "U.S. Census Bureau, Business Formation Statistics",
      "https://www.census.gov/econ/bfs/current/index.html"
     ],
     "statesByGrowth": [
      {
-      "state": "Alaska",
-      "code": "AK",
-      "applications": 1074,
-      "vsYearAgoPct": 28.2
-     },
-     {
-      "state": "New Hampshire",
-      "code": "NH",
-      "applications": 1835,
-      "vsYearAgoPct": 27.2
-     },
-     {
-      "state": "South Dakota",
-      "code": "SD",
-      "applications": 1249,
-      "vsYearAgoPct": 26.3
-     },
-     {
-      "state": "North Dakota",
-      "code": "ND",
-      "applications": 916,
-      "vsYearAgoPct": 25.0
-     },
-     {
-      "state": "Montana",
-      "code": "MT",
-      "applications": 3174,
-      "vsYearAgoPct": 24.8
-     },
-     {
-      "state": "Idaho",
-      "code": "ID",
-      "applications": 3415,
-      "vsYearAgoPct": 18.3
-     },
-     {
-      "state": "New Mexico",
-      "code": "NM",
-      "applications": 3913,
-      "vsYearAgoPct": 18.2
-     },
-     {
-      "state": "Oregon",
-      "code": "OR",
-      "applications": 5686,
-      "vsYearAgoPct": 18.2
-     },
-     {
-      "state": "New Jersey",
-      "code": "NJ",
-      "applications": 15819,
-      "vsYearAgoPct": 16.4
-     },
-     {
-      "state": "Utah",
-      "code": "UT",
-      "applications": 7703,
-      "vsYearAgoPct": 16.3
-     },
-     {
-      "state": "West Virginia",
-      "code": "WV",
-      "applications": 1631,
-      "vsYearAgoPct": 14.6
-     },
-     {
-      "state": "Missouri",
-      "code": "MO",
-      "applications": 11854,
-      "vsYearAgoPct": 14.1
-     },
-     {
-      "state": "Arizona",
-      "code": "AZ",
-      "applications": 12935,
-      "vsYearAgoPct": 10.5
-     },
-     {
-      "state": "Colorado",
-      "code": "CO",
-      "applications": 13327,
-      "vsYearAgoPct": 9.7
-     },
-     {
-      "state": "Massachusetts",
-      "code": "MA",
-      "applications": 7343,
-      "vsYearAgoPct": 9.5
-     },
-     {
-      "state": "New York",
-      "code": "NY",
-      "applications": 27656,
-      "vsYearAgoPct": 9.5
-     },
-     {
-      "state": "Wyoming",
-      "code": "WY",
-      "applications": 7630,
-      "vsYearAgoPct": 9.3
-     },
-     {
-      "state": "Maine",
-      "code": "ME",
-      "applications": 1261,
-      "vsYearAgoPct": 8.0
-     },
-     {
-      "state": "Rhode Island",
-      "code": "RI",
-      "applications": 1121,
-      "vsYearAgoPct": 7.6
-     },
-     {
-      "state": "Washington",
-      "code": "WA",
-      "applications": 10103,
-      "vsYearAgoPct": 7.3
-     },
-     {
-      "state": "Arkansas",
-      "code": "AR",
-      "applications": 3777,
-      "vsYearAgoPct": 7.2
-     },
-     {
-      "state": "Iowa",
-      "code": "IA",
-      "applications": 3163,
-      "vsYearAgoPct": 6.1
-     },
-     {
-      "state": "Connecticut",
-      "code": "CT",
-      "applications": 4709,
-      "vsYearAgoPct": 4.8
+      "state": "Mississippi",
+      "code": "MS",
+      "applications": 7757,
+      "vsYearAgoPct": 42.0
      },
      {
       "state": "Kentucky",
       "code": "KY",
-      "applications": 6604,
-      "vsYearAgoPct": 4.4
-     },
-     {
-      "state": "Maryland",
-      "code": "MD",
-      "applications": 8909,
-      "vsYearAgoPct": 4.0
-     },
-     {
-      "state": "California",
-      "code": "CA",
-      "applications": 51285,
-      "vsYearAgoPct": 3.8
-     },
-     {
-      "state": "North Carolina",
-      "code": "NC",
-      "applications": 16220,
-      "vsYearAgoPct": 3.8
+      "applications": 9369,
+      "vsYearAgoPct": 24.1
      },
      {
       "state": "Vermont",
       "code": "VT",
-      "applications": 750,
-      "vsYearAgoPct": 3.2
+      "applications": 767,
+      "vsYearAgoPct": 19.8
+     },
+     {
+      "state": "West Virginia",
+      "code": "WV",
+      "applications": 1784,
+      "vsYearAgoPct": 19.3
+     },
+     {
+      "state": "Idaho",
+      "code": "ID",
+      "applications": 3429,
+      "vsYearAgoPct": 16.6
+     },
+     {
+      "state": "North Dakota",
+      "code": "ND",
+      "applications": 873,
+      "vsYearAgoPct": 13.7
+     },
+     {
+      "state": "Oregon",
+      "code": "OR",
+      "applications": 5739,
+      "vsYearAgoPct": 13.6
+     },
+     {
+      "state": "South Dakota",
+      "code": "SD",
+      "applications": 1239,
+      "vsYearAgoPct": 13.0
+     },
+     {
+      "state": "Utah",
+      "code": "UT",
+      "applications": 7919,
+      "vsYearAgoPct": 12.2
+     },
+     {
+      "state": "Rhode Island",
+      "code": "RI",
+      "applications": 1144,
+      "vsYearAgoPct": 11.9
+     },
+     {
+      "state": "Colorado",
+      "code": "CO",
+      "applications": 13800,
+      "vsYearAgoPct": 9.8
+     },
+     {
+      "state": "Maine",
+      "code": "ME",
+      "applications": 1380,
+      "vsYearAgoPct": 8.7
+     },
+     {
+      "state": "Iowa",
+      "code": "IA",
+      "applications": 3276,
+      "vsYearAgoPct": 8.1
+     },
+     {
+      "state": "New Jersey",
+      "code": "NJ",
+      "applications": 15433,
+      "vsYearAgoPct": 7.2
+     },
+     {
+      "state": "Massachusetts",
+      "code": "MA",
+      "applications": 7451,
+      "vsYearAgoPct": 7.1
+     },
+     {
+      "state": "Connecticut",
+      "code": "CT",
+      "applications": 4808,
+      "vsYearAgoPct": 6.3
+     },
+     {
+      "state": "Oklahoma",
+      "code": "OK",
+      "applications": 5299,
+      "vsYearAgoPct": 4.5
      },
      {
       "state": "Florida",
       "code": "FL",
-      "applications": 58917,
-      "vsYearAgoPct": 1.8
+      "applications": 60948,
+      "vsYearAgoPct": 4.4
      },
      {
-      "state": "Virginia",
-      "code": "VA",
-      "applications": 12652,
+      "state": "New York",
+      "code": "NY",
+      "applications": 26831,
+      "vsYearAgoPct": 2.2
+     },
+     {
+      "state": "Montana",
+      "code": "MT",
+      "applications": 2878,
+      "vsYearAgoPct": 1.7
+     },
+     {
+      "state": "New Hampshire",
+      "code": "NH",
+      "applications": 1784,
       "vsYearAgoPct": 1.4
      },
      {
       "state": "South Carolina",
       "code": "SC",
-      "applications": 8350,
-      "vsYearAgoPct": 0.8
-     },
-     {
-      "state": "Nevada",
-      "code": "NV",
-      "applications": 5489,
-      "vsYearAgoPct": 0.4
-     },
-     {
-      "state": "Indiana",
-      "code": "IN",
-      "applications": 7815,
-      "vsYearAgoPct": 0.3
-     },
-     {
-      "state": "Minnesota",
-      "code": "MN",
-      "applications": 6215,
-      "vsYearAgoPct": -0.5
+      "applications": 8492,
+      "vsYearAgoPct": 1.3
      },
      {
       "state": "District of Columbia",
       "code": "DC",
-      "applications": 1149,
-      "vsYearAgoPct": -2.0
-     },
-     {
-      "state": "Pennsylvania",
-      "code": "PA",
-      "applications": 13973,
-      "vsYearAgoPct": -2.0
-     },
-     {
-      "state": "Georgia",
-      "code": "GA",
-      "applications": 21619,
-      "vsYearAgoPct": -3.4
-     },
-     {
-      "state": "Nebraska",
-      "code": "NE",
-      "applications": 1950,
-      "vsYearAgoPct": -3.5
-     },
-     {
-      "state": "Delaware",
-      "code": "DE",
-      "applications": 4979,
-      "vsYearAgoPct": -4.2
-     },
-     {
-      "state": "Oklahoma",
-      "code": "OK",
-      "applications": 4897,
-      "vsYearAgoPct": -4.8
+      "applications": 1263,
+      "vsYearAgoPct": -1.7
      },
      {
       "state": "Hawaii",
       "code": "HI",
-      "applications": 1434,
-      "vsYearAgoPct": -6.1
+      "applications": 1485,
+      "vsYearAgoPct": -2.6
      },
      {
-      "state": "Michigan",
-      "code": "MI",
-      "applications": 13094,
-      "vsYearAgoPct": -8.6
+      "state": "Maryland",
+      "code": "MD",
+      "applications": 8919,
+      "vsYearAgoPct": -2.7
      },
      {
-      "state": "Wisconsin",
-      "code": "WI",
-      "applications": 6141,
-      "vsYearAgoPct": -9.4
+      "state": "Indiana",
+      "code": "IN",
+      "applications": 7794,
+      "vsYearAgoPct": -3.0
      },
      {
-      "state": "Mississippi",
-      "code": "MS",
-      "applications": 4635,
-      "vsYearAgoPct": -9.5
+      "state": "Virginia",
+      "code": "VA",
+      "applications": 12497,
+      "vsYearAgoPct": -3.0
      },
      {
-      "state": "Kansas",
-      "code": "KS",
-      "applications": 3401,
-      "vsYearAgoPct": -10.1
+      "state": "Wyoming",
+      "code": "WY",
+      "applications": 7245,
+      "vsYearAgoPct": -5.6
      },
      {
-      "state": "Tennessee",
-      "code": "TN",
-      "applications": 8171,
-      "vsYearAgoPct": -13.7
+      "state": "California",
+      "code": "CA",
+      "applications": 47007,
+      "vsYearAgoPct": -5.9
      },
      {
-      "state": "Illinois",
-      "code": "IL",
-      "applications": 15742,
-      "vsYearAgoPct": -14.9
+      "state": "Nevada",
+      "code": "NV",
+      "applications": 5245,
+      "vsYearAgoPct": -7.6
      },
      {
-      "state": "Alabama",
-      "code": "AL",
-      "applications": 5784,
-      "vsYearAgoPct": -15.8
+      "state": "Washington",
+      "code": "WA",
+      "applications": 10275,
+      "vsYearAgoPct": -7.8
      },
      {
-      "state": "Ohio",
-      "code": "OH",
-      "applications": 14519,
-      "vsYearAgoPct": -17.8
+      "state": "New Mexico",
+      "code": "NM",
+      "applications": 3681,
+      "vsYearAgoPct": -8.2
      },
      {
-      "state": "Louisiana",
-      "code": "LA",
-      "applications": 6536,
-      "vsYearAgoPct": -17.9
+      "state": "Pennsylvania",
+      "code": "PA",
+      "applications": 14407,
+      "vsYearAgoPct": -8.8
      },
      {
       "state": "Texas",
       "code": "TX",
-      "applications": 39085,
-      "vsYearAgoPct": -22.9
+      "applications": 49159,
+      "vsYearAgoPct": -10.4
+     },
+     {
+      "state": "North Carolina",
+      "code": "NC",
+      "applications": 16145,
+      "vsYearAgoPct": -11.2
+     },
+     {
+      "state": "Minnesota",
+      "code": "MN",
+      "applications": 6075,
+      "vsYearAgoPct": -11.6
+     },
+     {
+      "state": "Georgia",
+      "code": "GA",
+      "applications": 20985,
+      "vsYearAgoPct": -12.2
+     },
+     {
+      "state": "Arizona",
+      "code": "AZ",
+      "applications": 12350,
+      "vsYearAgoPct": -13.1
+     },
+     {
+      "state": "Nebraska",
+      "code": "NE",
+      "applications": 1969,
+      "vsYearAgoPct": -13.6
+     },
+     {
+      "state": "Delaware",
+      "code": "DE",
+      "applications": 4884,
+      "vsYearAgoPct": -13.9
+     },
+     {
+      "state": "Missouri",
+      "code": "MO",
+      "applications": 9375,
+      "vsYearAgoPct": -14.5
+     },
+     {
+      "state": "Kansas",
+      "code": "KS",
+      "applications": 3219,
+      "vsYearAgoPct": -17.5
+     },
+     {
+      "state": "Tennessee",
+      "code": "TN",
+      "applications": 8462,
+      "vsYearAgoPct": -19.3
+     },
+     {
+      "state": "Arkansas",
+      "code": "AR",
+      "applications": 3644,
+      "vsYearAgoPct": -21.1
+     },
+     {
+      "state": "Ohio",
+      "code": "OH",
+      "applications": 14447,
+      "vsYearAgoPct": -21.4
+     },
+     {
+      "state": "Illinois",
+      "code": "IL",
+      "applications": 16364,
+      "vsYearAgoPct": -22.7
+     },
+     {
+      "state": "Michigan",
+      "code": "MI",
+      "applications": 13962,
+      "vsYearAgoPct": -24.9
+     },
+     {
+      "state": "Alaska",
+      "code": "AK",
+      "applications": 1046,
+      "vsYearAgoPct": -25.1
+     },
+     {
+      "state": "Wisconsin",
+      "code": "WI",
+      "applications": 6185,
+      "vsYearAgoPct": -25.2
+     },
+     {
+      "state": "Louisiana",
+      "code": "LA",
+      "applications": 6467,
+      "vsYearAgoPct": -27.6
+     },
+     {
+      "state": "Alabama",
+      "code": "AL",
+      "applications": 6552,
+      "vsYearAgoPct": -29.6
      }
     ]
    },
-   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-10): 501,609 U.S. business applications (-1.0% vs. a year ago). Fastest growth vs. a year ago: Alaska (+28.2%), New Hampshire (+27.2%) and South Dakota (+26.3%) (Census)."
+   "saysNow": "Florida sweeps the top 5 for starting a business (Tampa, Orlando, Jacksonville, Hialeah, St. Petersburg). Americans filed a record 5.7 million business applications in 2025, and Wyoming files the most per person. Latest month (2026-11): 513,508 U.S. business applications (-6.2% vs. a year ago). Fastest growth vs. a year ago: Mississippi (+42.0%), Kentucky (+24.1%) and Vermont (+19.8%) (Census)."
   },
   "horoscope": {
    "question": "What do the stars say about moving there?",
@@ -1520,7 +1520,7 @@
    "topic": "dates",
    "label": "WalletHub: Best Places for Valentine's Day 2026",
    "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Best Places for Valentine’s Day in 2026",
    "modified": "",
    "sig": "20e3a38c41c77e26",
@@ -1532,7 +1532,7 @@
    "topic": "singles",
    "label": "SmartAsset: Where Most People Are Single or Married, 2026",
    "url": "https://smartasset.com/data-studies/single-married-2026",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Where Most People Are Single or Married – 2026 Study",
    "modified": "2026-02-04T16:14:02.000Z",
    "sig": "ed415ee7d881f0f5",
@@ -1544,7 +1544,7 @@
    "topic": "singles",
    "label": "WalletHub: Best & Worst Cities for Singles 2026",
    "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Best &amp; Worst Cities for Singles in 2025",
    "modified": "",
    "sig": "b211e7ac0b611e71",
@@ -1556,7 +1556,7 @@
    "topic": "married",
    "label": "The Knot: average wedding cost",
    "url": "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "This Is the Average Wedding Cost, Backed By Data",
    "modified": "2026-11-04",
    "sig": "6b1aa90b52bc8d71",
@@ -1568,7 +1568,7 @@
    "topic": "married",
    "label": "Self: wedding costs by state",
    "url": "https://www.self.inc/info/average-wedding-costs/",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Average Cost of Weddings: How Couples Pay For It | Self Financial",
    "modified": "2026-10-23",
    "sig": "099184297b6ef1f4",
@@ -1580,7 +1580,7 @@
    "topic": "hiring",
    "label": "BLS: job openings rates by state, 2025",
    "url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": null,
    "modified": null,
    "sig": null,
@@ -1592,7 +1592,7 @@
    "topic": "business",
    "label": "WalletHub: Best Large Cities to Start a Business 2026",
    "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Best Large Cities to Start a Business (2026)",
    "modified": "",
    "sig": "a8660423aa10b904",
@@ -1604,7 +1604,7 @@
    "topic": "fortune500",
    "label": "Fortune: Texas leads Fortune 500 HQs, 2026",
    "url": "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Texas is the new capital of the Fortune 500—taking California’s crown | Fortune",
    "modified": "2026-06-03T13:38:53-00:00",
    "sig": "8f2acd4a820032d3",
@@ -1616,14 +1616,14 @@
    "topic": "business",
    "label": "LendingTree: business applications study",
    "url": "https://www.lendingtree.com/business/small/starting-business-study/",
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "title": "Gen Z Fuels Startup Interest | LendingTree",
-   "modified": "2026-05-26T08:56:44Z",
-   "sig": "d8f7e38ad0e0210f",
-   "lastChanged": "2026-12-09",
+   "modified": "2026-05-26T16:27:33Z",
+   "sig": "a7586028d07ffa41",
+   "lastChanged": "2026-12-16",
    "needsReview": true,
    "status": "ok"
   }
  ],
- "generatedAt": "2026-12-09T00:42:47Z"
+ "generatedAt": "2026-12-16T06:59:00Z"
 }
