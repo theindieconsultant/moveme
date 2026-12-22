@@ -117,6 +117,13 @@
   .about .credit a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
   /* ===== Quick quiz (first-time user experience) ===== */
   body.qz-open{overflow:hidden}
+  /* new quiz: quiz.html in a transparent frame over a blurred map */
+  .mq{position:fixed;inset:0;z-index:90;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .mq.show{opacity:1;pointer-events:auto}
+  .mq[hidden]{display:none}
+  .mq-scrim{position:absolute;inset:0;background:linear-gradient(135deg,rgba(47,75,255,.38),rgba(255,138,101,.34));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  [data-theme="dark"] .mq-scrim{background:linear-gradient(135deg,rgba(19,18,29,.62),rgba(47,75,255,.28))}
+  .mq-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
   .qz{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
   .qz[hidden]{display:none}
   .qz-bg{position:absolute;inset:0;
@@ -1092,9 +1099,9 @@
   .you-card .you-front .you-rows{display:flex;flex-direction:column;gap:6px}
   .you-card .you-row{font-size:13.5px;line-height:1.45}
   .you-card .you-sub{font-size:12px}
-  .you-card .you-links,.you-card #resVibe{display:none !important}
+  .you-card #resVibe{display:none !important}
   .you-card .you-links{display:flex;flex-direction:column;gap:3px;margin:2px 0 0;font-size:13px;font-weight:700}
-  .you-card .you-links a{display:block;margin:0;color:var(--text);text-decoration:underline;text-decoration-color:var(--coral,#FF8A65);text-decoration-thickness:2px;text-underline-offset:3px}
+  .you-card .you-links a{display:block;margin:0;width:max-content;color:var(--text);text-decoration:underline;text-decoration-color:var(--coral,#FF8A65);text-decoration-thickness:2px;text-underline-offset:3px}
   .you-card .you-rows > *{order:2} .you-card #resVibe{order:0} .you-card #resJobs{order:1} .you-card #resLove{order:1} .you-card .you-links{order:3} .you-card #ysFlipBack{order:4}
   .you-card .you-li-add,.you-card .you-li-on{position:absolute;top:12px;right:12px}
   .you-card .li-add-txt,.you-card .you-li-on > span:last-child{display:none}
@@ -1213,6 +1220,7 @@
     body.has-card #mapView header h1,body.has-card #mapView header .lede,body.has-card #mapView header .eyebrow,body.has-card #quizResult{display:none !important}
     body.has-card #youCard{width:272px !important;max-width:272px !important;margin:10px auto 0 !important}
     body.has-card .yc-after:not([hidden]){display:block;text-align:center;margin:12px auto 4px;max-width:320px}
+    .yc-after .yc-edit{margin:6px 0 0;font-size:15px}.yc-after .yc-edit a{margin-top:0;padding:8px 6px}
     .yc-after p{margin:0;font-size:15px;line-height:1.45}
     .yc-after a{display:inline-block;margin-top:8px;padding:8px 4px;font:800 14px/1.2 var(--sans);color:var(--text);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
     .map-ctrl button{width:44px;height:44px}
@@ -1615,7 +1623,7 @@
           <p class="you-eyebrow">your move ♥ me</p>
           <p class="you-vibe" id="resVibe"></p>
           <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b> <span class="fun-tag">✨ just for fun</span></span></span></p>
-          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake the quiz</a> <a href="#chat" id="cardConvo">continue the convo</a></p>
+          <p class="you-links" id="youLinks"><a href="#quiz" id="cardEdit">edit answers</a> <a href="#quiz" id="cardRetake">retake the quiz</a> <a href="#chat" id="cardConvo">continue the convo</a></p>
           <p class="you-row" id="resJobs" hidden><span>You work in <b id="resInd"></b></span></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
           <button class="you-li-on" id="youLiOn" type="button" hidden aria-label="LinkedIn connected. Change your LinkedIn link"><span class="li-badge" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>LinkedIn connected</span></button>
@@ -1636,7 +1644,7 @@
         </form>
        </div>
       </aside>
-      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
+      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><p class="yc-edit"><a href="#quiz" id="ycEdit">edit answers</a><span aria-hidden="true"> · </span><a href="#quiz" id="ycRetake">retake the quiz</a></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
       <div class="li-pop" id="liAsk" hidden>
         <div class="li-pop-bg" id="liAskBg"></div>
         <form class="li-pop-card li-ask" role="dialog" aria-modal="true" aria-labelledby="liAskTitle" aria-describedby="liAskText" novalidate>
@@ -1725,6 +1733,7 @@
 </div>
 
 <!-- ===== Quick quiz (first-time user experience) ===== -->
+<div class="mq" id="mq" hidden><div class="mq-scrim" id="mqScrim"></div><iframe class="mq-frame" id="mqFrame" title="Move Me quiz" allowtransparency="true"></iframe></div>
 <div class="qz" id="quiz" hidden>
   <div class="qz-bg" id="qzBg"></div>
   <div class="qz-card" id="qzCard" role="dialog" aria-modal="true" aria-labelledby="qzTitle0">
@@ -3026,7 +3035,8 @@ const PAIRS = {
 const INDUSTRIES = [
   ["Tech & software", "tech"], ["Healthcare", "health"], ["Education", "edu"], ["Finance & business", "money"],
   ["Creative & design", "create"], ["Retail & hospitality", "retail"], ["Trades & construction", "trades"], ["Government & nonprofit", "gov"],
-  ["Marketing & media", "media"], ["Science & research", "sci"], ["Transportation & logistics", "truck"], ["Other", "other"]
+  ["Marketing & media", "media"], ["Science & research", "sci"], ["Transportation & logistics", "truck"],
+  ["Legal & real estate", "brief"], ["Public safety & security", "gov"], ["Manufacturing & repair", "trades"], ["Personal care & fitness", "people"], ["Social & community services", "people"], ["Other", "other"]
 ];
 const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
 
@@ -3398,7 +3408,7 @@ function fillQuiz(r){
   document.getElementById("indOther").value = A.industryOther; document.getElementById("indOtherWrap").hidden = !A.industries.includes("Other");
   ageSel.value = A.age; home.input.value = A.home; renderChips();
 }
-function openQuiz(opts = {}){
+function openQuizLegacy(opts = {}){
   resetQuiz();
   FLOW = FULL_FLOW;
   lastFocusQz = document.activeElement;
@@ -3428,6 +3438,69 @@ function openQuiz(opts = {}){
     show(1);
   } else show(0);
 }
+
+// ===== new quiz: quiz.html pops up over the (blurred) map; answers come back here and use the same saves as before =====
+const mq = document.getElementById("mq"), mqFrame = document.getElementById("mqFrame");
+let mqReady = false, mqQueue = null, mqIsOpen = false, mqReturn = null, mqEditReason = null;
+const mqTheme = () => document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+const mqSend = m => { try { mqFrame.contentWindow.postMessage(m, location.origin); } catch (e) {} };
+const toAns = r => r ? ({ goal: r.reason === "jobs" ? "work" : "love", dist: r.dist, set: r.scene, ind: (r.industries || []).slice(), other: r.industryOther || "", mode: r.mode, sign: r.sign || undefined, animal: r.animal || undefined, home: r.home || "" }) : {};
+function mqPreload(){ if (!mqFrame.getAttribute("src")) mqFrame.setAttribute("src", "quiz.html"); }
+function mqOpen(o){
+  mqPreload();
+  mqReturn = document.activeElement;
+  if (typeof closeSheet === "function") closeSheet();
+  LS.set("mm-quiz-seen", true);
+  mq.hidden = false; document.body.classList.add("qz-open"); mqIsOpen = true;
+  requestAnimationFrame(() => mq.classList.add("show"));
+  const msg = { mm: "open", view: o.view || "quiz", fresh: true, prefill: o.prefill || {}, startAt: o.startAt, theme: mqTheme() };
+  if (mqReady) { mqSend(msg); setTimeout(() => { try { mqFrame.focus(); mqFrame.contentWindow.focus(); } catch (e) {} }, 60); } else mqQueue = msg;
+}
+function mqClose(o = {}){
+  if (!mqIsOpen) return;
+  mqIsOpen = false; mq.classList.remove("show"); document.body.classList.remove("qz-open");
+  setTimeout(() => { if (!mqIsOpen) mq.hidden = true; }, 380);
+  if (o.finish) { replayMapIntro(); scrollToMap(); }
+  const f = mqReturn; if (f && f.focus && document.contains(f)) setTimeout(() => f.focus({ preventScroll: true }), 50);
+}
+function openQuiz(opts = {}){
+  const reason = modeReason(), mine = getRes(reason), other = getRes(otherReason(reason));
+  const base = mine || (other && !opts.full ? Object.assign({}, other, { reason }) : null);
+  mqOpen({ view: "quiz", prefill: base ? toAns(base) : {}, startAt: base ? 0 : -1 });
+}
+function openAnswers(){
+  const reason = modeReason(), r = getRes(reason) || getRes(otherReason(reason));
+  if (!r) return openQuiz();
+  mqEditReason = r.reason === "jobs" ? "jobs" : "love";
+  mqOpen({ view: "answers", prefill: toAns(r) });
+}
+function mqSave(a, isNew){
+  if (!a) return;
+  const reason = a.goal === "work" ? "jobs" : "love", jobs = reason === "jobs";
+  const from = isNew ? reason : (mqEditReason || reason), prev = getRes(from) || getRes(reason) || {};
+  const result = Object.assign({}, prev, { reason, scene: a.set || null, sign: a.sign || null, animal: a.animal || null, industries: a.ind || [], industryOther: a.other || "",
+    home: a.home || "", dist: a.dist || null, mode: a.mode || null, places: prev.places || [], age: prev.age || "", comment: prev.comment || "", at: new Date().toISOString() });
+  if (!isNew && from !== reason) { delRes(from); mqEditReason = reason; }
+  if (result.animal) LS.set("mm-animal", result.animal);
+  setRes(reason, result);
+  if (isNew) sendAnswers(result);
+  showResult(result);
+  if (isNew || modeReason() !== (jobs ? "jobs" : "love")) setMode(jobs ? "career" : "love", { quiet: true });
+}
+addEventListener("message", e => {
+  if (e.origin !== location.origin || e.source !== mqFrame.contentWindow) return;
+  const m = e.data || {};
+  if (m.mm === "ready") { mqReady = true; if (mqQueue) { mqSend(mqQueue); mqQueue = null; setTimeout(() => { try { mqFrame.focus(); mqFrame.contentWindow.focus(); } catch (er) {} }, 60); } }
+  else if (m.mm === "done") mqSave(m.answers, true);
+  else if (m.mm === "update") mqSave(m.answers, false);
+  else if (m.mm === "finish") mqClose({ finish: true });
+  else if (m.mm === "close") mqClose({ finish: !!m.finished });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && mqIsOpen) { e.preventDefault(); mqClose(); } });
+// keep the popup's colors in step with the dark-mode toggle
+new MutationObserver(() => { if (mqReady) mqSend({ mm: "theme", theme: mqTheme() }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+setTimeout(() => { if ("requestIdleCallback" in window) requestIdleCallback(mqPreload, { timeout: 2500 }); else mqPreload(); }, 800);
+function openQuizLegacyPlaceholder(){}
 function closeQuiz(opts = {}){
   if (qz.hidden) return;
   const finish = () => {
@@ -3764,7 +3837,8 @@ function renderCard(){
   const hasL = !!(L && L.sign);
   let hasJ = !!(J && J.reason === "jobs" && (J.industries || []).length), Jx = J;
   if (!hasJ && L && (L.industries || []).length) { hasJ = true; Jx = L; }
-  card.hidden = !(hasL || hasJ);
+  const hasAnimal = !!((L && L.animal) || (J && J.animal));
+  card.hidden = !(hasL || hasJ || hasAnimal);
   document.getElementById("resLove").hidden = !hasL; document.getElementById("resJobs").hidden = !hasJ; document.getElementById("resIcon").hidden = !hasL; document.getElementById("resIndIcon").hidden = !hasJ;
   if (hasL) {
     const pairs = PAIRS[L.sign] || [];
@@ -3840,7 +3914,7 @@ function renderCard(){
 }
 const showResultBase = showResult;
 showResult = r => {
-  const has = !!r && (r.reason === "jobs" || !!r.sign);
+  const has = !!r && (r.reason === "jobs" || !!r.sign || !!r.animal);
   showResultBase(null);
   document.getElementById("ledeText").innerHTML = has ? "Your person, your wedding, your dream job might be 1,000 miles away.<span class=\"lede-br\"> </span>Explore the map for your love &amp; career snapshot."
     : 'Your person, your dream job, your next place of assignment could be anywhere on the map. <a class="quiz" href="#quiz" data-quiz>Find a city</a> that moves you.';
@@ -3999,7 +4073,7 @@ renderLi();
 const liAsk = document.getElementById("liAsk"), liAskIn = document.getElementById("liAskIn"), liAskDone = document.getElementById("liAskDone"), liAskErr = document.getElementById("liAskErr");
 let liAskCtx = null;
 function openLiAsk(ctx){
-  if (!liAskOK() || !liPop.hidden || !document.getElementById("quiz").hidden) { liAskShown = false; return; }
+  if (!liAskOK() || !liPop.hidden || !document.getElementById("quiz").hidden || mqIsOpen) { liAskShown = false; return; }
   const mc = document.getElementById("mcPanel"); if (mc && !mc.hidden) return;   // they reopened the chat: don't interrupt
   liAskCtx = ctx; liPopReturn = document.activeElement;
   liAskIn.value = ""; liAskErr.hidden = true; liAskDone.setAttribute("aria-disabled", "true");
@@ -4031,6 +4105,9 @@ liAsk.querySelector("form").addEventListener("submit", e => {
 
 // phone: retake / continue links live inside the results card
 document.getElementById("cardRetake").addEventListener("click", e => { e.preventDefault(); document.getElementById("retakeLink").click(); });
+document.getElementById("cardEdit").addEventListener("click", e => { e.preventDefault(); openAnswers(); });
+document.getElementById("ycEdit").addEventListener("click", e => { e.preventDefault(); openAnswers(); });
+document.getElementById("ycRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 document.getElementById("cardConvo").addEventListener("click", e => { e.preventDefault(); document.getElementById("convoLink").click(); });
 
 // footer "about" link opens the About page, same as the header link
@@ -4157,7 +4234,7 @@ buildBadges(); resize();
 // at that moment, wait until they're back on the map with nothing open.
 function tryAutoOpen(){
   const mc = document.getElementById("mcPanel");
-  if (!qz.hidden || getRes("love") || getRes("jobs") || (mc && !mc.hidden)) return;   // already chatting with Monie: no welcome pop-up
+  if (!qz.hidden || mqIsOpen || getRes("love") || getRes("jobs") || (mc && !mc.hidden)) return;   // already chatting with Monie: no welcome pop-up
   if (location.hash === "#about" || sheet.classList.contains("open")) { setTimeout(tryAutoOpen, 1500); return; }
   openQuiz();
 }
