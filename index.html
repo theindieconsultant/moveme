@@ -4957,6 +4957,11 @@ ftmSend.addEventListener("click", () => {
     .m-menu button:active,.m-menu button:focus-visible{background:var(--chartreuse);color:#1B1B2F}
     .m-menu button + button{border-top:1px solid var(--hair)}
     /* footer */
+    /* intro eyebrow ("move ♥ me · love map | jobs map") is gone on phones, light and dark */
+    .eyebrow:has(#loveMap),body:not(.has-card) .eyebrow:has(#loveMap){display:none !important}
+    #mapView.page{padding-bottom:0 !important}
+    footer{padding-bottom:calc(34px + env(safe-area-inset-bottom)) !important;margin-bottom:0}
+    .mc-fab{bottom:calc(58px + env(safe-area-inset-bottom)) !important}
     footer .foot-old{display:none}
     footer .foot-est{display:inline;padding-left:16px}
     .ms-maps[hidden]{display:none}
