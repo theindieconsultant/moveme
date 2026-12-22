@@ -1116,6 +1116,23 @@
   .you-card #resVibe{display:none !important}
   .you-chips{display:flex;flex-wrap:wrap;gap:6px 14px}.you-chip{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
   .you-chip-ico{flex:none;width:28px;height:28px;display:block}.you-chip-ico svg{width:28px;height:28px;display:block;--ln:1.7}
+  .cthumb{position:relative;margin-left:auto;background:none;border:0;padding:0;cursor:pointer;line-height:0;align-self:flex-end;transform:rotate(7deg);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+  .cthumb[hidden]{display:none}
+  .cthumb img{width:46px;height:auto;border-radius:6px;border:2px solid #2E2446;box-shadow:2px 3px 0 var(--sticker-shadow,#1B1B2F);display:block;background:#fff}
+  .cthumb:hover,.cthumb:focus-visible{transform:rotate(2deg) scale(1.1)}
+  .cthumb-tip{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;font:800 12px/1 var(--sans);background:var(--ink,#1B1B2F);color:#fff;padding:6px 9px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s}
+  .cthumb:hover .cthumb-tip,.cthumb:focus-visible .cthumb-tip{opacity:1}
+  .you-card .you-front{position:relative}
+  .you-card #cardThumb{position:absolute;right:12px;bottom:12px;margin:0}
+  .you-card .you-links{width:auto !important}
+  .yc-edit{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .cpop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(27,27,47,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .cpop[hidden]{display:none}
+  .cpop-x{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--border,#1B1B2F);background:var(--surface,#FBF8F1);color:var(--text,#1B1B2F);display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--sticker-shadow,#1B1B2F)}
+  .cpop-card{width:min(520px,84vw,calc(86vh * .823));animation:cpopIn .35s cubic-bezier(.3,.8,.3,1)}
+  .cpop-card img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  @keyframes cpopIn{from{opacity:0;transform:scale(.9) rotate(-3deg)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.cpop-card{animation:none}.cthumb{transition:none}}
   .you-card .you-links{display:flex;flex-direction:column;gap:3px;margin:2px 0 0;font-size:13px;font-weight:700}
   .you-card .you-links a{display:block;margin:0;width:max-content;color:var(--text);text-decoration:underline;text-decoration-color:var(--coral,#FF8A65);text-decoration-thickness:2px;text-underline-offset:3px}
   .you-card .you-rows > *{order:2} .you-card #resVibe{order:0} .you-card #resJobs{order:1} .you-card #resLove{order:1} .you-card .you-links{order:3} .you-card #ysFlipBack{order:4}
@@ -1646,7 +1663,7 @@
           <p class="you-vibe" id="resVibe"></p>
           <p class="you-row" id="resLove"><span class="you-chip"><span class="you-chip-ico" id="resSignIco" aria-hidden="true"></span><b id="resSign">Virgo</b></span><b id="resPairs" hidden></b></p>
           <p class="you-row" id="resJobs" hidden><span id="resIndChips" class="you-chips"></span><b id="resInd" hidden></b></p>
-          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake the quiz</a></p>
+          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake quiz</a><button class="cthumb" id="cardThumb" type="button" hidden aria-label="See my card"><img alt="" width="46" height="56"><span class="cthumb-tip" aria-hidden="true">see my card</span></button></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
           <button class="you-li-on" id="youLiOn" type="button" hidden aria-label="LinkedIn connected. Change your LinkedIn link"><span class="li-badge" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>LinkedIn connected</span></button>
           <span class="sr-only" id="youLiStatus" role="status"></span>
@@ -1666,7 +1683,11 @@
         </form>
        </div>
       </aside>
-      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><p class="yc-edit"><a href="#quiz" id="ycRetake">retake the quiz</a></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
+      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><p class="yc-edit"><a href="#quiz" id="ycRetake">retake quiz</a><button class="cthumb" id="ycThumb" type="button" hidden aria-label="See my card"><img alt="" width="46" height="56"><span class="cthumb-tip" aria-hidden="true">see my card</span></button></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
+      <div class="cpop" id="cardPop" hidden role="dialog" aria-modal="true" aria-label="My card">
+        <button class="cpop-x" id="cardPopX" type="button" aria-label="close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        <div class="cpop-card" id="cardPopCard"></div>
+      </div>
       <div class="li-pop" id="liAsk" hidden>
         <div class="li-pop-bg" id="liAskBg"></div>
         <form class="li-pop-card li-ask" role="dialog" aria-modal="true" aria-labelledby="liAskTitle" aria-describedby="liAskText" novalidate>
@@ -3947,6 +3968,8 @@ function renderCard(){
         `<span class="ysc-indico" title="${esc(indShort || "work")}"><svg class="ico" role="img" aria-label="${esc(indShort || "work")}"><use href="#i-${ic}"/></svg></span></div>`;
     }
   }
+  window.mmCrystal = crystalOk ? sA : null;
+  ["cardThumb", "ycThumb"].forEach(id => { const b = document.getElementById(id); if (!b) return; b.hidden = !crystalOk; if (crystalOk) b.querySelector("img").src = `images/crystal/${sA}.jpg`; });
   // phones: results strip + the line under the card
   const has = !card.hidden;
   document.getElementById("msCta").hidden = has; document.getElementById("msRes").hidden = !has;
@@ -4154,6 +4177,16 @@ liAsk.querySelector("form").addEventListener("submit", e => {
 });
 
 // phone: retake / continue links live inside the results card
+function openCardPop(){
+  if (!window.mmCrystal) return;
+  const pop = document.getElementById("cardPop"); document.getElementById("cardPopCard").innerHTML = `<img src="images/crystal/${window.mmCrystal}.jpg" alt="My ${window.mmCrystal} card" width="760" height="923">`;
+  pop.hidden = false; try { document.getElementById("cardPopX").focus(); } catch (e) {}
+}
+function closeCardPop(){ document.getElementById("cardPop").hidden = true; }
+["cardThumb", "ycThumb"].forEach(id => document.getElementById(id).addEventListener("click", openCardPop));
+document.getElementById("cardPopX").addEventListener("click", closeCardPop);
+document.getElementById("cardPop").addEventListener("click", e => { if (e.target.id === "cardPop") closeCardPop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("cardPop").hidden) { e.preventDefault(); closeCardPop(); } });
 document.getElementById("cardRetake").addEventListener("click", e => { e.preventDefault(); document.getElementById("retakeLink").click(); });
 document.getElementById("ycRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 
