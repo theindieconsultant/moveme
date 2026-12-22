@@ -2390,6 +2390,12 @@ const MZ = (() => {
     vp.style.height = VH + "px";
   }
   const SAVE = () => "mm-zoom-" + (phone() ? "phone" : "wide");
+  // a visitor coming back in the same browser always starts at full view; the old zoom/pan is dropped once per visit
+  let fullStart = false;
+  try {
+    fullStart = localStorage.getItem("mm-visited") === "1" || !!localStorage.getItem("mm-zoom-wide") || !!localStorage.getItem("mm-zoom-phone"); localStorage.setItem("mm-visited", "1");
+    if (fullStart) { localStorage.removeItem("mm-zoom-phone"); localStorage.removeItem("mm-zoom-wide"); }
+  } catch (e) {}
   function save(){ try { const [mw, mh] = dims(); localStorage.setItem(SAVE(), JSON.stringify({ z, cx: (B / 2 - tx) / mw, cy: (VH / 2 - ty) / mh, at: Date.now() })); } catch (e) {} }
   function saved(){ try { const v = JSON.parse(localStorage.getItem(SAVE())); return v && v.z >= 1 && v.z <= ZMAX && isFinite(v.cx) && isFinite(v.cy) ? v : null; } catch (e) { return null; } }
   function commit(){
@@ -2488,6 +2494,11 @@ const MZ = (() => {
     const back = saved();
     if (back) {   // a returning visitor gets the map as they left it
       z = back.z; const [mw, mh] = dims(); tx = B / 2 - back.cx * mw; ty = VH / 2 - back.cy * mh;
+      commit();
+      return;
+    }
+    if (fullStart) {   // returning visit: whole map in view
+      fullStart = false; z = zMin(); const [mw0, mh0] = dims(); tx = B / 2 - .5 * mw0; ty = VH / 2 - .5 * mh0;
       commit();
       return;
     }
