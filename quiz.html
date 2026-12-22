@@ -204,6 +204,8 @@ html{background:transparent}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
 .qcard .wrap{max-width:none;margin:0;padding:14px 18px 22px}
 .qcard h1{font-size:24px}
+.editlnk{margin-left:auto;background:none;border:0;color:var(--link);font:700 14px Manrope,sans-serif;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;padding:6px 2px;white-space:nowrap}
+.btq{background:none;border:0;color:var(--text);font:700 14px Manrope,sans-serif;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;padding:8px 2px}
 .x{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);padding:0}
 .x:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--shadow)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
@@ -422,7 +424,10 @@ const steps=()=>Q.filter(q=>!q.only||q.only==S.a.goal);
 const rep=q=>{const v=S.a[q.id];if(q.id=='home'&&!S.a.homeC)return null;if(v==null||v===''||(Array.isArray(v)&&!v.length))return null;return q.r(v)};
 const adds=()=>steps().map(rep).filter(r=>r&&r.u).map(r=>r.u);
 const XB='<button class="x" type="button" onclick="closeQ()" aria-label="close quiz"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>';
-function head(n){const st=steps();return`<div class="top">${XB}<button class="back" onclick="go(-1)" ${S.i<1?'hidden':''}>Back</button><div class="road">${st.map((_,k)=>`<i class="${k<n?'d':k==n?'c':''}"></i>`).join('')}</div></div><div class="meta"><span>question <b>${n+1}</b> of ${st.length}</span></div>`}
+const EL=()=>S.hasPrev?'<button class="editlnk" type="button" onclick="editAns()">edit my answers</button>':'';
+function editAns(){S.view='ans';S.open=null;render();qc.scrollTop=0}
+function backQ(){S.view=0;render();qc.scrollTop=0}
+function head(n){const st=steps();return`<div class="top">${XB}<button class="back" onclick="go(-1)" ${S.i<1?'hidden':''}>Back</button><div class="road">${st.map((_,k)=>`<i class="${k<n?'d':k==n?'c':''}"></i>`).join('')}</div>${EL()}</div><div class="meta"><span>question <b>${n+1}</b> of ${st.length}</span></div>`}
 function bar(){return`<div class="bar"><i style="width:77.6%;background:var(--hair)"></i><i style="width:11.9%;background:var(--cobalt)"></i><i style="width:10.5%;background:var(--chart)"></i></div><div class="fine" style="text-align:left;margin-top:6px">on-site 77.6% · hybrid 11.9% · fully remote 10.5%</div>`}
 function reply(q){if(S.ty)return`<div class="say">${mon('b')}<div class="card"><span class="dots"><i></i><i></i><i></i></span></div></div>`;const r=rep(q);if(!r||!r.say)return'';return`<div class="say">${mon('b')}<div class="card">${r.tag?'<span class="tag">just for fun</span> ':''}<p>${r.say}</p>${r.fact?`<div class="peek"><b>map peek</b>${r.fact}<span>${r.src}</span></div>`:r.src?`<div class="peek"><b>map peek</b><span style="margin:0">${r.src}</span></div>`:''}${r.u?`<div class="unlock"><span class="tag" style="background:var(--chart)">added to your map: ${r.u}</span></div>`:''}</div></div>${q.bar&&r.fact?`<div style="margin-top:14px">${bar()}</div>`:''}`}
 function optHtml(q,o,i,on,cl){const k=o[3];let top='';
@@ -431,7 +436,7 @@ function optHtml(q,o,i,on,cl){const k=o[3];let top='';
 function render(){
  qc.classList.toggle('ansv',S.view=='ans');if(S.view=='ans')return ansScreen();
  if(S.view=='card')return cardScreen();
- if(S.i<0){$.innerHTML=`<div class="top">${XB}</div><div class="hero">${mon('h',170)}<h1>your person or dream job might be 1,000 miles away.</h1><p class="sub">answer a few quick taps and i'll start your map. i'll tell you what i hear as we go.</p><button class="go" onclick="go(1)">let's go</button><button class="skip" onclick="closeQ()">skip, start with map</button></div>`;return}
+ if(S.i<0){$.innerHTML=`<div class="top">${XB}${EL()}</div><div class="hero">${mon('h',170)}<h1>your person or dream job might be 1,000 miles away.</h1><p class="sub">answer a few quick taps and i'll start your map. i'll tell you what i hear as we go.</p><button class="go" onclick="go(1)">let's go</button><button class="skip" onclick="closeQ()">skip, start with map</button></div>`;return}
  const st=steps();if(S.i>=st.length)return S.bld?building():done();
  const q=st[S.i],v=S.a[q.id];let body='';
  if(q.text)body=homeHtml(v);
@@ -478,7 +483,7 @@ function ansOpts(q,v){
  return h}
 function ansScreen(){
  const st=steps(),keep=document.querySelector('.acc'),y=keep?keep.scrollTop:0;
- $.innerHTML=`<div class="aview"><div class="top">${XB}</div><h1 class="ah">your answers</h1><p class="sub">tap a question to see every choice. changes save right away.</p><div class="acc">${st.map(q=>{const open=S.open==q.id,v=S.a[q.id];
+ $.innerHTML=`<div class="aview"><div class="top"><button class="btq" type="button" onclick="backQ()">&larr; back to quiz</button></div><h1 class="ah">your answers</h1><p class="sub">tap a question to see every choice. changes save right away.</p><div class="acc">${st.map(q=>{const open=S.open==q.id,v=S.a[q.id];
   return`<section class="ar${open?' open':''}"><button class="arh" type="button" aria-expanded="${open}" onclick="togA('${q.id}')"><span class="t">${q.t}${open?'':`<small>${esc(ansLabel(q))}</small>`}</span><i class="pl" aria-hidden="true"></i></button>${open?`<div class="arb">${ansOpts(q,v)}</div>`:''}</section>`}).join('')}</div><button class="go" type="button" onclick="closeQ()">Close</button></div>`;
  const n=document.querySelector('.acc');if(n)n.scrollTop=y}
 function togA(id){S.open=S.open==id?null:id;ansScreen()}
@@ -493,7 +498,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.da
  if(m.mm=='theme')return;
  if(m.mm!='open')return;
  if(m.fresh){clearTimeout(S.bt);clearInterval(S.bi);clearTimeout(S.tm);const a=Object.assign({},m.prefill||{});
-  S={i:m.view=='answers'?0:(m.startAt==null?-1:m.startAt),a,ty:false,view:m.view=='answers'?'ans':0};AA={};pkFrom=null;S.open=null}
+  S={i:m.view=='answers'?0:(m.startAt==null?-1:m.startAt),a,ty:false,view:m.view=='answers'?'ans':0,hasPrev:!!a.goal};AA={};pkFrom=null;S.open=null}
  render();qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');qc.scrollTop=0;
  setTimeout(()=>{try{window.focus();qc.focus({preventScroll:true})}catch(e){}},80)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeQ()}});

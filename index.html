@@ -1114,6 +1114,8 @@
   .you-card .you-row{font-size:13.5px;line-height:1.45}
   .you-card .you-sub{font-size:12px}
   .you-card #resVibe{display:none !important}
+  .you-chips{display:flex;flex-wrap:wrap;gap:6px 14px}.you-chip{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+  .you-chip-ico{flex:none;width:28px;height:28px;display:block}.you-chip-ico svg{width:28px;height:28px;display:block;--ln:1.7}
   .you-card .you-links{display:flex;flex-direction:column;gap:3px;margin:2px 0 0;font-size:13px;font-weight:700}
   .you-card .you-links a{display:block;margin:0;width:max-content;color:var(--text);text-decoration:underline;text-decoration-color:var(--coral,#FF8A65);text-decoration-thickness:2px;text-underline-offset:3px}
   .you-card .you-rows > *{order:2} .you-card #resVibe{order:0} .you-card #resJobs{order:1} .you-card #resLove{order:1} .you-card .you-links{order:3} .you-card #ysFlipBack{order:4}
@@ -1642,9 +1644,9 @@
         <div class="you-rows">
           <p class="you-eyebrow">your move ♥ me</p>
           <p class="you-vibe" id="resVibe"></p>
-          <p class="you-row" id="resLove"><span>You’re a <b id="resSign">Virgo</b><span class="you-sub">you pair nicely with: <b id="resPairs"></b> <span class="fun-tag">✨ just for fun</span></span></span></p>
-          <p class="you-links" id="youLinks"><a href="#quiz" id="cardEdit">edit answers</a> <a href="#quiz" id="cardRetake">retake the quiz</a> <a href="#chat" id="cardConvo">continue the convo</a></p>
-          <p class="you-row" id="resJobs" hidden><span>You work in <b id="resInd"></b></span></p>
+          <p class="you-row" id="resLove"><span class="you-chip"><span class="you-chip-ico" id="resSignIco" aria-hidden="true"></span><b id="resSign">Virgo</b></span><b id="resPairs" hidden></b></p>
+          <p class="you-row" id="resJobs" hidden><span id="resIndChips" class="you-chips"></span><b id="resInd" hidden></b></p>
+          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake the quiz</a></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
           <button class="you-li-on" id="youLiOn" type="button" hidden aria-label="LinkedIn connected. Change your LinkedIn link"><span class="li-badge" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>LinkedIn connected</span></button>
           <span class="sr-only" id="youLiStatus" role="status"></span>
@@ -1664,7 +1666,7 @@
         </form>
        </div>
       </aside>
-      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><p class="yc-edit"><a href="#quiz" id="ycEdit">edit answers</a><span aria-hidden="true"> · </span><a href="#quiz" id="ycRetake">retake the quiz</a></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
+      <div class="yc-after" id="ycAfter" hidden><p id="ycLine"></p><p class="yc-edit"><a href="#quiz" id="ycRetake">retake the quiz</a></p><a href="#stage" id="ycScroll">Scroll to your map <span aria-hidden="true">↓</span></a></div>
       <div class="li-pop" id="liAsk" hidden>
         <div class="li-pop-bg" id="liAskBg"></div>
         <form class="li-pop-card li-ask" role="dialog" aria-modal="true" aria-labelledby="liAskTitle" aria-describedby="liAskText" novalidate>
@@ -3886,12 +3888,18 @@ function renderCard(){
     const pairs = PAIRS[L.sign] || [];
     document.getElementById("resSign").textContent = L.sign;
     document.getElementById("resIcon").innerHTML = zIcon(L.sign, "twotone", "coral", L.sign);
+    document.getElementById("resSignIco").innerHTML = zIcon(L.sign, "twotone", "coral", L.sign);
     document.getElementById("resPairs").textContent = pairs.length > 1 ? pairs.slice(0, -1).join(", ") + " & " + pairs[pairs.length - 1] : pairs.join("");
   }
   if (hasJ) {
     const ic = (INDUSTRIES.find(([n]) => n === Jx.industries[0]) || ["", "other"])[1];
     document.getElementById("resIndIcon").innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${ic}"/></svg>`;
     document.getElementById("resInd").textContent = listText(industryLabels(Jx));
+    document.getElementById("resIndChips").innerHTML = (Jx.industries || []).map(n => {
+      const k = (INDUSTRIES.find(([x]) => x === n) || ["", "other"])[1];
+      const lab = n === "Other" ? ((Jx.industryOther || "").trim() || "Other") : n.split(/ & | and /)[0];
+      return `<span class="you-chip"><span class="you-chip-ico" aria-hidden="true"><svg class="ico"><use href="#i-${k}"/></svg></span><b>${lab.replace(/[<>&]/g, "")}</b></span>`;
+    }).join("");
   }
   card.dataset.mode = MODE;
   document.body.classList.toggle("has-card", !card.hidden);
@@ -4147,10 +4155,7 @@ liAsk.querySelector("form").addEventListener("submit", e => {
 
 // phone: retake / continue links live inside the results card
 document.getElementById("cardRetake").addEventListener("click", e => { e.preventDefault(); document.getElementById("retakeLink").click(); });
-document.getElementById("cardEdit").addEventListener("click", e => { e.preventDefault(); openAnswers(); });
-document.getElementById("ycEdit").addEventListener("click", e => { e.preventDefault(); openAnswers(); });
 document.getElementById("ycRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
-document.getElementById("cardConvo").addEventListener("click", e => { e.preventDefault(); document.getElementById("convoLink").click(); });
 
 // footer "about" link opens the About page, same as the header link
 document.getElementById("footAbout").addEventListener("click", e => { e.preventDefault(); document.getElementById("navAbout").click(); });
