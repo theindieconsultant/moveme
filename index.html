@@ -2398,8 +2398,21 @@ const MZ = (() => {
   } catch (e) {}
   function save(){ try { const [mw, mh] = dims(); localStorage.setItem(SAVE(), JSON.stringify({ z, cx: (B / 2 - tx) / mw, cy: (VH / 2 - ty) / mh, at: Date.now() })); } catch (e) {} }
   function saved(){ try { const v = JSON.parse(localStorage.getItem(SAVE())); return v && v.z >= 1 && v.z <= ZMAX && isFinite(v.cx) && isFinite(v.cy) ? v : null; } catch (e) { return null; } }
+  // zoomed in and the map box sticks out past the window: glide the page so the whole box is back in view (centered), so nobody needs the scrollbar
+  let engaged = false, followT = 0;
+  function follow(){
+    clearTimeout(followT);
+    followT = setTimeout(() => {
+      if (!engaged || z <= zMin() * 1.02 || vp.classList.contains("dragging")) return;
+      const r = vp.getBoundingClientRect(), H = innerHeight, pad = 12;
+      const fits = r.height + 2 * pad < H, visible = r.top >= pad - 1 && r.bottom <= H - pad + 1;
+      if (fits && visible) return;
+      const d = fits ? (r.top + r.height / 2) - H / 2 : r.top - pad;
+      if (Math.abs(d) > 3) window.scrollBy({ top: d, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 60);
+  }
   function commit(){
-    [tx, ty] = clampV(z, tx, ty); zc = z; live = null; if (B) save();
+    [tx, ty] = clampV(z, tx, ty); zc = z; live = null; if (B) save(); follow();
     const [mw] = dims();
     svg.style.transition = ""; svg.style.width = mw + "px"; svg.style.transform = `translate(${tx}px,${ty}px)`;
     resize(); ui();
@@ -2427,7 +2440,7 @@ const MZ = (() => {
     miniRect.setAttribute("width", fw * vb.width); miniRect.setAttribute("height", fh * vb.height);
   }
   let animT = 0;
-  function animateZoom(nz, cx = B / 2, cy = VH / 2){ zoomAt(nz, cx, cy, true); clearTimeout(animT); animT = setTimeout(commit, 280); hideHint(); }
+  function animateZoom(nz, cx = B / 2, cy = VH / 2){ engaged = true; zoomAt(nz, cx, cy, true); clearTimeout(animT); animT = setTimeout(commit, 280); hideHint(); }
   ctrl.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.z === "in") animateZoom(z * 1.6); else if (b.dataset.z === "out") animateZoom(z / 1.6);
@@ -2441,6 +2454,7 @@ const MZ = (() => {
   const pts = new Map(); let start = null;
   const local = e => { const r = vp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   vp.addEventListener("pointerdown", e => {
+    engaged = true;
     if (e.target.closest(".map-ctrl, .map-mini") || (e.pointerType === "mouse" && e.button !== 0)) return;
     pts.set(e.pointerId, local(e));
     start = { z, tx, ty, pts: new Map([...pts].map(([k, v]) => [k, v.slice()])) };
@@ -2478,7 +2492,7 @@ const MZ = (() => {
   let wheelT = 0;
   vp.addEventListener("wheel", e => {
     if (!(e.ctrlKey || e.metaKey)) { showHint(mac ? "Pinch or hold ⌘ and scroll to zoom" : "Pinch or hold Ctrl and scroll to zoom", 1600); return; }
-    e.preventDefault();
+    e.preventDefault(); engaged = true;
     const [cx, cy] = local(e); zoomAt(z * Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0025) * (e.ctrlKey && !e.metaKey ? 3 : 1)), cx, cy);
     clearTimeout(wheelT); wheelT = setTimeout(commit, 160); hideHint();
   }, { passive: false });
