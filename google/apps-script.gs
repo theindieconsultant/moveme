@@ -379,7 +379,7 @@ function sendFeedCopy(d) {
 // ===== Talk back: :30 audio notes =====
 const AUDIO_FOLDER_NAME = 'Move Me audio notes';
 const AUDIO_TAB = 'Audio notes';
-const AUDIO_HEADS = ['Received', 'Place', 'State', 'Kind', 'Map', 'Seconds', 'Type', 'Listen', 'File ID', 'Status', 'Source'];
+const AUDIO_HEADS = ['Received', 'Place', 'State', 'Kind', 'Map', 'Seconds', 'Type', 'Listen', 'File ID', 'Status', 'Source', 'Feed the Map details'];
 const AUDIO_MAX_BYTES = 400000;   // a :30 note is ~100 KB at 24 kbps; Safari's files run bigger
 
 function audioFolder_() {
@@ -395,6 +395,8 @@ function audioSheet_(ss) {
     // every note arrives as "pending"; set it to "approved" to let the site play it, or "rejected"
     sh.getRange('J2:J').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['pending', 'approved', 'rejected'], true).build());
   }
+  // sheets made before the details column existed get its heading the first time a note arrives
+  if (sh.getLastRow() > 0 && sh.getRange(1, AUDIO_HEADS.length).getValue() === '') sh.getRange(1, AUDIO_HEADS.length).setValue(AUDIO_HEADS[AUDIO_HEADS.length - 1]).setFontWeight('bold');
   return sh;
 }
 // POST {type:"audio", place, state, kind, map, seconds, mime, audio:<base64>, source}
@@ -406,11 +408,14 @@ function saveAudio_(ss, d) {
   const place = clean(d.place).slice(0, 80);
   const name = Utilities.formatDate(new Date(), 'UTC', 'yyyyMMdd-HHmmss') + '-' + place.replace(/[^\w]+/g, '-').slice(0, 40) + '.' + ext;
   const file = audioFolder_().createFile(Utilities.newBlob(bytes, mime, name));
+  // a note recorded inside Feed the Map also says how long they were there, their industry and the comment type
+  const fromFeed = d.topic === 'feed the map';
+  const details = fromFeed ? ['Lived/worked there: ' + clean(d.duration), 'Industry: ' + clean(d.industry), 'Comment type: ' + (clean(d.commentType) || 'none chosen'), d.text ? 'Also typed: ' + clean(d.text).slice(0, 600) : ''].filter(Boolean).join(' | ') : '';
   audioSheet_(ss).appendRow([new Date(), place, clean(d.state).slice(0, 4), clean(d.kind), clean(d.map),
-    Math.min(30, Number(d.seconds) || 0), mime, file.getUrl(), file.getId(), 'pending', sourceOf(d)]);
+    Math.min(30, Number(d.seconds) || 0), mime, file.getUrl(), file.getId(), 'pending', sourceOf(d), details]);
   try {
     MailApp.sendEmail({ to: FEEDBACK_TO, subject: 'New Move <3 Me audio note: ' + (place || 'somewhere'),
-      body: 'Someone left a ' + (Number(d.seconds) || 0) + '-second audio note about ' + (place || 'a place') + ' (' + (clean(d.map) || 'Love') + ' map).\n\n' +
+      body: 'Someone left a ' + (Number(d.seconds) || 0) + '-second audio note about ' + (place || 'a place') + ' (' + (clean(d.map) || 'Love') + ' map)' + (fromFeed ? ', recorded in Feed the Map instead of typing a comment' : '') + '.\n\n' + (details ? details.split(' | ').join('\n') + '\n\n' : '') +
         'Listen: ' + file.getUrl() + '\n\nTo let the site play it for other visitors, set its Status to approved in the "' + AUDIO_TAB + '" tab:\n' +
         'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit' });
   } catch (err) { console.error('Audio note email failed: ' + err); }
