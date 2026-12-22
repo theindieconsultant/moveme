@@ -1601,7 +1601,13 @@
     <a href="#" id="navMap" class="navlink">Map</a>
     <a href="#about" id="navAbout" class="navlink">About</a>
     <button class="toggle" id="theme" type="button" aria-label="Switch color mode"><span class="dot"></span><span id="themeLabel">dark mode</span></button>
+    <button class="m-menu-btn" id="mMenuBtn" type="button" aria-expanded="false" aria-controls="mMenu">Menu <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </nav>
+  <div class="m-menu" id="mMenu" hidden role="menu" aria-label="Menu">
+    <button type="button" role="menuitem" id="mmAbout">About</button>
+    <button type="button" role="menuitem" id="mmFeed">Feed the Map</button>
+    <button type="button" role="menuitem" id="mmTheme">Switch to dark mode</button>
+  </div>
 </header>
 <div class="m-strip" id="mStrip">
   <a class="ms-cta" id="msCta" href="#quiz"><span class="ms-q" aria-hidden="true"><i></i><i>?</i></span><b>Which cities move you?</b><span class="ms-go">2-min quiz <span aria-hidden="true">→</span></span></a>
@@ -1771,7 +1777,7 @@
 
   <footer>
     <span class="key"><span class="refresh-wrap foot-refresh"><button class="foot-btn" id="footRefresh" type="button" aria-label="Refresh to 10 new hot spots" aria-describedby="footTip"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M50.5 22.5 A21 21 0 1 0 53 34"/><path d="M52.5 9.5 L51.6 23.6 L38 21.2"/></svg></button><span class="tip" id="footTip" role="tooltip">refresh to 10 new hot spots</span></span><span aria-live="polite"><i></i><span id="routeLabel">10 hot spots, for inspiration: #1 best cities for singles (WalletHub, 2026)</span></span></span>
-    <span class="foot-brand">move ♥ me <span class="foot-sep" aria-hidden="true">|</span> <a href="#about" class="foot-about" id="footAbout">about</a></span>
+    <span class="foot-brand"><span class="foot-old">move ♥ me <span class="foot-sep" aria-hidden="true">|</span> <a href="#about" class="foot-about" id="footAbout">about</a></span><span class="foot-est">move ♥ me <span class="foot-sep" aria-hidden="true">|</span> est. 2026: work in progress</span></span>
   </footer>
 </div>
 
@@ -4218,6 +4224,18 @@ document.getElementById("cardRetake").addEventListener("click", e => { e.prevent
 document.getElementById("ycRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 
 // footer "about" link opens the About page, same as the header link
+(() => {
+  const btn = document.getElementById("mMenuBtn"), menu = document.getElementById("mMenu"), tl = document.getElementById("mmTheme");
+  const lab = () => { tl.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode"; };
+  const shut = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", e => { e.stopPropagation(); lab(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+  document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) shut(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { shut(); btn.focus(); } });
+  document.getElementById("mmAbout").addEventListener("click", () => { shut(); document.getElementById("navAbout").click(); });
+  document.getElementById("mmFeed").addEventListener("click", () => { shut(); openFtm(btn); });
+  tl.addEventListener("click", () => { document.getElementById("theme").click(); shut(); });
+  new MutationObserver(lab).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
 document.getElementById("footAbout").addEventListener("click", e => { e.preventDefault(); document.getElementById("navAbout").click(); });
 // theme link always names the mode you'd switch TO ("light mode" while dark, and the reverse)
 new MutationObserver(() => { const l = document.getElementById("themeLabel"); if (l) l.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "light mode" : "dark mode"; })
@@ -4918,6 +4936,7 @@ ftmSend.addEventListener("click", () => {
     .mc-log{padding-left:var(--mc-left);padding-right:max(16px,calc((100cqw - 1020px) / 2))}
     .mc-chips{padding-left:var(--mc-left)}
   }
+  .m-menu-btn,.m-menu,.foot-est{display:none}
   /* ===== phones, round 2: the card is just a small thumbnail with a "retake quiz" bubble; map gets the space ===== */
   @media (max-width:600px){
     body.has-card #youCard{display:none !important}
@@ -4926,6 +4945,20 @@ ftmSend.addEventListener("click", () => {
     .ms-res{overflow:visible}
     .ms-me .ms-card{flex:none;width:50px;height:auto;margin:-4px 4px -16px 2px;border-radius:6px;border:2px solid #2E2446;background:#fff;box-shadow:2px 3px 0 var(--sticker-shadow,#1B1B2F);transform:rotate(-7deg);position:relative;z-index:3}
     .ms-me .ms-card[hidden]{display:none}
+    /* menu: replaces the Feed the Map button and the round dark-mode button */
+    .site #feedBtn,.site #theme{display:none !important}
+    .m-menu-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:10px 6px;font:800 15px/1 var(--sans);color:var(--text);cursor:pointer}
+    .m-menu-btn svg{transition:transform .2s}
+    .m-menu-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .site{position:relative}
+    .m-menu{position:absolute;right:12px;top:calc(100% - 4px);z-index:90;min-width:220px;background:var(--surface);border:2px solid var(--border);border-radius:14px;box-shadow:3px 4px 0 var(--sticker-shadow,#1B1B2F);padding:6px;display:flex;flex-direction:column}
+    .m-menu[hidden]{display:none}
+    .m-menu button{background:none;border:0;border-radius:9px;text-align:left;padding:14px 12px;font:700 16px/1.2 var(--sans);color:var(--text);cursor:pointer}
+    .m-menu button:active,.m-menu button:focus-visible{background:var(--chartreuse);color:#1B1B2F}
+    .m-menu button + button{border-top:1px solid var(--hair)}
+    /* footer */
+    footer .foot-old{display:none}
+    footer .foot-est{display:inline;padding-left:16px}
     .ms-maps[hidden]{display:none}
     .ms-res{background:var(--chartreuse) !important;color:#1B1B2F}
     .ms-me,.ms-me b,.ms-me small{color:#1B1B2F !important}
