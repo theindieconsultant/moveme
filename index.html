@@ -1606,8 +1606,8 @@
 <div class="m-strip" id="mStrip">
   <a class="ms-cta" id="msCta" href="#quiz"><span class="ms-q" aria-hidden="true"><i></i><i>?</i></span><b>Which cities move you?</b><span class="ms-go">2-min quiz <span aria-hidden="true">→</span></span></a>
   <div class="ms-res" id="msRes" hidden>
-    <button class="ms-me" id="msMe" type="button" aria-label="Show your card"><img id="msAv" src="" alt="" width="38" height="38"><span><b id="msName"></b><small id="msInd"></small></span></button>
-    <nav class="ms-maps" aria-label="Map"><a href="#love-map" id="msLove">Love Map</a><i aria-hidden="true"></i><a href="#career-map" id="msJobs">Jobs Map</a></nav>
+    <button class="ms-me" id="msMe" type="button" aria-label="Show your card"><img id="msAv" src="" alt="" width="38" height="38"><img class="ms-card" id="msCard" src="" alt="" width="46" height="56" hidden><span><b id="msName"></b><small id="msInd"></small></span></button>
+    <a class="ms-retake" id="msRetake" href="#quiz">Retake Quiz</a><nav class="ms-maps" aria-label="Map" hidden><a href="#love-map" id="msLove">Love Map</a><i aria-hidden="true"></i><a href="#career-map" id="msJobs">Jobs Map</a></nav>
   </div>
 </div>
 
@@ -2386,7 +2386,7 @@ const MZ = (() => {
   }
   function size(){
     B = vp.clientWidth || stage.clientWidth; window.__mmBase = B;
-    VH = Math.round(phone() ? Math.max(B * R, Math.min(innerHeight * .64, B * 1.9)) : B * R);
+    VH = Math.round(phone() ? Math.max(B * R, Math.min(innerHeight * .68, B * 1.9)) : B * R);
     vp.style.height = VH + "px";
   }
   const SAVE = () => "mm-zoom-" + (phone() ? "phone" : "wide");
@@ -4001,6 +4001,7 @@ function renderCard(){
   document.getElementById("ycAfter").hidden = !has;
   if (has) {
     document.getElementById("msAv").src = avatarSrc("portrait", slug || "base-A", sA);
+    { const mc = document.getElementById("msCard"), av = document.getElementById("msAv"); mc.hidden = !crystalOk; av.hidden = crystalOk; if (crystalOk) mc.src = `images/crystal/${sA}.jpg`; }
     document.getElementById("msName").textContent = [animalName(sA).toLowerCase(), sign].filter(Boolean).join(" · ");
     document.getElementById("msInd").textContent = indShort;
     document.getElementById("ycLine").innerHTML = `You’re ${sign ? `a <b>${esc(sign)}</b> ` : "a "}${esc(animalName(sA).toLowerCase())}${indShort ? ` who works in <b>${esc(indShort)}</b>` : ""}. Tap the card to flip it.`;
@@ -4022,6 +4023,7 @@ showResult = r => {
 };
 document.getElementById("retakeLink").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 document.getElementById("msCta").addEventListener("click", e => { e.preventDefault(); openQuiz(); });
+document.getElementById("msRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 document.getElementById("msLove").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("love"); });
 document.getElementById("msJobs").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("career"); });
 document.getElementById("msMe").addEventListener("click", () => { if (location.hash === "#about") goMap(new Event("click")); if (window.mmCrystal) openCardPop(); else document.getElementById("youCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
@@ -4919,16 +4921,21 @@ ftmSend.addEventListener("click", () => {
   /* ===== phones, round 2: the card is just a small thumbnail with a "retake quiz" bubble; map gets the space ===== */
   @media (max-width:600px){
     body.has-card #youCard{display:none !important}
-    body.has-card .yc-after:not([hidden]){display:block;margin:0;max-width:none;text-align:right;padding:8px 16px 0}
-    .yc-after #ycLine,.yc-after #ycScroll{display:none !important}
-    .yc-after .yc-edit{position:relative;display:block;margin:0;height:104px}
-    .yc-after #ycThumb{position:absolute;right:4px;top:4px;margin:0;transform:rotate(7deg)}
-    .yc-after #ycThumb img{width:78px;border-radius:7px}
-    .yc-after #ycThumb .cthumb-tip{display:none}
-    .yc-after #ycRetake{position:absolute;right:62px;top:0;margin:0;padding:9px 13px;background:var(--ink,#1B1B2F);color:#fff;border-radius:999px;font:800 13px/1 var(--sans);text-decoration:none;z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-    /* the "#1 of 21" refresher centered in its row */
-    #mapView .stage > .now,.stage > .now{display:flex;width:max-content;max-width:calc(100% - 24px);margin:6px auto 0 !important;position:relative}
-    body.has-card #mapView .stage > .now{margin-top:2px !important}
+    body.has-card .yc-after{display:none !important}
+    .m-strip{position:relative;z-index:6}
+    .ms-res{overflow:visible}
+    .ms-me .ms-card{flex:none;width:50px;height:auto;margin:-4px 4px -16px 2px;border-radius:6px;border:2px solid #2E2446;background:#fff;box-shadow:2px 3px 0 var(--sticker-shadow,#1B1B2F);transform:rotate(-7deg);position:relative;z-index:3}
+    .ms-me .ms-card[hidden]{display:none}
+    .ms-maps[hidden]{display:none}
+    body.has-card #mapView{padding-top:0 !important}
+    body.has-card #mapView .stage{margin-top:0 !important}
+    body.has-card .map-vp{margin-top:0 !important}
+    body.has-card #mapView header{padding:0 !important;margin:0 !important;min-height:0 !important;gap:0 !important}
+    .ms-retake{flex:none;font:800 14px/1 var(--sans);color:var(--link,#2F4BFF);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px;padding:12px 2px}
+    [data-theme="dark"] .ms-retake{color:var(--chartreuse)}
+    /* the "#1 of 21" refresher sits inside the map box, centered at its top */
+    .stage{position:relative}
+    #mapView .stage > .now,.stage > .now{position:absolute;z-index:8;top:24px;left:0;right:0;width:max-content;max-width:calc(100% - 24px);margin:0 auto !important;display:flex}
     .map-vp{margin-top:10px}
     /* ask Monie: half size */
     .mc-fab{right:10px;bottom:10px;font-size:11px;padding:4px 11px 4px 4px;gap:5px;border-width:2px}
