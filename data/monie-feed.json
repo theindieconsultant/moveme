@@ -2285,7 +2285,7 @@
      }
     ]
    },
-   "saysNow": "Prices compared with the U.S. average (100): lowest in Arkansas (86.1), Oklahoma (87.2) and West Virginia (87.4); highest in California (111.3), New Jersey (109.9) and Hawaii (109.8) (BEA, 2025). Among the 100 largest metros, typical rent runs from $1,115 a month in McAllen, TX to $3,779 in San Jose, CA (Zillow, 2026-11)."
+   "saysNow": "Prices compared with the U.S. average (100): lowest in Arkansas (86.1), Oklahoma (87.2) and West Virginia (87.4); highest in California (111.3), New Jersey (109.9) and Hawaii (109.8) (BEA, 2025). Among the 100 largest metros, typical rent runs from $1,115 a month in McAllen, TX to $3,779 in San Jose, CA (Zillow, Nov 2026)."
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
