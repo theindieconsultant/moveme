@@ -435,14 +435,14 @@
       "divorceRate": 2.4
      },
      {
-      "state": "Arizona",
-      "marriageRate": 5.8,
-      "divorceRate": 2.1
-     },
-     {
       "state": "Georgia",
       "marriageRate": 5.8,
       "divorceRate": 2.2
+     },
+     {
+      "state": "Arizona",
+      "marriageRate": 5.8,
+      "divorceRate": 2.1
      },
      {
       "state": "Texas",
@@ -1526,7 +1526,766 @@
      "https://www.zillow.com/research/data/"
     ]
    ],
-   "top": []
+   "top": [],
+   "live": {
+    "asOf": "2025",
+    "states": [
+     {
+      "code": "AR",
+      "state": "Arkansas",
+      "rpp": 86.1
+     },
+     {
+      "code": "OK",
+      "state": "Oklahoma",
+      "rpp": 87.2
+     },
+     {
+      "code": "WV",
+      "state": "West Virginia",
+      "rpp": 87.4
+     },
+     {
+      "code": "LA",
+      "state": "Louisiana",
+      "rpp": 87.8
+     },
+     {
+      "code": "MS",
+      "state": "Mississippi",
+      "rpp": 88.0
+     },
+     {
+      "code": "IA",
+      "state": "Iowa",
+      "rpp": 89.6
+     },
+     {
+      "code": "AL",
+      "state": "Alabama",
+      "rpp": 89.9
+     },
+     {
+      "code": "KY",
+      "state": "Kentucky",
+      "rpp": 90.8
+     },
+     {
+      "code": "SD",
+      "state": "South Dakota",
+      "rpp": 91.0
+     },
+     {
+      "code": "MO",
+      "state": "Missouri",
+      "rpp": 91.1
+     },
+     {
+      "code": "ND",
+      "state": "North Dakota",
+      "rpp": 91.3
+     },
+     {
+      "code": "KS",
+      "state": "Kansas",
+      "rpp": 91.4
+     },
+     {
+      "code": "SC",
+      "state": "South Carolina",
+      "rpp": 92.0
+     },
+     {
+      "code": "OH",
+      "state": "Ohio",
+      "rpp": 92.1
+     },
+     {
+      "code": "NE",
+      "state": "Nebraska",
+      "rpp": 92.2
+     },
+     {
+      "code": "NC",
+      "state": "North Carolina",
+      "rpp": 92.2
+     },
+     {
+      "code": "IN",
+      "state": "Indiana",
+      "rpp": 92.5
+     },
+     {
+      "code": "TN",
+      "state": "Tennessee",
+      "rpp": 93.1
+     },
+     {
+      "code": "WI",
+      "state": "Wisconsin",
+      "rpp": 93.5
+     },
+     {
+      "code": "NM",
+      "state": "New Mexico",
+      "rpp": 93.6
+     },
+     {
+      "code": "WY",
+      "state": "Wyoming",
+      "rpp": 93.8
+     },
+     {
+      "code": "MI",
+      "state": "Michigan",
+      "rpp": 95.1
+     },
+     {
+      "code": "GA",
+      "state": "Georgia",
+      "rpp": 95.4
+     },
+     {
+      "code": "TX",
+      "state": "Texas",
+      "rpp": 96.7
+     },
+     {
+      "code": "MT",
+      "state": "Montana",
+      "rpp": 96.8
+     },
+     {
+      "code": "ME",
+      "state": "Maine",
+      "rpp": 97.1
+     },
+     {
+      "code": "ID",
+      "state": "Idaho",
+      "rpp": 97.4
+     },
+     {
+      "code": "PA",
+      "state": "Pennsylvania",
+      "rpp": 97.7
+     },
+     {
+      "code": "VT",
+      "state": "Vermont",
+      "rpp": 98.0
+     },
+     {
+      "code": "DE",
+      "state": "Delaware",
+      "rpp": 98.3
+     },
+     {
+      "code": "VA",
+      "state": "Virginia",
+      "rpp": 99.3
+     },
+     {
+      "code": "MN",
+      "state": "Minnesota",
+      "rpp": 99.6
+     },
+     {
+      "code": "IL",
+      "state": "Illinois",
+      "rpp": 99.7
+     },
+     {
+      "code": "AZ",
+      "state": "Arizona",
+      "rpp": 101.3
+     },
+     {
+      "code": "NV",
+      "state": "Nevada",
+      "rpp": 101.5
+     },
+     {
+      "code": "UT",
+      "state": "Utah",
+      "rpp": 101.7
+     },
+     {
+      "code": "RI",
+      "state": "Rhode Island",
+      "rpp": 102.0
+     },
+     {
+      "code": "FL",
+      "state": "Florida",
+      "rpp": 102.1
+     },
+     {
+      "code": "CO",
+      "state": "Colorado",
+      "rpp": 103.6
+     },
+     {
+      "code": "AK",
+      "state": "Alaska",
+      "rpp": 104.0
+     },
+     {
+      "code": "MD",
+      "state": "Maryland",
+      "rpp": 104.0
+     },
+     {
+      "code": "CT",
+      "state": "Connecticut",
+      "rpp": 104.1
+     },
+     {
+      "code": "NH",
+      "state": "New Hampshire",
+      "rpp": 104.4
+     },
+     {
+      "code": "OR",
+      "state": "Oregon",
+      "rpp": 105.3
+     },
+     {
+      "code": "MA",
+      "state": "Massachusetts",
+      "rpp": 106.7
+     },
+     {
+      "code": "WA",
+      "state": "Washington",
+      "rpp": 108.4
+     },
+     {
+      "code": "DC",
+      "state": "District of Columbia",
+      "rpp": 108.6
+     },
+     {
+      "code": "NY",
+      "state": "New York",
+      "rpp": 108.8
+     },
+     {
+      "code": "HI",
+      "state": "Hawaii",
+      "rpp": 109.8
+     },
+     {
+      "code": "NJ",
+      "state": "New Jersey",
+      "rpp": 109.9
+     },
+     {
+      "code": "CA",
+      "state": "California",
+      "rpp": 111.3
+     }
+    ],
+    "rentAsOf": "2026-11",
+    "metros": [
+     {
+      "name": "McAllen, TX",
+      "rent": 1115,
+      "sizeRank": 67
+     },
+     {
+      "name": "Wichita, KS",
+      "rent": 1152,
+      "sizeRank": 94
+     },
+     {
+      "name": "Little Rock, AR",
+      "rent": 1209,
+      "sizeRank": 81
+     },
+     {
+      "name": "Toledo, OH",
+      "rent": 1222,
+      "sizeRank": 93
+     },
+     {
+      "name": "Des Moines, IA",
+      "rent": 1261,
+      "sizeRank": 84
+     },
+     {
+      "name": "Akron, OH",
+      "rent": 1271,
+      "sizeRank": 83
+     },
+     {
+      "name": "Dayton, OH",
+      "rent": 1295,
+      "sizeRank": 74
+     },
+     {
+      "name": "Tulsa, OK",
+      "rent": 1349,
+      "sizeRank": 56
+     },
+     {
+      "name": "Baton Rouge, LA",
+      "rent": 1353,
+      "sizeRank": 66
+     },
+     {
+      "name": "Oklahoma City, OK",
+      "rent": 1355,
+      "sizeRank": 42
+     },
+     {
+      "name": "Louisville, KY",
+      "rent": 1356,
+      "sizeRank": 46
+     },
+     {
+      "name": "Omaha, NE",
+      "rent": 1365,
+      "sizeRank": 59
+     },
+     {
+      "name": "Greensboro, NC",
+      "rent": 1379,
+      "sizeRank": 76
+     },
+     {
+      "name": "San Antonio, TX",
+      "rent": 1385,
+      "sizeRank": 24
+     },
+     {
+      "name": "Memphis, TN",
+      "rent": 1398,
+      "sizeRank": 44
+     },
+     {
+      "name": "Cleveland, OH",
+      "rent": 1405,
+      "sizeRank": 35
+     },
+     {
+      "name": "Birmingham, AL",
+      "rent": 1407,
+      "sizeRank": 51
+     },
+     {
+      "name": "Buffalo, NY",
+      "rent": 1411,
+      "sizeRank": 50
+     },
+     {
+      "name": "St. Louis, MO",
+      "rent": 1413,
+      "sizeRank": 21
+     },
+     {
+      "name": "Jackson, MS",
+      "rent": 1435,
+      "sizeRank": 98
+     },
+     {
+      "name": "Harrisburg, PA",
+      "rent": 1447,
+      "sizeRank": 99
+     },
+     {
+      "name": "Augusta, GA",
+      "rent": 1466,
+      "sizeRank": 96
+     },
+     {
+      "name": "Tucson, AZ",
+      "rent": 1470,
+      "sizeRank": 54
+     },
+     {
+      "name": "Winston, NC",
+      "rent": 1475,
+      "sizeRank": 89
+     },
+     {
+      "name": "Detroit, MI",
+      "rent": 1482,
+      "sizeRank": 14
+     },
+     {
+      "name": "Milwaukee, WI",
+      "rent": 1485,
+      "sizeRank": 41
+     },
+     {
+      "name": "El Paso, TX",
+      "rent": 1485,
+      "sizeRank": 69
+     },
+     {
+      "name": "Spokane, WA",
+      "rent": 1485,
+      "sizeRank": 100
+     },
+     {
+      "name": "Pittsburgh, PA",
+      "rent": 1490,
+      "sizeRank": 27
+     },
+     {
+      "name": "Indianapolis, IN",
+      "rent": 1493,
+      "sizeRank": 34
+     },
+     {
+      "name": "Columbus, OH",
+      "rent": 1495,
+      "sizeRank": 32
+     },
+     {
+      "name": "Kansas City, MO",
+      "rent": 1504,
+      "sizeRank": 31
+     },
+     {
+      "name": "Albuquerque, NM",
+      "rent": 1507,
+      "sizeRank": 62
+     },
+     {
+      "name": "Greenville, SC",
+      "rent": 1538,
+      "sizeRank": 61
+     },
+     {
+      "name": "Cincinnati, OH",
+      "rent": 1543,
+      "sizeRank": 28
+     },
+     {
+      "name": "Rochester, NY",
+      "rent": 1550,
+      "sizeRank": 52
+     },
+     {
+      "name": "New Orleans, LA",
+      "rent": 1555,
+      "sizeRank": 47
+     },
+     {
+      "name": "Columbia, SC",
+      "rent": 1555,
+      "sizeRank": 72
+     },
+     {
+      "name": "Austin, TX",
+      "rent": 1567,
+      "sizeRank": 29
+     },
+     {
+      "name": "Houston, TX",
+      "rent": 1601,
+      "sizeRank": 5
+     },
+     {
+      "name": "Salt Lake City, UT",
+      "rent": 1625,
+      "sizeRank": 48
+     },
+     {
+      "name": "Ogden, UT",
+      "rent": 1627,
+      "sizeRank": 87
+     },
+     {
+      "name": "Dallas, TX",
+      "rent": 1628,
+      "sizeRank": 4
+     },
+     {
+      "name": "Syracuse, NY",
+      "rent": 1629,
+      "sizeRank": 91
+     },
+     {
+      "name": "Raleigh, NC",
+      "rent": 1635,
+      "sizeRank": 43
+     },
+     {
+      "name": "Durham, NC",
+      "rent": 1646,
+      "sizeRank": 95
+     },
+     {
+      "name": "Jacksonville, FL",
+      "rent": 1652,
+      "sizeRank": 40
+     },
+     {
+      "name": "Albany, NY",
+      "rent": 1664,
+      "sizeRank": 64
+     },
+     {
+      "name": "Richmond, VA",
+      "rent": 1675,
+      "sizeRank": 45
+     },
+     {
+      "name": "Knoxville, TN",
+      "rent": 1687,
+      "sizeRank": 65
+     },
+     {
+      "name": "Charlotte, NC",
+      "rent": 1697,
+      "sizeRank": 23
+     },
+     {
+      "name": "Las Vegas, NV",
+      "rent": 1709,
+      "sizeRank": 30
+     },
+     {
+      "name": "Phoenix, AZ",
+      "rent": 1710,
+      "sizeRank": 11
+     },
+     {
+      "name": "Minneapolis, MN",
+      "rent": 1718,
+      "sizeRank": 16
+     },
+     {
+      "name": "Colorado Springs, CO",
+      "rent": 1719,
+      "sizeRank": 80
+     },
+     {
+      "name": "Deltona, FL",
+      "rent": 1732,
+      "sizeRank": 90
+     },
+     {
+      "name": "Grand Rapids, MI",
+      "rent": 1735,
+      "sizeRank": 53
+     },
+     {
+      "name": "Nashville, TN",
+      "rent": 1769,
+      "sizeRank": 37
+     },
+     {
+      "name": "Cape Coral, FL",
+      "rent": 1772,
+      "sizeRank": 78
+     },
+     {
+      "name": "Provo, UT",
+      "rent": 1780,
+      "sizeRank": 92
+     },
+     {
+      "name": "Portland, OR",
+      "rent": 1789,
+      "sizeRank": 25
+     },
+     {
+      "name": "Lakeland, FL",
+      "rent": 1789,
+      "sizeRank": 82
+     },
+     {
+      "name": "Bakersfield, CA",
+      "rent": 1797,
+      "sizeRank": 63
+     },
+     {
+      "name": "Allentown, PA",
+      "rent": 1806,
+      "sizeRank": 70
+     },
+     {
+      "name": "Atlanta, GA",
+      "rent": 1816,
+      "sizeRank": 9
+     },
+     {
+      "name": "Philadelphia, PA",
+      "rent": 1864,
+      "sizeRank": 7
+     },
+     {
+      "name": "Denver, CO",
+      "rent": 1865,
+      "sizeRank": 19
+     },
+     {
+      "name": "Virginia Beach, VA",
+      "rent": 1870,
+      "sizeRank": 38
+     },
+     {
+      "name": "Palm Bay, FL",
+      "rent": 1878,
+      "sizeRank": 97
+     },
+     {
+      "name": "Madison, WI",
+      "rent": 1883,
+      "sizeRank": 88
+     },
+     {
+      "name": "Orlando, FL",
+      "rent": 1897,
+      "sizeRank": 22
+     },
+     {
+      "name": "Baltimore, MD",
+      "rent": 1899,
+      "sizeRank": 20
+     },
+     {
+      "name": "Boise City, ID",
+      "rent": 1926,
+      "sizeRank": 79
+     },
+     {
+      "name": "Springfield, MA",
+      "rent": 1931,
+      "sizeRank": 85
+     },
+     {
+      "name": "Fresno, CA",
+      "rent": 1945,
+      "sizeRank": 57
+     },
+     {
+      "name": "New Haven, CT",
+      "rent": 1946,
+      "sizeRank": 68
+     },
+     {
+      "name": "Hartford, CT",
+      "rent": 1947,
+      "sizeRank": 49
+     },
+     {
+      "name": "Tampa, FL",
+      "rent": 1955,
+      "sizeRank": 18
+     },
+     {
+      "name": "Charleston, SC",
+      "rent": 2018,
+      "sizeRank": 75
+     },
+     {
+      "name": "Worcester, MA",
+      "rent": 2059,
+      "sizeRank": 58
+     },
+     {
+      "name": "North Port, FL",
+      "rent": 2090,
+      "sizeRank": 73
+     },
+     {
+      "name": "Chicago, IL",
+      "rent": 2097,
+      "sizeRank": 3
+     },
+     {
+      "name": "Providence, RI",
+      "rent": 2111,
+      "sizeRank": 39
+     },
+     {
+      "name": "Seattle, WA",
+      "rent": 2208,
+      "sizeRank": 15
+     },
+     {
+      "name": "Sacramento, CA",
+      "rent": 2260,
+      "sizeRank": 26
+     },
+     {
+      "name": "Poughkeepsie, NY",
+      "rent": 2265,
+      "sizeRank": 86
+     },
+     {
+      "name": "Washington, DC",
+      "rent": 2361,
+      "sizeRank": 6
+     },
+     {
+      "name": "Stockton, CA",
+      "rent": 2429,
+      "sizeRank": 77
+     },
+     {
+      "name": "Riverside, CA",
+      "rent": 2515,
+      "sizeRank": 13
+     },
+     {
+      "name": "Miami, FL",
+      "rent": 2632,
+      "sizeRank": 8
+     },
+     {
+      "name": "Bridgeport, CT",
+      "rent": 2729,
+      "sizeRank": 60
+     },
+     {
+      "name": "Urban Honolulu, HI",
+      "rent": 2895,
+      "sizeRank": 55
+     },
+     {
+      "name": "Los Angeles, CA",
+      "rent": 2902,
+      "sizeRank": 2
+     },
+     {
+      "name": "Oxnard, CA",
+      "rent": 2912,
+      "sizeRank": 71
+     },
+     {
+      "name": "San Diego, CA",
+      "rent": 2926,
+      "sizeRank": 17
+     },
+     {
+      "name": "Boston, MA",
+      "rent": 3003,
+      "sizeRank": 10
+     },
+     {
+      "name": "New York, NY",
+      "rent": 3350,
+      "sizeRank": 1
+     },
+     {
+      "name": "San Francisco, CA",
+      "rent": 3437,
+      "sizeRank": 12
+     },
+     {
+      "name": "San Jose, CA",
+      "rent": 3779,
+      "sizeRank": 36
+     }
+    ]
+   },
+   "saysNow": "Prices compared with the U.S. average (100): lowest in Arkansas (86.1), Oklahoma (87.2) and West Virginia (87.4); highest in California (111.3), New Jersey (109.9) and Hawaii (109.8) (BEA, 2025). Among the 100 largest metros, typical rent runs from $1,115 a month in McAllen, TX to $3,779 in San Jose, CA (Zillow, 2026-11)."
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
@@ -1535,7 +2294,7 @@
    "topic": "dates",
    "label": "WalletHub: Best Places for Valentine's Day 2026",
    "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Best Places for Valentine’s Day in 2026",
    "modified": "",
    "sig": "20e3a38c41c77e26",
@@ -1547,7 +2306,7 @@
    "topic": "singles",
    "label": "SmartAsset: Where Most People Are Single or Married, 2026",
    "url": "https://smartasset.com/data-studies/single-married-2026",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Where Most People Are Single or Married – 2026 Study",
    "modified": "2026-02-04T16:14:02.000Z",
    "sig": "ed415ee7d881f0f5",
@@ -1559,7 +2318,7 @@
    "topic": "singles",
    "label": "WalletHub: Best & Worst Cities for Singles 2026",
    "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Best &amp; Worst Cities for Singles in 2025",
    "modified": "",
    "sig": "b211e7ac0b611e71",
@@ -1571,7 +2330,7 @@
    "topic": "married",
    "label": "The Knot: average wedding cost",
    "url": "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "This Is the Average Wedding Cost, Backed By Data",
    "modified": "2026-11-04",
    "sig": "6b1aa90b52bc8d71",
@@ -1583,7 +2342,7 @@
    "topic": "married",
    "label": "Self: wedding costs by state",
    "url": "https://www.self.inc/info/average-wedding-costs/",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Average Cost of Weddings: How Couples Pay For It | Self Financial",
    "modified": "2026-10-23",
    "sig": "099184297b6ef1f4",
@@ -1595,7 +2354,7 @@
    "topic": "hiring",
    "label": "BLS: job openings rates by state, 2025",
    "url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": null,
    "modified": null,
    "sig": null,
@@ -1607,7 +2366,7 @@
    "topic": "business",
    "label": "WalletHub: Best Large Cities to Start a Business 2026",
    "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Best Large Cities to Start a Business (2026)",
    "modified": "",
    "sig": "a8660423aa10b904",
@@ -1619,7 +2378,7 @@
    "topic": "fortune500",
    "label": "Fortune: Texas leads Fortune 500 HQs, 2026",
    "url": "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Texas is the new capital of the Fortune 500—taking California’s crown | Fortune",
    "modified": "2026-06-03T13:38:53-00:00",
    "sig": "8f2acd4a820032d3",
@@ -1631,7 +2390,7 @@
    "topic": "business",
    "label": "LendingTree: business applications study",
    "url": "https://www.lendingtree.com/business/small/starting-business-study/",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "title": "Gen Z Fuels Startup Interest | LendingTree",
    "modified": "2026-05-26T11:24:20Z",
    "sig": "5d13a31768f375a9",
@@ -1640,5 +2399,5 @@
    "status": "ok"
   }
  ],
- "generatedAt": "2026-12-22T20:25:54Z"
+ "generatedAt": "2026-12-23T05:19:27Z"
 }
