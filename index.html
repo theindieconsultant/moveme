@@ -4461,7 +4461,14 @@ function sizeBadges(lbl){
 }
 buildBadges(); resize();
 
-(function(){ let m = null; try { m = localStorage.getItem("mm-mode"); } catch (e) {} setMode(m || "love", { quiet: true }); refreshResult(); })();
+// each visit opens on what they chose in the quiz (the most recent one, if they've done both);
+// without a quiz result, on the side they last viewed
+(function(){
+  let m = null; try { m = localStorage.getItem("mm-mode"); } catch (e) {}
+  const done = ["love", "jobs"].map(getRes).filter(Boolean).sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")))[0];
+  if (done) m = done.reason === "jobs" ? "career" : "love";
+  setMode(m || "love", { quiet: true }); refreshResult();
+})();
 // first visit: open the quiz once the map has popped in
 // First visit: pop the quiz up about 6 seconds in. If they're on About or reading a state's sheet
 // at that moment, wait until they're back on the map with nothing open.
