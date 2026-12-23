@@ -1512,6 +1512,21 @@
    "refresh": "On request (live API call), never stored",
    "sources": [],
    "saysNow": "Monie pairs the person's sun sign with their top cities for fun. Horoscopes are entertainment, not data. Location astrology (astrocartography) needs birth date, time and place."
+  },
+  "cost": {
+   "label": "Cost of living",
+   "says": "Prices vary a lot by state. BEA's regional price parities compare each state's prices with the U.S. average, which is 100.",
+   "sources": [
+    [
+     "BEA: Regional Price Parities by State",
+     "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area"
+    ],
+    [
+     "Zillow Research: Zillow Observed Rent Index (ZORI)",
+     "https://www.zillow.com/research/data/"
+    ]
+   ],
+   "top": []
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
