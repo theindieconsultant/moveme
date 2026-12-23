@@ -5808,7 +5808,7 @@ const fq = (label, val, re) => [label, "__f:" + val, re];
 // each opener: when it fits, what Monie says, and the answers to offer (typed answers are matched by the regex)
 const OPENERS = [
   { id: "callback", w: 100, when: c => c.m.pull && c.m.pull.at !== c.m.cbFor && ago(c.m.pull.at) > 30 * 6e4,
-    say: c => c.m.pull.kind === "someone" ? `last time you said someone special is in <b>${esc(c.m.pull.place)}</b>. any news? 👀`
+    say: c => c.m.pull.kind === "someone" ? `last time you said someone special is in <b>${esc(c.m.pull.place)}</b>${c.m.pull.activity ? `, and you were up for ${esc(c.m.pull.activity)}` : ""}. any news? 👀`
       : c.m.pull.kind === "hunt" ? `last time you were actively job hunting. any bites yet?`
       : `last time <b>${esc(c.m.pull.place || "")}</b> was pulling you in for ${esc(c.m.pull.why || "a fresh start")}. still feeling it?`,
     opts: c => c.m.pull.kind === "hunt" ? [fq("interviews lined up 🍀", "cb-int", /interview|offer|yes|bite/), fq("still searching", "cb-search", /still|search|no|not yet/), fq("taking a break", "cb-break", /break|pause|rest/)]
@@ -5842,6 +5842,37 @@ const OPENERS = [
     opts: () => [fq("love wins 💘", "bt-love", /love|heart|person/), fq("work wins 💼", "bt-work", /work|job|career|money/), fq("find me both", "bt-both", /both|either|all/)] },
   { id: "plain", w: 1, when: () => true, say: () => "what should we dig into today?", opts: () => [] }
 ];
+// things to do, by state (well-known, general picks). Ones that match their quiz show first.
+const STATE_FUN = { AL: ["Gulf Shores beaches", "college football Saturdays", "the Huntsville space center"], AK: ["glacier cruises", "northern lights", "hiking & fishing"],
+  AZ: ["Grand Canyon hikes", "desert stargazing", "Sedona red rocks"], AR: ["Ozark hiking", "Hot Springs soaks", "Buffalo River paddling"], CA: ["beach days", "wine country", "national park hikes"],
+  CO: ["hiking", "skiing & snowboarding", "concerts at Red Rocks", "brewery hopping"], CT: ["coastal towns", "fall leaf drives", "New Haven pizza"], DE: ["Rehoboth Beach", "Brandywine Valley gardens", "tax-free shopping"],
+  DC: ["free Smithsonian museums", "monuments at night", "food halls"], FL: ["beach days", "theme parks", "snorkeling in the Keys"], GA: ["Savannah strolls", "North Georgia mountain hikes", "Atlanta’s food scene"],
+  HI: ["snorkeling", "volcano hikes", "surf lessons"], ID: ["hot springs", "river rafting", "skiing"], IL: ["architecture boat tours", "deep dish", "lakefront biking"],
+  IN: ["Indiana Dunes", "the Indy 500", "Brown County fall hikes"], IA: ["county fairs", "river towns", "bike trails"], KS: ["barbecue", "Flint Hills sunsets", "small-town festivals"],
+  KY: ["the bourbon trail", "horse racing", "Mammoth Cave"], LA: ["live jazz", "Cajun & Creole food", "festivals"], ME: ["lobster shacks", "Acadia hikes", "lighthouse drives"],
+  MD: ["crab feasts", "Chesapeake sailing", "Baltimore’s Inner Harbor"], MA: ["Cape Cod beaches", "Boston history walks", "whale watching"], MI: ["Great Lakes beaches", "Mackinac Island", "Detroit’s music scene"],
+  MN: ["lake life", "Boundary Waters canoeing", "Minneapolis music & arts"], MS: ["Delta blues", "Gulf Coast beaches", "Southern food"], MO: ["Kansas City barbecue", "Lake of the Ozarks", "the Gateway Arch"],
+  MT: ["Glacier National Park", "fly fishing", "skiing"], NE: ["Sandhills drives", "Omaha’s food scene", "the sandhill crane migration"], NV: ["Las Vegas shows", "Lake Tahoe", "Red Rock hikes"],
+  NH: ["White Mountains hikes", "fall foliage", "lake days"], NJ: ["Jersey Shore boardwalks", "NYC day trips", "classic diners"], NM: ["hot air balloons", "Santa Fe art", "White Sands"],
+  NY: ["Broadway shows", "Hudson Valley getaways", "Adirondack hikes"], NC: ["Blue Ridge hikes", "Outer Banks beaches", "barbecue"], ND: ["Theodore Roosevelt National Park", "lake fishing", "big prairie skies"],
+  OH: ["Cedar Point roller coasters", "Lake Erie islands", "Hocking Hills hikes"], OK: ["Route 66 drives", "Tulsa’s music scene", "lake days"], OR: ["coast drives", "Portland food carts", "Crater Lake hikes"],
+  PA: ["Philly food & history", "Poconos getaways", "Pittsburgh’s rivers & bridges"], RI: ["Newport sailing", "beaches", "seafood shacks"], SC: ["Charleston’s food scene", "Myrtle Beach", "Lowcountry kayaking"],
+  SD: ["Badlands hikes", "Mount Rushmore", "Black Hills drives"], TN: ["Nashville live music", "Smoky Mountains hikes", "Memphis barbecue & blues"], TX: ["live music", "barbecue", "Hill Country swimming holes"],
+  UT: ["national park hikes", "skiing", "desert stargazing"], VT: ["fall foliage drives", "skiing", "maple everything"], VA: ["Shenandoah hikes", "wineries", "Virginia Beach"],
+  WA: ["Mount Rainier hikes", "coffee & food", "ferry rides"], WV: ["whitewater rafting", "New River Gorge climbing", "mountain cabins"], WI: ["lake life", "cheese & supper clubs", "Door County weekends"],
+  WY: ["Yellowstone", "Grand Teton hikes", "rodeos"] };
+const SCENE_FUN = { "Mountains": ["hiking", "skiing", "mountain towns"], "Beach fronts": ["beach days", "surfing", "sunset walks"], "City skylines": ["live music", "food & drink spots", "museums"],
+  "Trees & Trails": ["hiking", "biking trails", "camping"], "Lakes & Rivers": ["kayaking", "lake days", "fishing"], "Deserts & Canyons": ["canyon hikes", "stargazing", "hot springs"] };
+const SCENE_RE = { "Mountains": /hik|ski|mountain|climb|glacier|rocks/, "Beach fronts": /beach|surf|snorkel|shore|sail|coast/, "City skylines": /music|food|museum|show|jazz|art|broadway|pizza|barbecue/,
+  "Trees & Trails": /hik|trail|bike|biking|camp|park|foliage/, "Lakes & Rivers": /lake|river|kayak|paddl|canoe|raft|fish|ferry|sail/, "Deserts & Canyons": /desert|canyon|red rock|stargaz|hot spring|sands/ };
+const MATTER_FUN = { food: "food & drink spots", arts: "shows & museums", nature: "time outdoors", parks: "national parks", water: "time on the water", mount: "hiking", walk: "exploring neighborhoods" };
+function funFor(c, p){
+  const st = p.type === "state" ? p.value : stateOf(p.label), base = (STATE_FUN[st] || SCENE_FUN[c.r.scene] || ["food & drink spots", "live music", "time outdoors"]).slice();
+  const re = SCENE_RE[c.r.scene], mine = re ? base.filter(a => re.test(lc(a))) : [];
+  const list = mine.concat(base.filter(a => !mine.includes(a)));
+  const extra = (c.r.matters || []).map(k => MATTER_FUN[k]).find(a => a && !list.some(x => lc(x).includes(a.split(" ")[0])));
+  return (extra ? list.slice(0, 3).concat(extra) : list).slice(0, 4);
+}
 function titled(t){ return String(t).replace(/(^|\s)\S/g, x => x.toUpperCase()).replace(/\bThe\b/g, "the"); }
 function openerCtx(){
   const r = getRes(modeReason()), other = getRes(otherReason(r.reason)), m = mem();
@@ -5888,7 +5919,12 @@ async function bothCities(){
 const FOLLOW = {
   // where they're drawn
   "pull-someone": c => { remember({ pull: { kind: "someone", place: c.place.label, at: new Date().toISOString() } });
-    askFollow("ooh 👀 is it long distance right now, or not official yet?", [fq("long distance", "sm-ld", /long|distance|ld/), fq("not official yet", "sm-no", /not|yet|official|maybe/), fq("rather not say", "sm-rns", /rather|private|pass/)]); },
+    c.acts = funFor(c, c.place);
+    askFollow(`love that 💞 what kinds of things would you be up for in ${esc(c.place.label.split(",")[0])}?`,
+      c.acts.map((a, i) => fq(a, "act" + i, new RegExp(lc(a).split(/[ &’']/)[0].replace(/[^a-z]/g, "").slice(0, 5) || "zzz")))); },
+  act0: c => FOLLOW.pickAct(c, 0), act1: c => FOLLOW.pickAct(c, 1), act2: c => FOLLOW.pickAct(c, 2), act3: c => FOLLOW.pickAct(c, 3),
+  pickAct: (c, i) => { const a = c.acts[i], m = mem(); remember({ pull: Object.assign({}, m.pull, { activity: a }) });
+    landPlace(c.place, `${esc(a)}, nice 🙌 i’ll keep that in mind for ${esc(c.place.label.split(",")[0])}. here’s what else i know about it:`); },
   "sm-ld": c => landPlace(c.place, "long distance is a lot. closing the gap is a brave move 💞 here’s what i know about where they are:"),
   "sm-no": c => landPlace(c.place, "a move with a maybe attached. i respect it 😌 here’s the lay of the land:"),
   "sm-rns": c => landPlace(c.place, "fair, your business 🤐 here’s what i know about it:"),
