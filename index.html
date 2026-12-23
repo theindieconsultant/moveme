@@ -4996,13 +4996,13 @@ ftmSend.addEventListener("click", () => {
   const payload = {
     type: "comment", placeType: "feed", topic: "feed the map", map: MODE, page: location.hash || "#map", source: SITE_SOURCE,
     place: F.place.label, state: F.place.st, placeKind: F.place.type, duration: F.long, industry, comment,
-    prefilled: F.prefilled.join(", "), commentType: "",
+    prefilled: F.prefilled.filter(x => x !== "industry").join(", "), commentType: "",
     text: `[${F.long} · ${industry}] ${comment}`   // what an older script saves in the Comments tab
   };
   if (hasText) { try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {} }
   // a recorded note goes out exactly like any other audio note (saved to Drive + the Audio notes tab, emailed, pending review); the extra fields say it came from Feed the Map
   if (clip) TB.send(clip.blob, clip.dur, { name: F.place.type === "city" ? F.place.label.split(",")[0].trim() : F.place.label, st: F.place.st || "", kind: F.place.type === "state" ? "state" : "city" },
-    { topic: "feed the map", duration: F.long, industry, commentType: "", prefilled: F.prefilled.join(", "), text: hasText ? comment : "" });
+    { topic: "feed the map", duration: F.long, industry, commentType: "", prefilled: F.prefilled.filter(x => x !== "industry").join(", "), text: hasText ? comment : "" });
   if (!hasText && clip) payload.comment = `(audio note · 0:${String(Math.min(30, Math.round(clip.dur))).padStart(2, "0")})`;
   window.__ftmLast = payload;
   document.getElementById("ftmHint").textContent = "";
