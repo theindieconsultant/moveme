@@ -3412,7 +3412,7 @@ const RESPONSES_URL = "https://script.google.com/macros/s/AKfycbzLx7BXcheaM9cw2n
 function sendAnswers(r){
   const payload = {
     reason: r.reason || "", scene: r.scene || "", age: r.age || "", sign: r.sign || "", animal: r.animal || "", industries: industryLabels(r), home: r.home || "",
-    places: (r.places || []).map(p => p.label), matters: r.mattersText || [], bucket: r.bucket || [], been: r.been || [], comment: (r.comment || "").slice(0, 1000), source: SITE_SOURCE, via: r.via === "Chat" ? "Chat" : "Quiz"
+    places: (r.places || []).map(p => p.label), matters: r.mattersText || [], lived: r.lived || [], bucket: r.bucket || [], been: r.been || [], comment: (r.comment || "").slice(0, 1000), source: SITE_SOURCE, via: r.via === "Chat" ? "Chat" : "Quiz"
   };
   // text/plain + no-cors keeps this a "simple" request, which Apps Script accepts from any site.
   // The response can't be read in this mode, so failures are silent and never block the visitor.
@@ -3643,7 +3643,7 @@ const mq = document.getElementById("mq"), mqFrame = document.getElementById("mqF
 let mqReady = false, mqQueue = null, mqIsOpen = false, mqReturn = null, mqEditReason = null;
 const mqTheme = () => document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 const mqSend = m => { try { mqFrame.contentWindow.postMessage(m, location.origin); } catch (e) {} };
-const toAns = r => r ? ({ goal: r.reason === "jobs" ? "work" : "love", dist: r.dist, set: r.scene, ind: (r.industries || []).slice(), other: r.industryOther || "", mode: r.mode, sign: r.sign || undefined, animal: r.animal || undefined, home: r.home || "", age: r.age || "", matters: (r.matters || []).slice(), mattersOwn: r.mattersOwn || "", land: Object.assign({}, r.landmarks) }) : {};
+const toAns = r => r ? ({ goal: r.reason === "jobs" ? "work" : "love", dist: r.dist, set: r.scene, ind: (r.industries || []).slice(), other: r.industryOther || "", mode: r.mode, sign: r.sign || undefined, animal: r.animal || undefined, home: r.home || "", lived: (r.lived || []).slice(), age: r.age || "", matters: (r.matters || []).slice(), mattersOwn: r.mattersOwn || "", land: Object.assign({}, r.landmarks) }) : {};
 function mqPreload(){ if (!mqFrame.getAttribute("src")) mqFrame.setAttribute("src", "quiz.html"); }
 function mqOpen(o){
   mqPreload();
@@ -3678,7 +3678,7 @@ function mqSave(a, isNew){
   const reason = a.goal === "work" ? "jobs" : "love", jobs = reason === "jobs";
   const from = isNew ? reason : (mqEditReason || reason), prev = getRes(from) || getRes(reason) || {};
   const result = Object.assign({}, prev, { reason, scene: a.set || null, sign: a.sign || null, animal: a.animal || null, industries: a.ind || [], industryOther: a.other || "",
-    home: a.home || "", dist: a.dist || null, mode: a.mode || null, places: prev.places || [], age: a.age || "", matters: a.matters || [], mattersOwn: a.mattersOwn || "", mattersText: a.mattersText || [], landmarks: a.land || {}, bucket: a.bucket || [], been: a.been || [], comment: prev.comment || "", at: new Date().toISOString() });
+    home: a.home || "", dist: a.dist || null, mode: a.mode || null, places: prev.places || [], lived: a.lived || [], age: a.age || "", matters: a.matters || [], mattersOwn: a.mattersOwn || "", mattersText: a.mattersText || [], landmarks: a.land || {}, bucket: a.bucket || [], been: a.been || [], comment: prev.comment || "", at: new Date().toISOString() });
   if (!isNew && from !== reason) { delRes(from); mqEditReason = reason; }
   if (result.animal) LS.set("mm-animal", result.animal);
   setRes(reason, result);
@@ -5863,7 +5863,7 @@ function finishChat(){
     places: a.places, age: a.age, home: a.home, comment: a.comment, at: new Date().toISOString() };
   if (a.animal && !jobs) result.animal = a.animal;   // keep the quiz's animal when an answer is edited here
   const had = getRes(a.reason) || {};   // the chat doesn't ask these, so keep what the quiz saved
-  ["matters", "mattersOwn", "mattersText", "landmarks", "bucket", "been"].forEach(k => { if (had[k]) result[k] = had[k]; });
+  ["matters", "mattersOwn", "mattersText", "landmarks", "bucket", "been", "lived"].forEach(k => { if (had[k]) result[k] = had[k]; });
   setRes(a.reason, result);
   sendAnswers({ ...result, via: "Chat" });
   queueLiAsk("Chat", result);   // jobs only: LinkedIn pop-up once the chat is closed
