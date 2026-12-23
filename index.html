@@ -441,10 +441,34 @@
   .tb-msg{margin:8px 0 0;font-size:14px;line-height:1.45;text-align:center;font-weight:700}
   .tb-msg:empty{display:none}
   /* Feed the Map: record instead of typing (only where audio notes are switched on) */
-  .ftm-audio{display:none}
-  .audio-on .ftm-audio{display:block;margin:2px 0 4px}
-  .ftm-or{display:flex;align-items:center;gap:12px;margin:10px 0 10px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
-  .ftm-or::before,.ftm-or::after{content:"";flex:1;height:1px;background:var(--hair,rgba(27,27,47,.2))}
+  /* question 2: "Add a comment" -> choose type or audio -> the chosen input (data-mode on #ftmCm) */
+  .ftm-cm > .ftm-add,.ftm-cm > .ftm-choose,.ftm-cm > .ftm-typed,.ftm-cm > .ftm-audio{display:none}
+  .ftm-cm[data-mode="start"] > .ftm-add{display:flex}
+  .ftm-cm[data-mode="choose"] > .ftm-choose{display:block}
+  .ftm-cm[data-mode="type"] > .ftm-typed{display:block}
+  .ftm-cm[data-mode="audio"] > .ftm-audio{display:block}
+  html:not(.audio-on) .ftm-choice-audio,html:not(.audio-on) .ftm-switch-audio{display:none}
+  .ftm-add{width:100%;justify-content:center;align-items:center;gap:8px;min-height:52px;font-size:16px}
+  .ftm-add .plus{font:700 20px/1 var(--display);margin-top:-2px}
+  .ftm .ftm-choose-q{margin:0 0 8px;font:600 14px/1.3 var(--sans);color:var(--text)}
+  .ftm-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  html:not(.audio-on) .ftm-choices{grid-template-columns:1fr}
+  .ftm-choice{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;padding:12px 14px;
+    border:2px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);transition:transform .15s, box-shadow .15s}
+  .ftm-choice svg{width:30px;height:30px;grid-row:1 / span 2}
+  .ftm-choice b{font:600 15px/1.25 var(--display);letter-spacing:-.01em}
+  .ftm-choice small{font:400 13px/1.4 var(--sans);color:var(--text-subtle)}
+  .ftm-choice:hover,.ftm-choice:focus-visible{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--shadow)}
+  .ftm-choice:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .ftm .ftm-switch{margin:4px 0 0;text-align:right;font-size:13px}
+  /* typing: the switch link sits in the comment box's bottom-left corner, across from the character count */
+  .ftm-typed{position:relative}
+  .ftm .ftm-typed .ftm-switch{position:absolute;left:14px;bottom:5px;margin:0;z-index:1}
+  .ftm .ftm-typed .ftm-switch .ftm-link{font-size:13px}
+  .ftm-switch .ftm-link{display:inline-flex;align-items:center;gap:6px}
+  .ftm-switch .ftm-link svg{width:18px;height:18px}
+  .ftm-audio .ftm-rec{min-height:52px}
+  @media (max-width:560px){ .ftm-choices{grid-template-columns:1fr} }
   .ftm-rec{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
   .ftm-rec svg{width:22px;height:22px;flex:none}
   .ftm-rec small{font-weight:500;opacity:.75}
@@ -2129,16 +2153,29 @@
         <ul class="combo-list" id="ftmPlaceList" role="listbox" hidden></ul>
       </div>
 
-      <label class="ftm-q" for="ftmText"><span class="n" aria-hidden="true">2</span>Add a comment<span class="req" aria-hidden="true">*</span><small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></label>
-      <textarea class="qz-textarea" id="ftmText" maxlength="1000" aria-required="true" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
-      <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
-      <div class="ftm-audio" id="ftmAudio">
-        <div class="ftm-or" aria-hidden="true">or</div>
+      <p class="ftm-q" id="ftmCommentLabel"><span class="n" aria-hidden="true">2</span>Add a comment<span class="req" aria-hidden="true">*</span><small>These comments are viewable by all visitors to this site. Please be respectful, truthful, and speak from your own lived experiences.</small></p>
+      <div class="ftm-cm" id="ftmCm" data-mode="start">
+        <button class="btn btn-primary ftm-add" id="ftmAdd" type="button" aria-describedby="ftmCommentLabel"><span class="plus" aria-hidden="true">+</span> Add a comment</button>
+        <div class="ftm-choose" role="group" aria-labelledby="ftmChooseQ">
+          <p class="ftm-choose-q" id="ftmChooseQ">How would you like to share it?</p>
+          <div class="ftm-choices">
+            <button class="ftm-choice" type="button" data-how="type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="var(--chartreuse)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.8 6.8l3.4 3.4M4 20l4.6-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Type it</b><small>A few lines, up to 1,000 characters</small></button>
+            <button class="ftm-choice ftm-choice-audio" type="button" data-how="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Leave a :30 audio note</b><small>Say it out loud, 30 seconds max</small></button>
+          </div>
+        </div>
+        <div class="ftm-typed">
+          <textarea class="qz-textarea" id="ftmText" maxlength="1000" aria-required="true" aria-labelledby="ftmCommentLabel" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
+          <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
+          <p class="ftm-switch ftm-switch-audio"><button class="ftm-link" type="button" data-how="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Record a :30 audio note instead</button></p>
+        </div>
+        <div class="ftm-audio" id="ftmAudio">
         <button class="btn btn-secondary ftm-rec" id="ftmRec" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Record an audio note instead <small>(:30 max)</small></button>
         <div class="ftm-clip" id="ftmClip" hidden>
           <button class="tb-play" id="ftmPlay" type="button" aria-label="Play your note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/></svg></button>
           <div><b>Audio note ready</b><small id="ftmClipLen">0:00</small></div>
           <div class="ftm-clip-links"><button class="ftm-link" id="ftmClipRe" type="button">re-record</button><button class="ftm-link" id="ftmClipRm" type="button">remove</button></div>
+        </div>
+          <p class="ftm-switch"><button class="ftm-link" type="button" data-how="type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="var(--chartreuse)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.8 6.8l3.4 3.4M4 20l4.6-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Type a comment instead</button></p>
         </div>
       </div>
       <label class="ftm-q ftm-q-sub" for="ftmType">Comment type <span class="opt">(optional)</span></label>
@@ -4777,6 +4814,26 @@ const ftmM = document.getElementById("ftmModal"), ftm = popup(ftmM);
 const ftmSend = document.getElementById("ftmSend"), ftmText = document.getElementById("ftmText"), ftmIndPick = document.getElementById("ftmIndPick"), ftmIndOther = document.getElementById("ftmIndOther");
 const F = { place: null, long: "", prefilled: [], step: 1 };
 let ftmClip = null, ftmClipAudio = null;   // a recorded :30 note, kept until they submit
+// question 2 has four looks: start (blue "Add a comment"), choose (type it / :30 audio), type, audio.
+// Only what's on screen when they submit is sent: the typed comment in "type", the note in "audio".
+const ftmCm = document.getElementById("ftmCm");
+const ftmAudioOn = () => document.documentElement.classList.contains("audio-on");
+function ftmMode(m, focus = true){
+  if (m !== "start" && m !== "choose" && !ftmAudioOn()) m = "type";
+  if (m === "choose" && !ftmAudioOn()) m = "type";
+  ftmCm.dataset.mode = m;
+  if (focus) setTimeout(() => {
+    const t = m === "choose" ? ftmCm.querySelector(".ftm-choice") : m === "type" ? ftmText : m === "audio" ? (ftmClip ? document.getElementById("ftmPlay") : document.getElementById("ftmRec")) : document.getElementById("ftmAdd");
+    if (t) t.focus({ preventScroll: true });
+  }, 30);
+  if (typeof syncFtm === "function") syncFtm();
+}
+document.getElementById("ftmAdd").addEventListener("click", () => ftmMode(ftmAudioOn() ? "choose" : "type"));
+ftmCm.addEventListener("click", e => {
+  const b = e.target.closest("[data-how]"); if (!b) return;
+  if (b.dataset.how === "audio") { ftmMode("audio"); if (!ftmClip) ftmRecord(); }
+  else ftmMode("type");
+});
 const ftmNext = document.getElementById("ftmNext"), ftmBack = document.getElementById("ftmBack"), ftmCancel = document.getElementById("ftmCancel");
 // question 4 is a grid of the quiz's industry cards; ftmInd keeps a select-like .value for the rest of the code
 ftmIndPick.innerHTML = INDUSTRIES.map(([n, ic]) =>
@@ -4853,7 +4910,7 @@ ftmPlayBtn.addEventListener("click", () => {
 });
 function ftmMissing(step){
   const m = [];
-  if (step !== 2) { if (!F.place) m.push("a city or state"); if (ftmText.value.trim().length < 3 && !ftmClip) m.push(document.documentElement.classList.contains("audio-on") ? "a comment or audio note" : "a comment"); }
+  if (step !== 2) { if (!F.place) m.push("a city or state"); const how = ftmCm.dataset.mode; if (!(how === "type" && ftmText.value.trim().length >= 3) && !(how === "audio" && ftmClip)) m.push(how === "audio" ? "an audio note" : how === "type" ? "a comment" : ftmAudioOn() ? "a comment or audio note" : "a comment"); }
   if (step !== 1) { if (!F.long) m.push("how long you were there"); if (!ftmInd.value) m.push("an industry"); }
   return m;
 }
@@ -4870,7 +4927,7 @@ function ftmShowStep(n, focus = true){
   document.getElementById("ftmHint").textContent = "";
   document.querySelector("#ftmModal .ftm-scroll").scrollTop = 0;
   if (n === 2) { const on = ftmIndPick.querySelector('[aria-checked="true"]'), box = ftmIndPick.parentElement; box.scrollTop = on ? Math.max(0, on.offsetTop - box.offsetTop - 8) : 0; }
-  if (focus) setTimeout(() => (n === 2 ? ftmLong : (F.place ? ftmText : ftmPlace.input)).focus({ preventScroll: true }), 40);
+  if (focus) setTimeout(() => (n === 2 ? ftmLong : (F.place ? (ftmCm.dataset.mode === "type" ? ftmText : document.getElementById("ftmAdd").offsetParent ? document.getElementById("ftmAdd") : ftmPlace.input) : ftmPlace.input)).focus({ preventScroll: true }), 40);
 }
 ftmNext.addEventListener("click", () => {
   const m = ftmMissing(1);
@@ -4887,7 +4944,7 @@ function ftmKnown(){
 }
 function resetFtm(){
   const k = ftmKnown(); F.place = null; F.long = ""; F.prefilled = [];
-  ftmPlace.input.value = ""; ftmText.value = ""; ftmClip = null; ftmPaintClip(); document.getElementById("ftmType").value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
+  ftmPlace.input.value = ""; ftmText.value = ""; ftmClip = null; ftmPaintClip(); ftmCm.dataset.mode = "start"; document.getElementById("ftmType").value = ""; ftmInd.value = ""; ftmIndOther.value = ""; ftmIndOther.hidden = true;
   if (k.home) {
     const c = CITIES.find(x => x.label.toLowerCase() === k.home.toLowerCase()), s = STATE_LIST.find(x => x.name.toLowerCase() === k.home.toLowerCase());
     F.place = c ? { type: "city", label: c.label, st: c.st } : s ? { type: "state", label: s.name, st: s.abbr } : { type: "custom", label: k.home, st: "" };
@@ -4906,7 +4963,7 @@ function resetFtm(){
 function openFtm(from){
   resetFtm(); ftm.open(from);
   // start where there's still something to answer
-  setTimeout(() => (F.place ? ftmText : ftmPlace.input).focus({ preventScroll: true }), 60);
+  setTimeout(() => (F.place ? document.getElementById("ftmAdd") : ftmPlace.input).focus({ preventScroll: true }), 60);
 }
 document.getElementById("feedBtn").addEventListener("click", e => openFtm(e.currentTarget));
 // thank-you screen: "Email me a copy". The email goes to the Sheet's script once, to send the copy; it is only
@@ -4943,7 +5000,8 @@ ftmSend.addEventListener("click", () => {
   if (ftmMissing(1).length) { ftmShowStep(1); return; }
   const m = ftmMissing(2);
   if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
-  const comment = ftmText.value.trim().slice(0, 1000), industry = ftmIndustry(), hasText = comment.length >= 3;
+  const how = ftmCm.dataset.mode, clip = how === "audio" ? ftmClip : null;
+  const comment = how === "type" ? ftmText.value.trim().slice(0, 1000) : "", industry = ftmIndustry(), hasText = comment.length >= 3;
   const payload = {
     type: "comment", placeType: "feed", topic: "feed the map", map: MODE, page: location.hash || "#map", source: SITE_SOURCE,
     place: F.place.label, state: F.place.st, placeKind: F.place.type, duration: F.long, industry, comment,
@@ -4952,12 +5010,12 @@ ftmSend.addEventListener("click", () => {
   };
   if (hasText) { try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (e) {} }
   // a recorded note goes out exactly like any other audio note (saved to Drive + the Audio notes tab, emailed, pending review); the extra fields say it came from Feed the Map
-  if (ftmClip) TB.send(ftmClip.blob, ftmClip.dur, { name: F.place.type === "city" ? F.place.label.split(",")[0].trim() : F.place.label, st: F.place.st || "", kind: F.place.type === "state" ? "state" : "city" },
+  if (clip) TB.send(clip.blob, clip.dur, { name: F.place.type === "city" ? F.place.label.split(",")[0].trim() : F.place.label, st: F.place.st || "", kind: F.place.type === "state" ? "state" : "city" },
     { topic: "feed the map", duration: F.long, industry, commentType: document.getElementById("ftmType").value, prefilled: F.prefilled.join(", "), text: hasText ? comment : "" });
-  if (!hasText) payload.comment = `(audio note · 0:${String(Math.min(30, Math.round(ftmClip.dur))).padStart(2, "0")})`;
+  if (!hasText && clip) payload.comment = `(audio note · 0:${String(Math.min(30, Math.round(clip.dur))).padStart(2, "0")})`;
   window.__ftmLast = payload;
   document.getElementById("ftmHint").textContent = "";
-  document.getElementById("ftmDoneText").textContent = `Your ${hasText ? "comment" : "audio note"}${hasText && ftmClip ? " and audio note" : ""} about ${F.place.label} ${hasText && ftmClip ? "are" : "is"} in. Every one makes the map a little smarter for the next person thinking about a move.`;
+  document.getElementById("ftmDoneText").textContent = `Your ${hasText ? "comment" : "audio note"} about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
   document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
   document.getElementById("ftmStepLabel").textContent = ""; ftmCopyView("buttons");
   setTimeout(() => document.getElementById("ftmDoneTitle").focus(), 60);
