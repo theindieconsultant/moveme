@@ -457,9 +457,6 @@
   .soon-wrap .btn:hover{transform:none;box-shadow:3px 3px 0 var(--shadow)}
   .soon-wrap:hover .tip,.soon-wrap .btn:focus-visible + .tip{opacity:1;transform:translate(-50%,0)}
   .page[hidden]{display:none}
-  .maplink{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}
-  .maplink:hover,.maplink[aria-current="page"]{color:var(--text)}
-  .maplink:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle);margin:0 0 8px}
   h1{font-family:var(--display);font-weight:600;text-transform:lowercase;letter-spacing:-.02em;line-height:1.05;margin:0;
      font-size:clamp(30px,6.2vw,72px);max-width:12ch}
@@ -695,6 +692,15 @@
   @media (max-width:760px){ .topbar{padding-left:20px} }
   .topbar .over{margin:0 !important}
   .sheet-in{padding-top:0}
+  .sheet-in>.over{margin-top:10px}
+  .sheet-in>.stickers{margin-top:26px}
+  .sheet-tog{display:flex;gap:4px;padding:4px;border:2px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:2px 2px 0 var(--shadow)}
+  .sheet-tog button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:108px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--text-muted);font:600 14px/1 var(--display);cursor:pointer;transition:background .2s,color .2s}
+  .sheet-tog button:hover{color:var(--text)}
+  .sheet-tog button[aria-pressed="true"]{background:#FF8A65;color:#1B1B2F}
+  .sheet-tog button[data-m="career"][aria-pressed="true"]{background:#D4F25A}
+  .sheet-tog button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .sheet-tog svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .x{position:relative;z-index:3;width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--surface);
     color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--shadow);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
   .x:hover{transform:rotate(90deg)} .x:active{transform:rotate(90deg) translate(2px,2px);box-shadow:none}
@@ -1060,7 +1066,6 @@
     .site .toggle{border:0;background:none;box-shadow:none;padding:6px 4px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--text-subtle) 50%,transparent)}
     .site .toggle:hover,.site .toggle:active{transform:none;box-shadow:none}
     /* hero: no map links, one tidy 13px paragraph */
-    .eyebrow:has(#loveMap){display:none}
     .lede{font-size:13px;line-height:1.55;max-width:none}
     .lede,.lede *{white-space:normal !important}
     .lede .lede-br{display:inline}
@@ -1287,13 +1292,7 @@
     .ms-me span{min-width:0}
     .ms-me b{display:block;font:600 14px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ms-me small{display:block;font:500 12px/1.3 var(--sans);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ms-maps{display:flex;align-items:center;gap:10px;flex:none;font:800 13px/1 var(--sans)}
-    .ms-maps a{color:var(--text);text-decoration:none;padding:12px 0}
-    .ms-maps a[aria-current]{color:var(--link,#2F4BFF);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
-    [data-theme="dark"] .ms-maps a[aria-current]{color:var(--chartreuse)}
-    .ms-maps i{width:2px;height:16px;background:var(--border)}
     /* before the quiz the Love Map | Jobs Map links stay in the intro */
-    body:not(.has-card) .eyebrow:has(#loveMap){display:block !important;margin-top:4px}
     /* after the quiz: the card floats on its own at the top */
     body.has-card #mapView header h1,body.has-card #mapView header .lede,body.has-card #mapView header .eyebrow,body.has-card #quizResult{display:none !important}
     body.has-card #youCard{width:272px !important;max-width:272px !important;margin:10px auto 0 !important}
@@ -1653,7 +1652,7 @@
   <a class="ms-cta" id="msCta" href="#quiz"><span class="ms-q" aria-hidden="true"><i></i><i>?</i></span><b>Which cities move you?</b><span class="ms-go">2-min quiz <span aria-hidden="true">→</span></span></a>
   <div class="ms-res" id="msRes" hidden>
     <button class="ms-me" id="msMe" type="button" aria-label="Show your card"><img id="msAv" src="" alt="" width="38" height="38"><img class="ms-card" id="msCard" src="" alt="" width="46" height="56" hidden><span><b id="msName"></b><small id="msInd"></small></span></button>
-    <a class="ms-retake" id="msRetake" href="#quiz">Retake Quiz</a><nav class="ms-maps" aria-label="Map" hidden><a href="#love-map" id="msLove">Love Map</a><i aria-hidden="true"></i><a href="#career-map" id="msJobs">Jobs Map</a></nav>
+    <a class="ms-retake" id="msRetake" href="#quiz">Retake Quiz</a>
   </div>
 </div>
 
@@ -1681,7 +1680,6 @@
 <div class="page" id="mapView">
   <header>
     <div>
-      <p class="eyebrow">Move ♥ Me · <a class="maplink" href="#love-map" id="loveMap" aria-current="page">Love Map</a> <span aria-hidden="true">|</span> <a class="maplink" href="#career-map" id="careerMap">Jobs Map</a></p>
       <h1 aria-label="fifty states of maybe.">fifty states <span class="refresh-wrap"><button class="refresh" id="refresh" type="button" aria-label="Refresh 10 hot spots" aria-describedby="refreshTip"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="r-under" d="M50.5 22.5 A21 21 0 1 0 53 34"/><path class="r-dots" d="M50.5 22.5 A21 21 0 1 0 53 34"/><path class="r-head" d="M52.5 9.5 L51.6 23.6 L38 21.2"/><path class="r-head-dots" d="M52.5 9.5 L51.6 23.6 L38 21.2"/></svg></button><span class="tip" id="refreshTip" role="tooltip">refresh 10 hot spots</span></span>f <span class="hl">maybe</span>.</h1>
       <p class="lede two" id="lede"><span id="ledeText">Your person, your dream job, your next place of assignment could be anywhere on the map.<span class="lede-br"> </span>Take this quick quiz to <a class="quiz" href="#quiz" data-quiz>Find a city</a> that moves you.</span> <span id="quizCta"><span id="ctaNew">Or start with <a class="quiz" href="#quiz" id="quizLink">a quick quiz</a>,<span class="convo-br">or, have a <a class="quiz" href="#chat" id="chatLink">quick convo</a> with <span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>Monie.</span></span><span id="ctaDone" hidden>Or <a class="quiz" href="#quiz" id="retakeLink">retake the quiz</a>,<span class="convo-br">or, <a class="quiz" href="#chat" id="convoLink">continue the convo</a> with <span class="monie-chip" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 25C8.3 27.4 4.6 33.4 5 40.4c.3 4.2 2 7.8 4.6 10.4.3-4.2 1.4-7.7 3.2-10.7 1.7-2.9 2.6-7.3 1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M50 25c5.7 2.4 9.4 8.4 9 15.4-.3 4.2-2 7.8-4.6 10.4-.3-4.2-1.4-7.7-3.2-10.7-1.7-2.9-2.6-7.3-1.2-15.1Z" fill="#E8673F" stroke-width="2.2"/><path d="M15 25 12.5 6.5 28 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M49 25 51.5 6.5 36 15.5Z" fill="#FF8A65" stroke-width="2.4"/><path d="M16.6 20.5 15.4 11.5l7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M47.4 20.5l1.2-9-7.4 4.6Z" fill="#FFE3DA" stroke="none"/><path d="M12.5 32c0-10.5 8.7-17 19.5-17s19.5 6.5 19.5 17S43.3 49.5 32 49.5 12.5 42.5 12.5 32Z" fill="#FF8A65" stroke-width="2.4"/><path d="M19 38.5c3.2-4.6 8.6-5.4 13-2.4 4.4-3 9.8-2.2 13 2.4-2 6.4-7.2 9.6-13 9.6s-11-3.2-13-9.6Z" fill="#F5F1E8" stroke="none"/><circle cx="13.6" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><circle cx="50.4" cy="26.5" r="3.2" fill="#D4F25A" stroke-width="2"/><ellipse cx="25" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><ellipse cx="39" cy="30.5" rx="2.5" ry="3.1" fill="#1B1B2F" stroke="none"/><circle cx="25.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><circle cx="39.9" cy="29.4" r=".95" fill="#fff" stroke="none"/><path d="M30 36.4h4l-2 2.4Z" fill="#1B1B2F" stroke-width="1.2"/><path d="M32 38.8q-1.5 2.4-3.8 1.2M32 38.8q1.5 2.4 3.8 1.2" fill="none" stroke-width="1.6"/><path d="M18.5 36.5h-7M18.8 39.2l-6.2 2.2M45.5 36.5h7M45.2 39.2l6.2 2.2" fill="none" stroke-width="1.3"/><circle cx="21.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><circle cx="42.5" cy="40.5" r="1.9" fill="#FF8A65" stroke="none" opacity=".7"/><path d="M21 49.5q11 4.6 22 0" fill="none" stroke="#2F4BFF" stroke-width="2.4"/><path d="M32 60c-4.2-2.8-6.5-5.3-6.5-7.8a3.25 3.25 0 0 1 6.5-1.3 3.25 3.25 0 0 1 6.5 1.3c0 2.5-2.3 5-6.5 7.8Z" fill="#2F4BFF" stroke-width="2"/></g></svg></span>Monie.</span></span></span></p>
       <div class="quiz-result" id="quizResult" hidden>
@@ -1846,7 +1844,7 @@
     <!-- 1 · love or jobs -->
     <section class="qz-screen" data-step="1" hidden>
       <h2 id="qzTitle1">which would you move to another state for?</h2>
-      <p class="qz-lede">Just a few more questions.. and then you can toggle between the Love map and Jobs map either way.</p>
+      <p class="qz-lede">Just a few more questions.. and then you can switch between love and jobs facts on any state.</p>
       <div class="qz-choices" id="reasonGroup" role="radiogroup" aria-labelledby="qzTitle1">
         <button class="qz-choice love" type="button" role="radio" aria-checked="false" data-val="love">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54c-1 0-2-.3-2.8-1C15 41.6 7 34 7 23.6 7 16 12.8 10 20.2 10c4.8 0 9 2.5 11.8 6.3C34.8 12.5 39 10 43.8 10 51.2 10 57 16 57 23.6 57 34 49 41.6 34.8 53c-.8.7-1.8 1-2.8 1z" fill="#FF8A65" stroke="#1B1B2F" stroke-width="3" stroke-linejoin="round"/></svg>
@@ -2194,10 +2192,14 @@
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" aria-hidden="true" tabindex="-1">
-  <div class="topbar"><p class="over" id="sOver">dating guide</p><button class="x" id="close" type="button" aria-label="Close">
+  <div class="topbar"><div class="sheet-tog" id="sTog" role="group" aria-label="Show dating facts or career facts">
+      <button type="button" data-m="love" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.8 2.8 12.3 3.2 8.9 3.6 5.6 7.8 3.6 12 7.4c4.200-3.800 8.400-1.800 8.800 1.500.4 3.400-1.800 6.900-8.800 11.600Z"/></svg>love</button>
+      <button type="button" data-m="career" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M8.5 7.500V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.500M3.500 13h17" fill="none"/></svg>jobs</button>
+    </div><button class="x" id="close" type="button" aria-label="Close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5 Q12 12.4 19 18.6 M18.6 5 Q12.2 11.6 5.2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
     </button></div>
   <div class="sheet-in">
+    <p class="over" id="sOver">dating guide</p>
     <h2 class="big" id="sName">colorado</h2>
     <div class="stickers" id="sStickers"></div>
     <hr class="rule">
@@ -2952,7 +2954,9 @@ function buildCareerSheet(abbr){
   animateBars();
 }
 
+function syncSheetTog(){ document.querySelectorAll("#sTog button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === MODE)); }
 function buildSheet(abbr){
+  syncSheetTog();
   if (MODE === "career") return buildCareerSheet(abbr);
   const I = info(abbr), d = I.d, s = I.s;
   document.getElementById("sName").textContent = s.name;
@@ -3113,19 +3117,13 @@ function setMode(m, opts = {}){
   MODE = m === "career" ? "career" : "love";
   try { localStorage.setItem("mm-mode", MODE); } catch (e) {}
   document.body.dataset.mode = MODE;
-  const love = document.getElementById("loveMap"), car = document.getElementById("careerMap");
-  love.toggleAttribute("aria-current", MODE === "love"); car.toggleAttribute("aria-current", MODE === "career");
-  if (MODE === "love") love.setAttribute("aria-current", "page"); else car.setAttribute("aria-current", "page");
-  car.removeAttribute("title");
   ROUTES = routesFor(MODE);
   routeIdx = 0; showRoute();
-  if (typeof closeSheet === "function") closeSheet();
+  if (!opts.keepSheet && typeof closeSheet === "function") closeSheet();
   pinned = false; peek.classList.remove("show"); if (current) { byAbbr[current].g.classList.remove("on"); current = null; }
   if (!opts.quiet) replayMapIntro();
   try { refreshResult(); } catch (e) {}   // each map shows its own quiz result, or the intro + quiz link
 }
-document.getElementById("loveMap").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("love"); });
-document.getElementById("careerMap").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("career"); });
 
 // views: the map (default) and #about
 const aboutView = document.getElementById("about"), mapView = document.getElementById("mapView");
@@ -4117,8 +4115,6 @@ function renderCard(){
     document.getElementById("msInd").textContent = indShort;
     document.getElementById("ycLine").innerHTML = `You’re ${sign ? `a <b>${esc(sign)}</b> ` : "a "}${esc(animalName(sA).toLowerCase())}${indShort ? ` who works in <b>${esc(indShort)}</b>` : ""}. Tap the card to flip it.`;
   }
-  document.getElementById("msLove").toggleAttribute("aria-current", MODE !== "career");
-  document.getElementById("msJobs").toggleAttribute("aria-current", MODE === "career");
   avEl.innerHTML = own && /^data:image\//.test(own) ? `<img src="${own}" alt="">`
     : useAv ? `<img src="${avatarSrc("portrait", slug, animal)}" alt="Your ${aName} avatar${mon ? " dressed for " + esc(((hasJ ? J : L).industries[0] === "Other") ? "work" : (hasJ ? J : L).industries[0].toLowerCase()) : ""}">` : avEl.dataset.base;
 }
@@ -4135,8 +4131,6 @@ showResult = r => {
 document.getElementById("retakeLink").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
 document.getElementById("msCta").addEventListener("click", e => { e.preventDefault(); openQuiz(); });
 document.getElementById("msRetake").addEventListener("click", e => { e.preventDefault(); openQuiz({ retake: true }); });
-document.getElementById("msLove").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("love"); });
-document.getElementById("msJobs").addEventListener("click", e => { e.preventDefault(); if (location.hash === "#about") goMap(e); setMode("career"); });
 document.getElementById("msMe").addEventListener("click", () => { if (location.hash === "#about") goMap(new Event("click")); if (window.mmCrystal) openCardPop(); else document.getElementById("youCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
 document.getElementById("ycScroll").addEventListener("click", e => { e.preventDefault(); document.getElementById("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });   // answers stay saved until they finish again
 refreshResult();
@@ -4175,6 +4169,13 @@ function fillJobs(el, loc, name){
 const openCityBase = openCity;
 openCity = (c, pinG) => { openCityBase(c, pinG); fillJobs(document.getElementById("cmJobs"), `${c.name}, ${c.st}`, c.name); };
 const openSheetBase = openSheet;
+document.getElementById("sTog").addEventListener("click", e => {
+  const b = e.target.closest("button"), st = sheetCtx && sheetCtx.state; if (!b || !st || b.dataset.m === MODE) return;
+  setMode(b.dataset.m, { quiet: true, keepSheet: true });
+  buildSheet(st);
+  fillJobs(document.getElementById("sJobs"), byAbbr[st].s.name, byAbbr[st].s.name);
+  sheet.scrollTop = 0; setTimeout(animateBars, 60);
+});
 openSheet = abbr => { openSheetBase(abbr); const s = byAbbr[abbr] && byAbbr[abbr].s; if (s) fillJobs(document.getElementById("sJobs"), s.name, s.name); };
 
 const LI_RE = /(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([A-Za-z0-9\-_%]{2,100})\/?/i;
@@ -5065,13 +5066,11 @@ ftmSend.addEventListener("click", () => {
     .m-menu button + button{border-top:1px solid var(--hair)}
     /* footer */
     /* intro eyebrow ("move ♥ me · love map | jobs map") is gone on phones, light and dark */
-    .eyebrow:has(#loveMap),body:not(.has-card) .eyebrow:has(#loveMap){display:none !important}
     #mapView.page{padding-bottom:0 !important}
     footer{display:flex;justify-content:center;text-align:center;margin-top:0 !important;padding:12px 16px calc(30px + env(safe-area-inset-bottom)) !important;font-size:11px}
     .mc-fab{bottom:calc(var(--ftH,70px) + 14px) !important}
     footer .foot-old{display:none}
     footer .foot-est{display:inline;padding-left:0}
-    .ms-maps[hidden]{display:none}
     .ms-res{background:var(--chartreuse) !important;color:#1B1B2F}
     .ms-me,.ms-me b,.ms-me small{color:#1B1B2F !important}
     .ms-retake,[data-theme="dark"] .ms-retake{color:var(--cobalt,#2F4BFF)}
