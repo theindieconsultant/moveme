@@ -5774,11 +5774,199 @@ function startChat(opts = {}){
   }
   STEPS[stepName()].ask();
 }
+
+// ================= Monie's openers (returning visitors) =================
+// Rules: never announce status ("your map is all set"). Open with one specific thing they told us, ask ONE question,
+// follow up at most twice, then land something useful (data, a place, the map). Rotate openers, never the same one twice
+// in a row, and come back to what they told Monie last time. Memory stays in this browser only (mm-monie-mem).
+const MEM_KEY = "mm-monie-mem";
+const mem = () => LS.get(MEM_KEY) || {};
+const remember = o => LS.set(MEM_KEY, Object.assign(mem(), o));
+const LANDMARK_ST = { "grand canyon": "AZ", "statue of liberty": "NY", "golden gate bridge": "CA", "yellowstone": "WY", "mount rushmore": "SD", "niagara falls": "NY",
+  "french quarter": "LA", "space needle": "WA", "gateway arch": "MO", "denali": "AK", "kīlauea volcano": "HI", "everglades": "FL", "crater lake": "OR", "delicate arch": "UT",
+  "white sands": "NM", "maroon bells": "CO", "the alamo": "TX", "the bean": "IL", "liberty bell": "PA", "lincoln memorial": "DC", "hollywood sign": "CA",
+  "the las vegas strip": "NV", "great smoky mountains": "TN", "acadia lighthouse": "ME" };
+const MATTER_KEY = { "reasonable cost of living": "cost", "best places to raise kids": "kids", "access to top jobs": "jobs", "finding community": "community", "walkable cities": "walk",
+  "best food & drink hubs": "food", "access to nature": "nature", "near major cities": "bigcity", "near arts & theaters": "arts", "safe neighborhoods": "safe",
+  "family-friendly neighborhoods": "family", "near water & beaches": "water", "near mountains": "mount", "near national parks": "parks" };
+// which of Monie's notes answers each "what matters" pick (no entry = she has no numbers for it yet, and says so)
+const MATTER_TOPIC = { kids: "family", family: "family", community: "singles", food: "dates", arts: "dates", walk: "dates", bigcity: "dates", jobs: "hiring" };
+const SCENE_SAY = { "Mountains": "mountains", "Beach fronts": "the beach", "City skylines": "city lights", "Trees & Trails": "trees & trails", "Lakes & Rivers": "lakes & rivers", "Deserts & Canyons": "desert sun" };
+const DIST_SAY = { near: "within a day’s drive", region: "in your region", coast: "coast to coast", any: "anywhere at all" };
+const MODE_SAY = { on: "in person", hyb: "a mix of home and office", rem: "from anywhere" };
+const lc = t => String(t || "").toLowerCase();
+const stName = ab => (STATE_LIST.find(x => x.abbr === ab) || {}).name || ab;
+const stateOf = label => (String(label || "").match(/,\s*([A-Z]{2})\b/) || [])[1];
+const statePlace = ab => ({ type: "state", value: ab, label: stName(ab) });
+const animalWord = k => ({ bluejay: "blue jay" })[k] || k || "";
+const ago = iso => iso ? Date.now() - new Date(iso).getTime() : Infinity;
+function helloLine(c){
+  const who = c.r.animal ? `, ${animalWord(c.r.animal)}` : "", t = ago(c.m.seen);
+  return t < 6 * 36e5 ? `hey again${who} 👋🏽` : t < 7 * 864e5 ? `good to see you again${who} 💛` : t < Infinity ? `it’s been a minute${who}! welcome back 💛` : `welcome back${who} 👋🏽`;
+}
+const fq = (label, val, re) => [label, "__f:" + val, re];
+// each opener: when it fits, what Monie says, and the answers to offer (typed answers are matched by the regex)
+const OPENERS = [
+  { id: "callback", w: 100, when: c => c.m.pull && c.m.pull.at !== c.m.cbFor && ago(c.m.pull.at) > 30 * 6e4,
+    say: c => c.m.pull.kind === "someone" ? `last time you said someone special is in <b>${esc(c.m.pull.place)}</b>. any news? 👀`
+      : c.m.pull.kind === "hunt" ? `last time you were actively job hunting. any bites yet?`
+      : `last time <b>${esc(c.m.pull.place || "")}</b> was pulling you in for ${esc(c.m.pull.why || "a fresh start")}. still feeling it?`,
+    opts: c => c.m.pull.kind === "hunt" ? [fq("interviews lined up 🍀", "cb-int", /interview|offer|yes|bite/), fq("still searching", "cb-search", /still|search|no|not yet/), fq("taking a break", "cb-break", /break|pause|rest/)]
+      : c.m.pull.kind === "why" ? [fq("yes, still 💛", "cb-still", /yes|still|yeah|totally/), fq("not so much", "cb-change", /not|no|less|nah|change/)]
+      : [fq("it’s getting serious 💞", "cb-yes", /serious|yes|good|great|love/), fq("still figuring it out", "cb-maybe", /figur|maybe|not sure|idk|still/), fq("change of plans", "cb-change", /change|over|different|new|no/)],
+    seen: c => remember({ cbFor: c.m.pull.at }) },
+  { id: "places", w: 60, love: true, when: c => (c.r.places || []).length,
+    say: c => `last time <b>${esc(c.r.places[0].label)}</b> was on your radar. what’s pulling you there?`,
+    opts: () => [fq("someone’s there 💞", "pull-someone", /someone|partner|person|bf|gf|boyfriend|girlfriend|crush|date|ex\b/), fq("the scenery", "pull-scenery", /scen|view|mountain|beach|nature|outdoor/),
+      fq("a fresh start", "pull-fresh", /fresh|new|start|change|reset/), fq("just curious", "pull-curious", /curious|idk|dunno|not sure|just/)] },
+  { id: "bucket", w: 50, when: c => (c.r.bucket || []).some(b => LANDMARK_ST[lc(b)]),
+    say: c => `you’ve got <b>${esc(titled(c.bucket))}</b> on your bucket list. are we talking a trip, or living near it?`,
+    opts: () => [fq("a trip ✈️", "bk-trip", /trip|visit|vacation|travel/), fq("living near it", "bk-live", /live|living|move|near/), fq("honestly, both", "bk-live", /both/)] },
+  { id: "been", w: 35, when: c => (c.r.been || []).some(b => LANDMARK_ST[lc(b)]),
+    say: c => `you’ve already been to <b>${esc(titled(c.been))}</b>. could you see yourself living near it?`,
+    opts: () => [fq("yes, for good", "bn-yes", /yes|yeah|for good|live|could/), fq("visit only", "bn-visit", /visit|no|nah|only/), fq("maybe", "bn-maybe", /maybe|not sure|idk/)] },
+  { id: "matters", w: 40, when: c => (c.r.mattersText || []).length,
+    say: c => `you said <b>${esc(c.r.mattersText[0])}</b> matters most to you. must-have, or nice-to-have?`,
+    opts: () => [fq("must-have", "mt-must", /must|need|deal|non.?neg|yes/), fq("nice-to-have", "mt-nice", /nice|bonus|not really|optional/)] },
+  { id: "scene", w: 30, love: true, when: c => c.r.scene,
+    say: c => `${SCENE_SAY[c.r.scene] || lc(c.r.scene)}${c.r.dist ? ", " + DIST_SAY[c.r.dist] : ""}. love the energy. what’s one thing your next place has to have?`,
+    opts: () => [fq("people my age", "mh-singles", /people|singles|age|friends|social/), fq("good schools", "mh-family", /school|kids|family/), fq("great food", "mh-dates", /food|eat|restaurant|drink/), fq("a job lined up", "mh-hiring", /job|work|career/)] },
+  { id: "hunt", w: 60, jobs: true, when: c => c.r.reason === "jobs",
+    say: c => `you’re in <b>${esc(listText(industryLabels(c.r)) || "your field")}</b>${c.r.mode ? ", working " + MODE_SAY[c.r.mode] : ""}. are you job hunting right now, or planning ahead?`,
+    opts: () => [fq("actively looking", "hn-active", /active|now|looking|yes|hunting/), fq("planning ahead", "hn-plan", /plan|ahead|later|next/), fq("just exploring", "hn-explore", /explor|curious|browse|just/)] },
+  { id: "remote", w: 65, jobs: true, when: c => c.r.mode === "rem",
+    say: () => `you can work from anywhere, so the whole map is yours. what would make a city worth it?`,
+    opts: () => [fq("people my age", "mh-singles", /people|age|friends|social|single/), fq("the outdoors", "rm-out", /outdoor|nature|mountain|beach|trail/), fq("family nearby", "rm-family", /family|parents|mom|dad/), fq("lower costs", "rm-cost", /cost|cheap|afford|rent/)] },
+  { id: "both", w: 70, when: c => c.both,
+    say: c => `you’ve done both maps: ${esc(SCENE_SAY[c.love.scene] || "your love picks")} for love, ${esc(listText(industryLabels(c.jobs)) || "your field")} for work. if they pointed to different cities, which wins?`,
+    opts: () => [fq("love wins 💘", "bt-love", /love|heart|person/), fq("work wins 💼", "bt-work", /work|job|career|money/), fq("find me both", "bt-both", /both|either|all/)] },
+  { id: "plain", w: 1, when: () => true, say: () => "what should we dig into today?", opts: () => [] }
+];
+function titled(t){ return String(t).replace(/(^|\s)\S/g, x => x.toUpperCase()).replace(/\bThe\b/g, "the"); }
+function openerCtx(){
+  const r = getRes(modeReason()), other = getRes(otherReason(r.reason)), m = mem();
+  const love = r.reason === "love" ? r : other || {}, jobs = r.reason === "jobs" ? r : other || {};
+  const bucket = (r.bucket || []).find(b => LANDMARK_ST[lc(b)]), been = (r.been || []).find(b => LANDMARK_ST[lc(b)]);
+  return { r, other, both: !!other, love, jobs, m, bucket, been };
+}
+function pickOpener(c){
+  const fits = OPENERS.filter(o => (!o.love || c.r.reason === "love") && (!o.jobs || c.r.reason === "jobs") && o.when(c));
+  const recent = (c.m.recent || []).slice(-3);
+  // fresh openers first; the one used last time never repeats (unless it's the only one)
+  const score = o => o.w - (recent.includes(o.id) ? 50 + 10 * (recent.length - recent.lastIndexOf(o.id)) : 0) - (c.m.last === o.id ? 1000 : 0);
+  return fits.sort((a, b) => score(b) - score(a))[0] || OPENERS[OPENERS.length - 1];
+}
+// what to show after a follow-up lands
+const afterOpen = c => c.both ? MONIE_SAYS.afterBoth : MONIE_SAYS.afterChips(otherReason(c.r.reason));
+function askFollow(lines, opts){
+  CH.follow = opts;
+  say(lines);
+  chips(opts.map(([l, v]) => [l, v]).concat([["something else", "__menu"]]), { quiet: ["__menu"] }, true);
+}
+function landPlace(p, lead){ if (lead) say(lead); aboutPlace(p); }
+function landTopic(k, lead){ if (lead) say(lead); load().then(() => topicAnswer(k)); }
+function landPay(lead){
+  const ind = industryLabels(CH.ctx.jobs).find(i => feed && feed.topics.pay.byIndustry[i]) || industryLabels(CH.ctx.jobs)[0];
+  if (lead) say(lead);
+  load().then(() => feed ? payFor(ind) : feedDown());
+}
+function landMap(lead){ say(lead); chips([["show me my map", "__map"], ["something else", "__menu"]], { quiet: ["__menu"] }, true); }
+function noNumbers(what, lead){
+  logQuestion("Monie has no numbers for: " + what);
+  say([lead, `i don’t have numbers for ${what} yet, so i’ve flagged it as something to add 💌`]);
+  chips([["show me my map", "__map"], ["something else", "__menu"]], { quiet: ["__menu"] }, true);
+}
+async function bothCities(){
+  await load(); if (!feed) return feedDown();
+  const T = feed.topics, LOVE = ["dates", "singles", "married", "family"], WORK = ["fortune500", "business"];
+  const ranks = keys => { const m = {}; keys.forEach(k => (T[k].top || []).slice(0, 10).forEach(([n], i) => { (m[n] = m[n] || []).push(`#${i + 1} ${PEEK_WHAT[k].replace("on my list of ", "for ").replace("best ", "")}`); })); return m; };
+  const L = ranks(LOVE), W = ranks(WORK), hits = Object.keys(L).filter(n => W[n]).slice(0, 4);
+  if (!hits.length) return say("no city tops both sides of my notes yet. the map’s overlap is your best bet 🗺️").then(() => chips([["show me my map", "__map"]], {}, true));
+  await say(["these show up on both sides of my notes 👇", "<ul class=\"mc-jobs\">" + hits.map(n => `<li><b>${esc(n)}</b>: ${esc(L[n][0])}, and ${esc(W[n][0])}</li>`).join("") + "</ul>" + srcLine(T.dates.sources.concat(T.business.sources), "rankings as of 2026") + rateRow("both maps")]);
+  restoreFlowChips();
+}
+const FOLLOW = {
+  // where they're drawn
+  "pull-someone": c => { remember({ pull: { kind: "someone", place: c.place.label, at: new Date().toISOString() } });
+    askFollow("ooh 👀 is it long distance right now, or not official yet?", [fq("long distance", "sm-ld", /long|distance|ld/), fq("not official yet", "sm-no", /not|yet|official|maybe/), fq("rather not say", "sm-rns", /rather|private|pass/)]); },
+  "sm-ld": c => landPlace(c.place, "long distance is a lot. closing the gap is a brave move 💞 here’s what i know about where they are:"),
+  "sm-no": c => landPlace(c.place, "a move with a maybe attached. i respect it 😌 here’s the lay of the land:"),
+  "sm-rns": c => landPlace(c.place, "fair, your business 🤐 here’s what i know about it:"),
+  "pull-scenery": c => { remember({ pull: { kind: "why", why: "the scenery", place: c.place.label, at: new Date().toISOString() } });
+    landMap(`same. a view does a lot of heavy lifting${c.r.scene ? ", and your map already leans " + esc(SCENE_SAY[c.r.scene] || lc(c.r.scene)) : ""}. want to see it?`); },
+  "pull-fresh": c => { remember({ pull: { kind: "why", why: "a fresh start", place: c.place.label, at: new Date().toISOString() } });
+    askFollow("love that. are you moving solo, or bringing people (or pets) along?", [fq("solo", "fr-solo", /solo|alone|just me|myself/), fq("with a partner", "fr-partner", /partner|husband|wife|bf|gf|boyfriend|girlfriend/), fq("with kids", "fr-kids", /kid|child|family/), fq("with a pet 🐾", "fr-pet", /pet|dog|cat/)]); },
+  "fr-solo": () => landTopic("singles", "solo moves are a great way to meet people."),
+  "fr-partner": () => landTopic("dates", "a new city is a whole new set of date nights 💘"),
+  "fr-kids": () => landTopic("family", "then schools and space matter. here’s where families do well:"),
+  "fr-pet": () => noNumbers("pet-friendly cities", "pet people find each other fast 🐶"),
+  "pull-curious": c => { const h = c.r.home && parsePlaces(c.r.home)[0];
+    if (!h) return landPlace(c.place, "curiosity counts 🙂 here’s what i know:");
+    askFollow(`curiosity counts 🙂 want to see how <b>${esc(c.place.label)}</b> compares with <b>${esc(h.label)}</b>, where you are now?`, [fq("yes, compare them", "cu-cmp", /yes|compare|sure|ok/), fq("just show me " + c.place.label, "cu-one", /just|no|only/)]); },
+  "cu-cmp": async c => { await load(); if (!feed) return feedDown();
+    const h = parsePlaces(c.r.home)[0], all = LOVE_KEYS.concat(JOB_KEYS), line = p => { const x = placeHits(p, all); return `<b>${esc(p.label)}</b>: ${x.length ? esc(x.slice(0, 2).map(y => y.text.replace("on my list of ", "")).join("; ")) : "not in my top-10 lists yet"}`; };
+    await say(["side by side 👇", line(c.place) + "<br>" + line(h)]); chips([["show me my map", "__map"], ["something else", "__menu"]], { quiet: ["__menu"] }, true); },
+  "cu-one": c => landPlace(c.place),
+  // bucket list and been there
+  "bk-trip": c => askFollow("a trip it is ✈️ who’s coming with you?", [fq("just me", "bk-go", /me|solo|alone/), fq("my person 💞", "bk-go", /person|partner|bf|gf|husband|wife/), fq("friends", "bk-go", /friend|crew|group/)]),
+  "bk-go": c => landPlace(statePlace(LANDMARK_ST[lc(c.bucket)]), `love it. and if a trip ever turns into a move, here’s what i know about ${esc(stName(LANDMARK_ST[lc(c.bucket)]))}:`),
+  "bk-live": c => landPlace(statePlace(LANDMARK_ST[lc(c.bucket)]), `big dreams 🌄 ${esc(titled(c.bucket))} is in ${esc(stName(LANDMARK_ST[lc(c.bucket)]))}. here’s what i know about it:`),
+  "bn-yes": c => landPlace(statePlace(LANDMARK_ST[lc(c.been)]), `then ${esc(stName(LANDMARK_ST[lc(c.been)]))} deserves a closer look:`),
+  "bn-maybe": c => landPlace(statePlace(LANDMARK_ST[lc(c.been)]), `a maybe is a start. here’s what i know about ${esc(stName(LANDMARK_ST[lc(c.been)]))}:`),
+  "bn-visit": () => askFollow("fair, some places are better as memories. what made it worth the trip?", [fq("the views", "mh-map", /view|scen|nature/), fq("the food", "mh-dates", /food|eat/), fq("the people", "mh-singles", /people|friend|locals/), fq("the history", "mh-history", /history|museum|old/)]),
+  // what matters
+  "mt-must": c => { const k = MATTER_KEY[lc(c.r.mattersText[0])], t = MATTER_TOPIC[k];
+    return t ? landTopic(t, "non-negotiable, got it. here’s where that’s strongest:") : noNumbers(esc(c.r.mattersText[0]), "non-negotiable, got it."); },
+  "mt-nice": c => { const rest = (c.r.mattersText || []).slice(1);
+    if (!rest.length) return landMap("so the map gets to surprise you. i like that 😌");
+    askFollow("so what’s the real dealbreaker?", rest.map((t, i) => fq(t, "mt-pick" + (i + 1), new RegExp(lc(t).split(" ")[0])))); },
+  "mt-pick1": c => FOLLOW.pickMatter(c, c.r.mattersText[1]), "mt-pick2": c => FOLLOW.pickMatter(c, c.r.mattersText[2]),
+  pickMatter: (c, t) => { const k = MATTER_TOPIC[MATTER_KEY[lc(t)]]; return k ? landTopic(k, `${esc(lc(t))}, noted as the dealbreaker.`) : noNumbers(esc(lc(t)), `${esc(lc(t))}, noted as the dealbreaker.`); },
+  // must-haves (also used by other openers)
+  "mh-singles": () => landTopic("singles", "people first. good call."),
+  "mh-family": () => landTopic("family", "schools and space, noted."),
+  "mh-dates": () => landTopic("dates", "a fellow foodie 🍜 the best date-night cities lean hard on restaurants:"),
+  "mh-hiring": () => landTopic("hiring", "smart. a job makes a move real."),
+  "mh-map": () => landMap("views it is. your map already leans that way. want to see it?"),
+  "mh-history": () => noNumbers("history and museums", "a history buff, love that."),
+  // work
+  "hn-active": c => { const h = c.r.home && parsePlaces(c.r.home)[0];
+    askFollow(`let’s get you some leads. staying near ${h ? "<b>" + esc(h.label) + "</b>" : "home"}, or open to a move?`, [fq("staying close", "hn-close", /close|stay|near|home/), fq("open to a move", "hn-move", /open|move|anywhere|yes/)]); },
+  "hn-close": c => { remember({ pull: { kind: "hunt", at: new Date().toISOString() } }); const st = stateOf(c.r.home);
+    return st ? landPlace(statePlace(st), "staying close. here’s how your state looks for work:") : landTopic("hiring", "staying close. here’s who’s hiring:"); },
+  "hn-move": () => { remember({ pull: { kind: "hunt", at: new Date().toISOString() } }); landPay("open to a move, love it. here’s where your field pays the most:"); },
+  "hn-plan": () => askFollow("smart. what’s the timeline?", [fq("this year", "hn-time", /this year|soon|2026|months/), fq("next year", "hn-time", /next|2027/), fq("someday", "hn-time", /someday|eventually|later/)]),
+  "hn-time": () => landTopic("hiring", "noted. here’s where openings are strongest right now, so you can watch them:"),
+  "hn-explore": () => askFollow("browsing is how good moves start 👀 pay or openings first?", [fq("pay", "hn-pay", /pay|money|salary/), fq("openings", "hn-time", /open|job|hiring/)]),
+  "hn-pay": () => landPay(""),
+  "rm-out": () => landMap("then your map is your best friend. want to see it?"),
+  "rm-family": () => { CH.awaitPlace = true; say("family nearby, love that. what state or city are they in?"); chips([["something else", "__menu"]], { quiet: ["__menu"] }, true); },
+  "rm-cost": () => noNumbers("cost of living", "i hear you."),
+  // both maps
+  "bt-love": () => landTopic("dates", "heart first 💘 here’s where love has the edge:"),
+  "bt-work": () => landPay("work first. here’s where your field pays the most:"),
+  "bt-both": () => bothCities(),
+  // coming back to what they said last time
+  "cb-yes": c => { const p = parsePlaces(c.m.pull.place || "")[0]; return p ? landPlace(p, "love that for you 💞 here’s what i know about where they are:") : landMap("love that for you 💞"); },
+  "cb-still": c => { const p = parsePlaces(c.m.pull.place || "")[0]; return p ? landPlace(p, "love that. here’s the latest i have on it:") : landMap("love that."); },
+  "cb-maybe": () => landMap("no rush. i’m here when you know more."),
+  "cb-change": () => { CH.awaitPlace = true; LS.set(MEM_KEY, Object.assign(mem(), { pull: null })); say("plot twist! where’s your heart pointing now?"); chips([["something else", "__menu"]], { quiet: ["__menu"] }, true); },
+  "cb-int": () => landPay("ooh, good luck 🍀 before you negotiate, here’s what your field pays:"),
+  "cb-search": () => landTopic("hiring", "keep going. here’s who’s hiring right now:"),
+  "cb-break": () => landMap("rest is part of it. i’ll be here when you’re ready.")
+};
 function greetBack(){
   gen++; log.innerHTML = ""; clearChips(); queue = Promise.resolve();
-  const r = getRes(modeReason()), other = otherReason(r.reason), both = !!getRes(other);
-  CH = { A: Object.assign(blank(), r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut() };
-  say(MONIE_SAYS.hiAgain(r.reason, both)).then(() => chips(both ? MONIE_SAYS.afterBoth : MONIE_SAYS.afterChips(other)));
+  const c = openerCtx(), o = pickOpener(c);
+  c.place = (c.r.places || [])[0];
+  CH = { A: Object.assign(blank(), c.r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut(), ctx: c };
+  lastFlowChips = [afterOpen(c), {}];   // where things land once a follow-up is done
+  const recent = (c.m.recent || []).concat(o.id).slice(-6);
+  remember({ seen: new Date().toISOString(), last: o.id, recent });
+  if (o.seen) o.seen(c);
+  const opts = o.opts(c);
+  if (!opts.length) { say([helloLine(c), o.say(c)]); return chips(afterOpen(c)); }
+  askFollow([helloLine(c), o.say(c)], opts);
 }
 function answer(text, val, shown){ if (!CH) return; const c = CH; queue = queue.then(() => { if (CH === c) answerNow(text, val, shown); }); }
 function answerNow(text, val, shown){
@@ -5787,6 +5975,19 @@ function answerNow(text, val, shown){
     addMsg("u", esc(shown)); clearChips(); const ps = CH.pendingSend; CH.pendingSend = null;
     if (val === "__send" && ps) sendToOwner(ps.q, ps.why);
     afterSend(val === "__send" && !!ps); return logAfterNow();
+  }
+  if (val && val.startsWith("__f:") && FOLLOW[val.slice(4)]) {
+    addMsg("u", esc(shown)); clearChips(); CH.follow = null; const f = FOLLOW[val.slice(4)];
+    Promise.resolve(f(CH.ctx || openerCtx())).catch(() => {}); return logAfterNow();
+  }
+  if (!val && text && CH.follow) {
+    const hit = CH.follow.find(([, , re]) => re && re.test(lc(text)));
+    CH.follow = null;
+    if (hit) return answerNow(text, hit[1], text);
+  }
+  if (!val && text && CH.awaitPlace) {
+    const pl = parsePlaces(text)[0]; CH.awaitPlace = false;
+    if (pl) { addMsg("u", esc(text)); clearChips(); remember({ pull: { kind: "someone", place: pl.label, at: new Date().toISOString() } }); aboutPlace(pl); return logAfterNow(); }
   }
   if (val === "__start") { addMsg("u", esc(shown)); clearChips(); CH.started = true; STEPS.reason.ask("start"); return logAfterNow(); }
   if (val === "__ownerq") { addMsg("u", esc(shown)); clearChips(); CH.awaitOwner = true; say(MONIE_SAYS.ownerWhat); return logAfterNow(); }
@@ -5818,6 +6019,7 @@ function answerNow(text, val, shown){
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
   if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
+  if (val === "__menu") { CH.follow = null; }
   if (val === "__menu") { addMsg("u", esc(shown)); clearChips(); say("here’s what i can answer right now:"); chips(topicChips(), {}, true); return logAfterNow(); }
   if (val === "__map") { addMsg("u", esc(shown)); logChat(); close(); holdHovers(); return; }
   if (val === "__resume") { addMsg("u", esc(shown)); clearChips(); STEPS[stepName()].ask(stepName() === "reason" ? (CH.started ? "start" : "again") : undefined); return logAfterNow(); }
