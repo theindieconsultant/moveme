@@ -485,7 +485,7 @@
   .ftm .ftm-switch{margin:4px 0 0;text-align:right;font-size:13px}
   /* typing: the switch link sits in the comment box's bottom-left corner, across from the character count */
   .ftm-typed{position:relative}
-  .ftm .ftm-typed .ftm-switch{position:absolute;left:14px;bottom:5px;margin:0;z-index:1}
+  .ftm .ftm-typed .ftm-switch{position:static;margin:8px 0 0;text-align:right}
   .ftm .ftm-typed .ftm-switch .ftm-link{font-size:13px}
   .ftm-switch .ftm-link{display:inline-flex;align-items:center;gap:6px}
   .ftm-switch .ftm-link svg{width:18px;height:18px}
@@ -2165,7 +2165,7 @@
         <div class="ftm-say"><p class="ftm-bubble" aria-hidden="true">you got the tea?</p><p class="ftm-anon">Anonymous: no names or emails needed.</p></div>
       </div>
       <h2 id="ftmTitle">Feed the map!</h2>
-      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? If you have useful information that helps create reliable data for people looking to move there. Thanks for your support <svg class="ftm-heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg></p>
+      <p class="ftm-intro" id="ftmIntro">We're using real comments from people who've lived and worked in states and cities people are curious about. You got the tea on your city? Please add useful information that helps create reliable data for people looking to move there. Thanks for your support <svg class="ftm-heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg></p>
       </div>
       <div class="ftm-main">
       <div class="ftm-step" id="ftmStep1">
@@ -2195,7 +2195,7 @@
         <div class="ftm-typed">
           <textarea class="qz-textarea" id="ftmText" maxlength="1000" aria-required="true" aria-labelledby="ftmCommentLabel" placeholder="eg: Tech jobs are plentiful here, but it's competitive."></textarea>
           <p class="count" id="ftmCount" aria-live="polite">0 / 1000</p>
-          <p class="ftm-switch ftm-switch-audio"><button class="ftm-link" type="button" data-how="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Record an audio note (:30 max)</button></p>
+          <p class="ftm-switch ftm-switch-audio"><button class="ftm-link" type="button" data-how="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Record an audio note instead (:30 max)</button></p>
         </div>
         <div class="ftm-audio" id="ftmAudio">
         <button class="btn btn-secondary ftm-rec" id="ftmRec" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5" fill="var(--coral)" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Record an audio note <small>(:30 max)</small></button>
