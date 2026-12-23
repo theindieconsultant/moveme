@@ -548,7 +548,7 @@
     {
      "chip": "skip"
     },
-    "what's the cost of living?"
+    "where can i find a good dentist?"
    ],
    "expect": [
     "data we’re still working on",
@@ -686,7 +686,7 @@
     {
      "chip": "skip"
     },
-    "what's the cost of living?",
+    "where can i find a good dentist?",
     {
      "chip": "no thanks"
     }
@@ -878,6 +878,28 @@
    "name": "screen readers: log, labels and hidden dots",
    "steps": [],
    "a11y": true
+  },
+  {
+   "name": "cost of living has numbers with sources",
+   "steps": [
+    "what's the cost of living like?"
+   ],
+   "expect": [
+    "here’s what things cost",
+    "U.S. average \\(100\\)",
+    "BEA",
+    "Zillow"
+   ]
+  },
+  {
+   "name": "a place includes its prices and rent",
+   "steps": [
+    "tell me about Denver"
+   ],
+   "expect": [
+    "vs. the U.S. average of 100",
+    "typical rent \\$[0-9,]+/mo"
+   ]
   }
  ]
 }

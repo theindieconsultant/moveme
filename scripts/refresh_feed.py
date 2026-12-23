@@ -266,7 +266,7 @@ def says_now(feed):
         if c.get("metros"):
             a, z = c["metros"][0], c["metros"][-1]
             line += " Among the 100 largest metros, typical rent runs from $%s a month in %s to $%s in %s (Zillow, %s)." % (
-                format(a["rent"], ","), a["name"], format(z["rent"], ","), z["name"], c["rentAsOf"])
+                format(a["rent"], ","), a["name"], format(z["rent"], ","), z["name"], datetime.strptime(c["rentAsOf"], "%Y-%m").strftime("%b %Y"))
         t["cost"]["saysNow"] = line
     for k, v in t.items():
         v.setdefault("saysNow", v.get("says"))

@@ -5317,7 +5317,7 @@ const MONIE_SAYS = {
   // quick answers from the data feed
   noFeed: "sorry, i’m having a hard time pulling that data right now. i’ve logged it and sent it to the site’s owner. you can explore the map on your own, or try asking another way.",
   lead: { dates: "ooh, my favorite topic 💘 here’s what the numbers say:", singles: "here’s where the singles are 👀", family: "for putting down roots 🏡",
-    married: "if you’re planning to say “i do” 💍", hiring: "here’s who’s hiring right now 💼", fortune500: "big-company energy 🏢 here’s where they’re based:", business: "for the founders 🚀" },
+    married: "if you’re planning to say “i do” 💍", cost: "let’s talk money 💸 here’s what things cost:", hiring: "here’s who’s hiring right now 💼", fortune500: "big-company energy 🏢 here’s where they’re based:", business: "for the founders 🚀" },
   payAsk: "which field are you in? i’ll show the states with the highest median pay for the closest common job.",
   payTop: ind => `top states for <b>${ind}</b> by median yearly pay:`,
   payOther: "for other fields, the highest-paying metros overall are Bremerton WA, San Francisco, Seattle, San Jose and Boulder.",
@@ -5610,11 +5610,11 @@ const logAfterNow = () => { const c = CH; queue = queue.then(() => { if (CH === 
 
 // ---------- quick answers from the data feed (shown as text links under a thin line) ----------
 const LABELS = { dates: "Best cities for dates", singles: "Most singles", family: "Best for families", married: "Best to get married",
-  pay: "Highest pay in my industry", hiring: "Who's hiring now", fortune500: "Fortune 500 cities", business: "Start a business", horoscope: "What do the stars say?" };
+  pay: "Highest pay in my industry", hiring: "Who's hiring now", cost: "Cost of living", fortune500: "Fortune 500 cities", business: "Start a business", horoscope: "What do the stars say?" };
 const ROUTES = [
   ["horoscope", /horoscope|astrolog|stars\b/], ["fortune500", /fortune|500|headquarter|\bhq|big compan|corporat/],
   ["business", /business|startup|start-up|entrepreneur|own company|launch/], ["pay", /\bpay\b|salary|salaries|wage|earn|income|highest.?paying/],
-  ["hiring", /hiring|job market|openings|employ/], ["married", /marr(y|ied|iage)|wedding|elope|engag/],
+  ["cost", /cost of living|afford|\brent\b|cheap(est)?|expensive|price(s|y)?\b|living costs/], ["hiring", /hiring|job market|openings|employ/], ["married", /marr(y|ied|iage)|wedding|elope|engag/],
   ["family", /family|kids|children|raise|school|parent/], ["singles", /single|dating pool|meet (people|someone)|odds/],
   ["dates", /\bdates?\b|date night|romant|valentine|restaurant/]];
 const TOPIC_Q = { dates: "Which cities are best for dates?", singles: "Which cities have the most singles?", family: "Which cities are best for starting a family?",
@@ -5693,10 +5693,12 @@ async function topicAnswer(k){
   if (k === "horoscope") { say(MONIE_SAYS.starsAsk); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
   let extra = "";
   if (k === "hiring" && T.live) extra = topList(T.live.states.slice(0, 5).map(s => [s.state, `${s.index} (${s.vsYearAgo >= 0 ? "+" : ""}${s.vsYearAgo} in a year)`]));
+  else if (k === "cost" && T.live && T.live.states) extra = "<b>Lowest prices (U.S. = 100):</b>" + topList(T.live.states.slice(0, 5).map(s => [s.state, String(s.rpp)]))
+    + (T.live.metros ? "<b>Lowest typical rent, 100 largest metros:</b>" + topList(T.live.metros.slice(0, 5).map(m => [m.name, money(m.rent) + "/mo"])) : "");
   else if (k === "business" && T.live) extra = "<b>Fastest-growing states for new businesses:</b>" + topList(T.live.statesByGrowth.slice(0, 5).map(s => [s.state, `+${s.vsYearAgoPct}% vs. a year ago`]));
   else extra = topList(T.top, k === "fortune500" ? v => v + " HQs" : null);
   const fact = (T.facts || [])[0] && !["married", "family", "business"].includes(k) ? `<br><br>${esc(T.facts[0])}` : "";
-  const live = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : `live data updated ${T.live.asOf}`) : "";
+  const live = T.live && T.live.asOf ? (k === "married" ? `CDC data year ${T.live.asOf}` : k === "cost" ? `BEA ${T.live.asOf}${T.live.rentAsOf ? " · Zillow rent " + monthName(T.live.rentAsOf) : ""}` : `live data updated ${T.live.asOf}`) : "";
   const fresh = [T.asOf ? `rankings as of ${T.asOf}` : "", live].filter(Boolean).join(" · ");
   await say([MONIE_SAYS.lead[k] || "here’s what my notes say:", `${esc(T.saysNow || T.says)}${fact}${extra}${reviewNote(k) ? "<br><br>" + esc(reviewNote(k)) : ""}${srcLine(T.sources, fresh)}${rateRow(k)}`]);
   restoreFlowChips();
@@ -5730,6 +5732,13 @@ function placeHits(place, keys){
   const out = [], st = place.type === "state" ? place.value : null, city = place.type === "city" ? norm(place.label) : null;
   for (const k of keys) {
     const T = feed.topics[k];
+    if (k === "cost") {
+      const L = T.live || {}, sts = L.states || [], code = st || (place.label.split(", ")[1] || ""), i = sts.findIndex(r => r.code === code);
+      if (i > -1) out.push({ k, rank: i + 1, text: `prices at ${sts[i].rpp} vs. the U.S. average of 100 (#${i + 1} most affordable of ${sts.length})`, src: `BEA, ${L.asOf}` });
+      const m = city && (L.metros || []).find(x => norm(x.name) === city || norm(x.name).startsWith(city.split(",")[0] + "-") || norm(x.name).startsWith(city.split(",")[0] + ","));
+      if (m) out.push({ k, rank: 0, text: `typical rent ${money(m.rent)}/mo in the ${m.name} metro`, src: `Zillow Research, ${monthName(L.rentAsOf)}` });
+      continue;
+    }
     if (k === "hiring") {
       const rows = (T.live && T.live.states) || [], i = rows.findIndex(r => r.code === (st || (place.label.split(", ")[1] || "")));
       if (i > -1 && i < 10) out.push({ k, rank: i + 1, text: `#${i + 1} of ${rows.length} for job postings vs. before the pandemic`, src: `Indeed Hiring Lab, week of ${T.live.asOf}` });
@@ -5742,7 +5751,8 @@ function placeHits(place, keys){
   }
   return out;
 }
-const LOVE_KEYS = ["dates", "singles", "married", "family"], JOB_KEYS = ["hiring", "fortune500", "business"];
+const monthName = ym => { const [y, m] = String(ym || "").split("-"); return m ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1] + " " + y : String(ym || ""); };
+const LOVE_KEYS = ["dates", "singles", "married", "family"], JOB_KEYS = ["hiring", "fortune500", "business", "cost"];
 function peekLine(){
   if (!feed) return null;
   const jobs = CH.A.reason === "jobs", keys = jobs ? JOB_KEYS : LOVE_KEYS;
@@ -5839,7 +5849,7 @@ const MATTER_KEY = { "reasonable cost of living": "cost", "best places to raise 
   "best food & drink hubs": "food", "access to nature": "nature", "near major cities": "bigcity", "near arts & theaters": "arts", "safe neighborhoods": "safe",
   "family-friendly neighborhoods": "family", "near water & beaches": "water", "near mountains": "mount", "near national parks": "parks" };
 // which of Monie's notes answers each "what matters" pick (no entry = she has no numbers for it yet, and says so)
-const MATTER_TOPIC = { kids: "family", family: "family", community: "singles", food: "dates", arts: "dates", walk: "dates", bigcity: "dates", jobs: "hiring" };
+const MATTER_TOPIC = { cost: "cost", kids: "family", family: "family", community: "singles", food: "dates", arts: "dates", walk: "dates", bigcity: "dates", jobs: "hiring" };
 const SCENE_SAY = { "Mountains": "mountains", "Beach fronts": "the beach", "City skylines": "city lights", "Trees & Trails": "trees & trails", "Lakes & Rivers": "lakes & rivers", "Deserts & Canyons": "desert sun" };
 const DIST_SAY = { near: "within a day’s drive", region: "in your region", coast: "coast to coast", any: "anywhere at all" };
 const MODE_SAY = { on: "in person", hyb: "a mix of home and office", rem: "from anywhere" };
@@ -6042,7 +6052,7 @@ const FOLLOW = {
   "rm-safe": () => noNumbers("safe neighborhoods", "safety first, always."),
   "rm-singles": () => landTopic("singles", "ooh, keeping your options open 👀"),
   "rm-pay": () => landPay("money talks. here’s where your field pays the most:"),
-  "rm-cost": () => noNumbers("cost of living", "i hear you, rent is a lot."),
+  "rm-cost": () => landTopic("cost", "i hear you, rent is a lot."),
   "rm-comm": () => noNumbers("community & diversity", "love that you’re looking for your people."),
   // both maps
   "bt-love": () => landTopic("dates", "heart first 💘 here’s where love has the edge:"),
