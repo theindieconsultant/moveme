@@ -5826,8 +5826,11 @@ const OPENERS = [
     say: c => `you’ve already been to <b>${esc(titled(c.been))}</b>. could you see yourself living near it?`,
     opts: () => [fq("yes, for good", "bn-yes", /yes|yeah|for good|live|could/), fq("visit only", "bn-visit", /visit|no|nah|only/), fq("maybe", "bn-maybe", /maybe|not sure|idk/)] },
   { id: "matters", w: 40, when: c => (c.r.mattersText || []).length,
-    say: c => `you said <b>${esc(c.r.mattersText[0])}</b> matters most to you. must-have, or nice-to-have?`,
-    opts: () => [fq("must-have", "mt-must", /must|need|deal|non.?neg|yes/), fq("nice-to-have", "mt-nice", /nice|bonus|not really|optional/)] },
+    say: c => MATTER_KEY[lc(c.r.mattersText[0])] === "food" ? `you said <b>${esc(c.r.mattersText[0])}</b> matter most to you. what kind of spots would you want to try first?`
+      : `you said <b>${esc(c.r.mattersText[0])}</b> matters most to you. must-have, or nice-to-have?`,
+    opts: c => MATTER_KEY[lc(c.r.mattersText[0])] === "food"
+      ? [fq("top reviewed ⭐", "fd-top", /top|review|rated|best rated/), fq("most ordered in 🥡", "fd-order", /order|deliver|takeout|take out/), fq("best dine-in spots 🍷", "fd-dine", /dine|sit|restaurant|date/), fq("hidden gems 🤫", "fd-gems", /hidden|gem|local|secret/)]
+      : [fq("must-have", "mt-must", /must|need|deal|non.?neg|yes/), fq("nice-to-have", "mt-nice", /nice|bonus|not really|optional/)] },
   { id: "scene", w: 30, love: true, when: c => c.r.scene,
     say: c => `${SCENE_SAY[c.r.scene] || lc(c.r.scene)}${c.r.dist ? ", " + DIST_SAY[c.r.dist] : ""}. love the energy. what’s one thing your next place has to have?`,
     opts: () => [fq("people my age", "mh-singles", /people|singles|age|friends|social/), fq("good schools", "mh-family", /school|kids|family/), fq("great food", "mh-dates", /food|eat|restaurant|drink/), fq("a job lined up", "mh-hiring", /job|work|career/)] },
@@ -5944,13 +5947,21 @@ const FOLLOW = {
     await say(["side by side 👇", line(c.place) + "<br>" + line(h)]); chips([["show me my map", "__map"], ["something else", "__menu"]], { quiet: ["__menu"] }, true); },
   "cu-one": c => landPlace(c.place),
   // bucket list and been there
-  "bk-trip": c => askFollow("a trip it is ✈️ who’s coming with you?", [fq("just me", "bk-go", /me|solo|alone/), fq("my person 💞", "bk-go", /person|partner|bf|gf|husband|wife/), fq("friends", "bk-go", /friend|crew|group/)]),
-  "bk-go": c => landPlace(statePlace(LANDMARK_ST[lc(c.bucket)]), `love it. and if a trip ever turns into a move, here’s what i know about ${esc(stName(LANDMARK_ST[lc(c.bucket)]))}:`),
+  "bk-trip": c => askFollow(`a trip it is ✈️ what time of year are you thinking of visiting ${esc(titled(c.bucket))}?`,
+    [fq("winter ❄️", "bk-winter", /winter|dec|jan|feb|snow/), fq("spring 🌷", "bk-spring", /spring|mar|apr|may/), fq("summer ☀️", "bk-summer", /summer|jun|jul|aug/), fq("fall 🍂", "bk-fall", /fall|autumn|sep|oct|nov/)]),
+  "bk-winter": c => FOLLOW.bkSeason(c, "winter"), "bk-spring": c => FOLLOW.bkSeason(c, "spring"), "bk-summer": c => FOLLOW.bkSeason(c, "summer"), "bk-fall": c => FOLLOW.bkSeason(c, "fall"),
+  bkSeason: (c, season) => { remember({ trip: { landmark: c.bucket, season, at: new Date().toISOString() } });
+    landPlace(statePlace(LANDMARK_ST[lc(c.bucket)]), `${season} at ${esc(titled(c.bucket))}, good call. and if a trip ever turns into a move, here’s what i know about ${esc(stName(LANDMARK_ST[lc(c.bucket)]))}:`); },
   "bk-live": c => landPlace(statePlace(LANDMARK_ST[lc(c.bucket)]), `big dreams 🌄 ${esc(titled(c.bucket))} is in ${esc(stName(LANDMARK_ST[lc(c.bucket)]))}. here’s what i know about it:`),
   "bn-yes": c => landPlace(statePlace(LANDMARK_ST[lc(c.been)]), `then ${esc(stName(LANDMARK_ST[lc(c.been)]))} deserves a closer look:`),
   "bn-maybe": c => landPlace(statePlace(LANDMARK_ST[lc(c.been)]), `a maybe is a start. here’s what i know about ${esc(stName(LANDMARK_ST[lc(c.been)]))}:`),
   "bn-visit": () => askFollow("fair, some places are better as memories. what made it worth the trip?", [fq("the views", "mh-map", /view|scen|nature/), fq("the food", "mh-dates", /food|eat/), fq("the people", "mh-singles", /people|friend|locals/), fq("the history", "mh-history", /history|museum|old/)]),
   // what matters
+  "fd-dine": () => { remember({ food: "best dine-in spots" }); landTopic("dates", "dine-in it is 🍷 here are the top date-night cities. that ranking counts affordable restaurants:"); },
+  "fd-top": () => FOLLOW.food("top reviewed spots"), "fd-order": () => FOLLOW.food("the most ordered-in spots"), "fd-gems": () => FOLLOW.food("hidden gems"),
+  food: what => { remember({ food: what }); logQuestion("Monie has no numbers for: restaurant picks (" + what + ")");
+    say(`${esc(what)}, noted 😋 i don’t have restaurant picks yet, so i’ve flagged it for Heatherlee.`);
+    landTopic("dates", "meanwhile, here are the top date-night cities. that ranking counts affordable restaurants:"); },
   "mt-must": c => { const k = MATTER_KEY[lc(c.r.mattersText[0])], t = MATTER_TOPIC[k];
     return t ? landTopic(t, "non-negotiable, got it. here’s where that’s strongest:") : noNumbers(esc(c.r.mattersText[0]), "non-negotiable, got it."); },
   "mt-nice": c => { const rest = (c.r.mattersText || []).slice(1);
@@ -5961,7 +5972,7 @@ const FOLLOW = {
   // must-haves (also used by other openers)
   "mh-singles": () => landTopic("singles", "people first. good call."),
   "mh-family": () => landTopic("family", "schools and space, noted."),
-  "mh-dates": () => landTopic("dates", "a fellow foodie 🍜 the best date-night cities lean hard on restaurants:"),
+  "mh-dates": () => landTopic("dates", "a fellow foodie 🍜 here are the top date-night cities. that ranking counts affordable restaurants:"),
   "mh-hiring": () => landTopic("hiring", "smart. a job makes a move real."),
   "mh-map": () => landMap("views it is. your map already leans that way. want to see it?"),
   "mh-history": () => noNumbers("history and museums", "a history buff, love that."),
