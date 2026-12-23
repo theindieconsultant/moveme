@@ -4122,7 +4122,7 @@ const showResultBase = showResult;
 showResult = r => {
   const has = !!r && (r.reason === "jobs" || !!r.sign || !!r.animal);
   showResultBase(null);
-  document.getElementById("ledeText").innerHTML = has ? "Your person, your wedding, your dream job might be 1,000 miles away.<span class=\"lede-br\"> </span>Explore the map for your love &amp; career snapshot."
+  document.getElementById("ledeText").innerHTML = has ? '<span class="ph-no">Your person, your wedding, your dream job might be 1,000 miles away.<span class="lede-br"> </span>Explore the map for your love &amp; career snapshot.</span><span class="ph-only">Your person, your dream job, your next place of assignment could be anywhere on the map.</span>'
     : 'Your person, your dream job, your next place of assignment could be anywhere on the map.<span class="lede-br"> </span>Take this quick quiz to <a class="quiz" href="#quiz" data-quiz>Find a city</a> that moves you.';
   document.getElementById("lede").classList.add("two");
   document.getElementById("ctaNew").hidden = true;   // first visit: the "Find a city" link opens the quiz; Monie has her own button document.getElementById("ctaDone").hidden = !has;
@@ -5044,7 +5044,7 @@ ftmSend.addEventListener("click", () => {
     .mc-log{padding-left:var(--mc-left);padding-right:max(16px,calc((100cqw - 1020px) / 2))}
     .mc-chips{padding-left:var(--mc-left)}
   }
-  .m-menu-btn,.m-menu,.foot-est{display:none}
+  .m-menu-btn,.m-menu,.foot-est,.ph-only{display:none}
   /* ===== phones, round 2: the card is just a small thumbnail with a "retake quiz" bubble; map gets the space ===== */
   @media (max-width:600px){
     body.has-card #youCard{display:none !important}
@@ -5079,7 +5079,12 @@ ftmSend.addEventListener("click", () => {
     body.has-card #mapView{padding-top:0 !important}
     body.has-card #mapView .stage{margin-top:0 !important}
     body.has-card .map-vp{margin-top:0 !important}
-    body.has-card #mapView header{padding:0 !important;margin:0 !important;min-height:0 !important;gap:0 !important}
+    /* after the quiz the headline and first line of the intro stay above the map */
+    body.has-card #mapView header{display:block !important;padding:14px 16px 0 !important;margin:0 !important;min-height:0 !important;gap:0 !important}
+    body.has-card #mapView header h1{display:block !important}
+    body.has-card #mapView header .lede{display:block !important;margin-top:8px}
+    .ph-only{display:inline}
+    .ph-no{display:none}
     .ms-retake{flex:none;font:800 14px/1 var(--sans);color:var(--link,#2F4BFF);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px;padding:12px 2px}
     [data-theme="dark"] .ms-retake{color:var(--chartreuse)}
     /* the "#1 of 21" refresher sits inside the map box, centered at its top */
