@@ -455,6 +455,9 @@
     border:2px solid var(--border);border-radius:14px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer;transition:transform .15s, box-shadow .15s}
   .ftm-opt svg{width:24px;height:24px;flex:none}
   .ftm-opt small{font-weight:500;opacity:.8;white-space:nowrap}
+  .ftm .ftm-need{border-color:var(--coral) !important;box-shadow:0 0 0 3px rgba(255,138,101,.35) !important}
+  .ftm #ftmHint:not(:empty){color:var(--ink);font-weight:700}
+  [data-theme="dark"] .ftm #ftmHint:not(:empty){color:var(--text)}
   .ftm-opt-type{background:var(--cobalt);color:#fff}
   .ftm-opt-type svg path:first-child{fill:var(--chartreuse)}
   .ftm-opt-type svg{color:#fff}
@@ -4928,7 +4931,10 @@ function ftmMissing(step){
 function syncFtm(){
   if (document.getElementById("ftmHint").textContent && !ftmMissing(F.step === 2 ? 2 : 1).length) document.getElementById("ftmHint").textContent = "";
   const m1 = ftmMissing(1);   // one screen now: the industry step is gone, so Submit only needs these
-  ftmSend.setAttribute("aria-disabled", String(!!m1.length)); ftmSend.title = m1.length ? "Still needed: " + m1.join(", ") : "";
+  // Submit always looks ready once it shows; pressing it with a field still empty points at that field
+  ftmSend.removeAttribute("aria-disabled"); ftmSend.title = "";
+  if (F.place) document.getElementById("ftmPlaceInput").classList.remove("ftm-need");
+  if (F.long) ftmLong.classList.remove("ftm-need");
   // Submit only shows once there's something to send: a typed comment or a recorded note
   const how = ftmCm.dataset.mode;
   ftmSend.hidden = !((how === "type" && ftmText.value.trim().length >= 3) || (how === "audio" && ftmClip));
@@ -5013,7 +5019,13 @@ ftmM.addEventListener("keydown", e => {   // keep Tab inside the popup (selects 
 }, true);
 ftmSend.addEventListener("click", () => {
   const m = ftmMissing(1);
-  if (m.length) { document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + "."; return; }
+  if (m.length) {
+    document.getElementById("ftmHint").textContent = "Almost there! Still needed: " + m.join(", ") + ".";
+    const pi = document.getElementById("ftmPlaceInput");
+    pi.classList.toggle("ftm-need", !F.place); ftmLong.classList.toggle("ftm-need", !F.long);
+    (!F.place ? pi : !F.long ? ftmLong : null)?.focus();
+    return;
+  }
   const how = ftmCm.dataset.mode, clip = how === "audio" ? ftmClip : null;
   const comment = how === "type" ? ftmText.value.trim().slice(0, 1000) : "", industry = "", hasText = comment.length >= 3;
   const payload = {
