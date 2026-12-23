@@ -1635,7 +1635,13 @@
   .ftm-copy[hidden],.ftm-copied[hidden],#ftmDoneActions[hidden]{display:none}
   .ftm .ftm-copy .ftm-q{margin:0 0 6px}
   .ftm .ftm-copy .ftm-input{margin:0}
-  .ftm .ftm-copy-note{font-size:13px;line-height:1.45;color:var(--text-subtle);margin:8px 0 12px}
+  /* the "email me a copy" form and the "sent" screen: no Monie, just the task */
+  .ftm-done.copying .ftm-done-side,.ftm-done.copied .ftm-done-side{display:none}
+  @media (min-width:900px){ .ftm-done.copying{display:block;max-width:560px;margin:0 auto;padding-top:12px} }
+  .ftm .ftm-copy-note{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.45;letter-spacing:-.01em;color:var(--text);margin:0 0 12px}
+  .ftm .ftm-copy .ftm-input{margin:0 0 16px}
+  .ftm-sent-ico{display:block;width:150px;height:auto;margin:20px auto 14px}
+  .ftm .ftm-sent-title{font:700 clamp(24px,3vw,32px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 12px;color:var(--text)}
   .ftm-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;color:var(--text)}
   .ftm-check em{font-style:normal;color:var(--text-subtle)}
   .ftm-check input{position:absolute;opacity:0;width:1px;height:1px}
@@ -2238,13 +2244,25 @@
       <div class="qz-actions" id="ftmDoneActions"><button class="btn btn-ghost" type="button" id="ftmCopyOpen">Email me a copy</button><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
       <form class="ftm-copy" id="ftmCopy" hidden novalidate>
         <label class="ftm-q" for="ftmEmail">Your email</label>
-        <input class="ftm-input" id="ftmEmail" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" aria-describedby="ftmCopyNote">
         <p class="ftm-copy-note" id="ftmCopyNote">We'll use your email one time, to send you a copy of this comment. It won't be kept, sold, used for anything else or signed up for anything beyond this commenting feature.</p>
-        <label class="ftm-check"><input type="checkbox" id="ftmOptIn"><span class="box" aria-hidden="true"></span><span>Heatherlee may email me in the future to say thanks, ask for more feedback or invite me to paid research. <em>(Optional. If you check this, your email is saved for that.)</em></span></label>
+        <input class="ftm-input" id="ftmEmail" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" aria-describedby="ftmCopyNote">
+        <label class="ftm-check"><input type="checkbox" id="ftmOptIn"><span class="box" aria-hidden="true"></span><span>Heatherlee may email me in the future to say thanks, ask for more feedback or invite me to paid research. <em>(Optional. If you check this, your email is saved for that purpose only.)</em></span></label>
         <p class="qz-hint" id="ftmCopyHint" aria-live="polite"></p>
         <div class="qz-actions"><button class="btn btn-ghost" type="button" id="ftmCopyCancel">Back</button><button class="btn btn-primary" type="submit" id="ftmCopySend">Send my copy <span class="arr" aria-hidden="true">→</span></button></div>
       </form>
       <div class="ftm-copied" id="ftmCopied" hidden>
+        <svg class="ftm-sent-ico" viewBox="0 0 120 100" aria-hidden="true">
+          <circle cx="60" cy="50" r="44" fill="var(--chartreuse)" stroke="var(--ink)" stroke-width="3"/>
+          <g transform="rotate(-8 60 52)">
+            <rect x="28" y="34" width="64" height="42" rx="7" fill="var(--ink)" transform="translate(4 4)"/>
+            <rect x="28" y="34" width="64" height="42" rx="7" fill="var(--cobalt)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M30 38 60 60 90 38" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <circle cx="92" cy="30" r="13" fill="var(--coral)" stroke="var(--ink)" stroke-width="3"/>
+          <path d="M86 30.5l4.2 4.2L98.5 26" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 58h12M4 68h14M10 78h10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h2 class="ftm-sent-title">Your copy is on its way</h2>
         <p id="ftmCopiedText">Sent! Check your inbox in a minute or two.</p>
         <div class="qz-actions"><button class="btn btn-primary" type="button" data-close>Back to the map</button></div>
       </div>
@@ -4994,6 +5012,7 @@ function ftmCopyView(v){   // "buttons" | "form" | "sent"
   document.getElementById("ftmDoneActions").hidden = v !== "buttons";
   ftmCopy.hidden = v !== "form"; document.getElementById("ftmCopied").hidden = v !== "sent";
   document.getElementById("ftmDoneWrap").classList.toggle("copying", v === "form");
+  document.getElementById("ftmDoneWrap").classList.toggle("copied", v === "sent");
 }
 document.getElementById("ftmCopyOpen").addEventListener("click", () => {
   ftmEmail.value = ""; ftmOptIn.checked = false; document.getElementById("ftmCopyHint").textContent = "";
