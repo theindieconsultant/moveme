@@ -4,6 +4,8 @@ Merges the static facts in data/monie-base.json with live pulls (weekly):
   - Indeed Hiring Lab Job Postings Index by state (CC BY 4.0)
   - CDC/NCHS marriage and divorce rates by state (latest year in the PDFs)
   - Census Business Formation Statistics, business applications by state
+  - BEA Regional Price Parities by state (all items, U.S. = 100), read through FRED's public CSVs
+  - Zillow Observed Rent Index (ZORI), typical rent in the 100 largest metros (credit: Zillow Research)
 and a watcher over the article sources (WalletHub, SmartAsset, The Knot ...)
 that flags when a page publishes a new edition, so a person can update the Sheet.
 
@@ -155,6 +157,49 @@ def bfs_live():
     }
 
 
+FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=%sRPPALL"
+ZORI_URLS = ["https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_month.csv",
+             "https://files.zillowstatic.com/research/public_csvs/zori/Metro_zori_uc_sfrcondomfr_sm_sa_month.csv"]
+
+
+def cost_live():
+    """Cost of living: BEA price levels by state (U.S. = 100) and Zillow typical rent in the 100 largest metros."""
+    out, errors = {}, []
+    states, year = [], None
+    for ab, name in NAMES.items():
+        try:
+            rows = list(csv.reader(io.StringIO(get(FRED_CSV % ab.upper(), 30)[0].decode("utf-8"))))
+            last = [r for r in rows[1:] if len(r) > 1 and r[1] not in ("", ".")][-1]
+            states.append({"code": ab.upper(), "state": name, "rpp": round(float(last[1]), 1)})
+            year = max(year or last[0][:4], last[0][:4])
+        except Exception as e:
+            errors.append("BEA %s: %s" % (ab.upper(), str(e)[:80]))
+    if len(states) >= 45:
+        out.update(asOf=year, states=sorted(states, key=lambda x: x["rpp"]))
+    for url in ZORI_URLS:
+        try:
+            rows = list(csv.DictReader(io.StringIO(get(url, 90)[0].decode("utf-8"))))
+            months = [k for k in rows[0] if re.match(r"\d{4}-\d{2}-\d{2}$", k)]
+            metros, month = [], None
+            for row in rows:
+                if row.get("RegionType") != "msa" or not row.get("SizeRank") or int(float(row["SizeRank"])) > 100:
+                    continue
+                val = next(((m, row[m]) for m in reversed(months) if row.get(m)), None)
+                if val:
+                    metros.append({"name": row["RegionName"], "rent": int(round(float(val[1]))), "sizeRank": int(float(row["SizeRank"]))})
+                    month = max(month or val[0], val[0])
+            if len(metros) >= 50:
+                out.update(rentAsOf=month[:7], metros=sorted(metros, key=lambda x: x["rent"]))
+                break
+        except Exception as e:
+            errors.append("Zillow %s: %s" % (url.rsplit("/", 1)[-1], str(e)[:80]))
+    if errors:
+        out["errors"] = errors[:8]
+    if not out.get("states") and not out.get("metros"):
+        raise RuntimeError("; ".join(errors[:3]) or "no cost data")
+    return out
+
+
 def page_signature(html):
     t = html.decode("utf-8", "replace")
     pick = lambda pat: (re.search(pat, t, re.I | re.S) or [None, ""])[1].strip()
@@ -213,6 +258,16 @@ def says_now(feed):
         yo = b.get("usVsYearAgoPct")
         t["business"]["saysNow"] = (t["business"]["says"] + " Latest month (%s): %s U.S. business applications%s. Fastest growth vs. a year ago: %s (Census)."
                                     % (b["asOf"], format(b["us"], ","), "" if yo is None else " (%+.1f%% vs. a year ago)" % yo, fmt_list(fast)))
+    c = t.get("cost", {}).get("live")
+    if c and c.get("states"):
+        lo = ["%s (%s)" % (x["state"], x["rpp"]) for x in c["states"][:3]]
+        hi = ["%s (%s)" % (x["state"], x["rpp"]) for x in c["states"][-3:][::-1]]
+        line = "Prices compared with the U.S. average (100): lowest in %s; highest in %s (BEA, %s)." % (fmt_list(lo), fmt_list(hi), c["asOf"])
+        if c.get("metros"):
+            a, z = c["metros"][0], c["metros"][-1]
+            line += " Among the 100 largest metros, typical rent runs from $%s a month in %s to $%s in %s (Zillow, %s)." % (
+                format(a["rent"], ","), a["name"], format(z["rent"], ","), z["name"], c["rentAsOf"])
+        t["cost"]["saysNow"] = line
     for k, v in t.items():
         v.setdefault("saysNow", v.get("says"))
 
@@ -230,7 +285,7 @@ def main():
     old = ROOT / "data" / "monie-feed.json"
     if old.exists():
         old_feed = json.loads(old.read_text())
-    for topic, key, fn in [("married", "live", cdc_live), ("business", "live", bfs_live)]:
+    for topic, key, fn in [("married", "live", cdc_live), ("business", "live", bfs_live), ("cost", "live", cost_live)]:
         try:
             feed["topics"][topic][key] = fn()
         except Exception as e:
