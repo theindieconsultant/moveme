@@ -3410,6 +3410,7 @@ const SITE_SOURCE = (() => {
 })();
 const RESPONSES_URL = "https://script.google.com/macros/s/AKfycbzLx7BXcheaM9cw2nB7BH8zJ7YU24v8496YyeUmO9jRsvwsoDYGsh-USb8yimJZ_ZcI/exec";
 function sendAnswers(r){
+  if (/^young one/.test(r.age || "")) return;   // under 18: answers stay on their device
   const payload = {
     reason: r.reason || "", scene: r.scene || "", age: r.age || "", sign: r.sign || "", animal: r.animal || "", industries: industryLabels(r), home: r.home || "",
     places: (r.places || []).map(p => p.label), matters: r.mattersText || [], lived: r.lived || [], bucket: r.bucket || [], been: r.been || [], comment: (r.comment || "").slice(0, 1000), source: SITE_SOURCE, via: r.via === "Chat" ? "Chat" : "Quiz"
