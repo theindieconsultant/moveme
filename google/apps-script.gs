@@ -159,10 +159,16 @@ function saveQuiz(ss, d) {
   const sheet = ss.getSheetByName('Responses');
   ensureSource(sheet);
   ensureHeading(sheet, 'via', 'Via');
+  ensureHeading(sheet, 'matters', 'What matters');
+  ensureHeading(sheet, 'bucket', 'Bucket list');
+  ensureHeading(sheet, 'been there', 'Been there');
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
   const valueFor = (heading) => {
     const h = String(heading).toLowerCase();
     if (h.startsWith('time')) return new Date();
+    if (h.includes('matters')) return (d.matters || []).join('; ');
+    if (h.includes('bucket')) return (d.bucket || []).join('; ');
+    if (h.includes('been there')) return (d.been || []).join('; ');
     if (h.includes('source')) return sourceOf(d);
     if (h === 'via' || h.startsWith('via ')) return d.via === 'Chat' ? 'Chat' : 'Quiz';
     if (h.includes('love')) return d.reason || '';
