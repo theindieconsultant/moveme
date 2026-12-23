@@ -438,6 +438,9 @@
   .tb-track span{display:block;height:100%;width:0;background:var(--coral)}
   .tb-len{font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums}
   .tb-tip{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--text-subtle);text-align:center}
+  /* the "don't say names" tip: bold black on a neon (chartreuse) highlight */
+  .tb .tb-tip{font-weight:700;color:var(--ink)}
+  .tb .tb-tip span.hl-tip{background:var(--chartreuse);color:var(--ink);padding:2px 6px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.9}
   .tb-msg{margin:8px 0 0;font-size:14px;line-height:1.45;text-align:center;font-weight:700}
   .tb-msg:empty{display:none}
   /* Feed the Map: record instead of typing (only where audio notes are switched on) */
@@ -1840,7 +1843,7 @@
       <div class="tb-track"><span id="tbTrack"></span></div>
       <span class="tb-len" id="tbLen">0:00</span>
     </div>
-    <p class="tb-tip" id="tbTip">Tip: share what it’s really like there. Please don’t say your name or anyone else’s.</p>
+    <p class="tb-tip" id="tbTip"><span class="hl-tip">Tip: share what it’s really like there. Please don’t say your name or anyone else’s.</span></p>
     <p class="tb-msg" id="tbMsg" role="status"></p>
     <div class="tb-actions" id="tbActions" hidden>
       <button class="btn btn-secondary" id="tbRedo" type="button">Re-record</button>
@@ -3486,7 +3489,11 @@ let TB_PLACE = { name: "this place", st: "", kind: "state" };
 let audioOn = false;
 try { fetch(RESPONSES_URL).then(r => r.text()).then(t => { audioOn = /audio/i.test(t); if (audioOn) document.documentElement.classList.add("audio-on"); }).catch(() => {}); } catch (e) {}
 const TB = (() => {
-  const box = document.getElementById("tb"), card = box.querySelector(".tb-card"), rec = document.getElementById("tbRec"), btn = document.getElementById("tbBtn");
+  const box = document.getElementById("tb");
+  // Safari keeps a fixed pop-up inside the map's layer (it sits under Feed the Map and only covers the map),
+  // so the recorder lives at the top of the page instead of inside #stage
+  if (box.parentElement !== document.body) document.body.appendChild(box);
+  const card = box.querySelector(".tb-card"), rec = document.getElementById("tbRec"), btn = document.getElementById("tbBtn");
   const prog = document.getElementById("tbProg"), time = document.getElementById("tbTime"), bars = document.getElementById("tbBars"), msg = document.getElementById("tbMsg");
   const review = document.getElementById("tbReview"), actions = document.getElementById("tbActions"), play = document.getElementById("tbPlay"), track = document.getElementById("tbTrack"), len = document.getElementById("tbLen");
   const MAX = 30, N = 24; bars.innerHTML = "<i></i>".repeat(N);
