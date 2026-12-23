@@ -5019,14 +5019,22 @@ document.getElementById("ftmCopyOpen").addEventListener("click", () => {
   ftmCopyView("form"); setTimeout(() => ftmEmail.focus(), 40);
 });
 document.getElementById("ftmCopyCancel").addEventListener("click", () => { ftmCopyView("buttons"); document.getElementById("ftmCopyOpen").focus(); });
-ftmCopy.addEventListener("submit", e => {
+ftmCopy.addEventListener("submit", async e => {
   e.preventDefault();
   const email = ftmEmail.value.trim(), last = window.__ftmLast;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { document.getElementById("ftmCopyHint").textContent = "Please enter a valid email address."; ftmEmail.focus(); return; }
   if (!last) return;
   const payload = { type: "feed-copy", email, optIn: ftmOptIn.checked, source: SITE_SOURCE, map: last.map,
     place: last.place, duration: last.duration, industry: last.industry, commentType: last.commentType || "", comment: last.comment };
-  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (err) {}
+  // an audio note goes into the copy as an attachment (the script caps its size)
+  const clip = window.__ftmLastClip;
+  if (clip && clip.blob && clip.blob.size <= 400000) {
+    try {
+      payload.audio = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => res(""); r.readAsDataURL(clip.blob); });
+      payload.mime = clip.blob.type || "audio/webm"; payload.seconds = Math.round(clip.dur || 0);
+    } catch (err) {}
+  }
+  try { fetch(RESPONSES_URL, { method: "POST", mode: "no-cors", keepalive: !payload.audio, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {}); } catch (err) {}
   document.getElementById("ftmCopiedText").textContent = `Sent to ${email}! Check your inbox in a minute or two${ftmOptIn.checked ? ". Thanks for letting Heatherlee stay in touch." : "."}`;
   ftmCopyView("sent"); setTimeout(() => document.querySelector("#ftmCopied .btn").focus(), 40);
 });
@@ -5058,7 +5066,7 @@ ftmSend.addEventListener("click", () => {
   if (clip) TB.send(clip.blob, clip.dur, { name: F.place.type === "city" ? F.place.label.split(",")[0].trim() : F.place.label, st: F.place.st || "", kind: F.place.type === "state" ? "state" : "city" },
     { topic: "feed the map", duration: F.long, industry, commentType: "", prefilled: F.prefilled.filter(x => x !== "industry").join(", "), text: hasText ? comment : "" });
   if (!hasText && clip) payload.comment = `(audio note · 0:${String(Math.min(30, Math.round(clip.dur))).padStart(2, "0")})`;
-  window.__ftmLast = payload;
+  window.__ftmLast = payload; window.__ftmLastClip = hasText ? null : clip;   // the note rides along if they ask for an emailed copy
   document.getElementById("ftmHint").textContent = "";
   document.getElementById("ftmDoneText").textContent = `Your ${hasText ? "comment" : "audio note"} about ${F.place.label} is in. Every one makes the map a little smarter for the next person thinking about a move.`;
   document.getElementById("ftmForm").hidden = true; document.getElementById("ftmDone").hidden = false;
