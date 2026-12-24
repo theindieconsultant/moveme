@@ -3509,6 +3509,7 @@ document.getElementById("signPick").addEventListener("click", e => {
 // from the web address. Sent with every quiz answer, question, comment and feedback ("Source" column in the Sheet).
 const SITE_SOURCE = (() => {
   const h = location.hostname.toLowerCase();
+  if (h.includes("githack")) return "Test branch";
   if (h.includes("lovable")) return "Lovable";   // any *.lovable.app address, whatever the tag says
   const meta = document.querySelector('meta[name="mm-source"]');
   if (meta && meta.content.trim()) return meta.content.trim();
@@ -5725,6 +5726,7 @@ function addMsg(who, html, opts = {}){
   d.insertAdjacentHTML("afterbegin", `<span class="sr-only">${who === "m" ? "Monie" : "You"}: </span>`);
   log.appendChild(d); showMsg(d, follow);
   if (CH && CH.log) { CH.log.push((who === "m" ? "Monie: " : "You: ") + (opts.redact ? "[message removed]" : who === "u" ? scrub(said) : said)); if (who === "u") CH.said++; }
+  if (who === "u" && !opts.redact && !(CH && CH.noLog) && window.HEAR) HEAR.heard(said);   // places + topics they bring up steer "tunes from there"
   return d;
 }
 function say(lines){
@@ -6747,5 +6749,9 @@ document.getElementById("about").addEventListener("click", e => {
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) felt(n); run(n); } }))).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<!-- tunes from there (see hear/tunes.js to change songs) -->
+<link rel="stylesheet" href="hear/hear.css">
+<script src="hear/tunes.js"></script>
+<script src="hear/hear.js"></script>
 </body>
 </html>

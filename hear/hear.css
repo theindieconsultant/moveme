@@ -1,0 +1,181 @@
+/* ===== hear it from them: button, three players, preview bar ===== */
+.hear-btn{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:var(--text);font:600 21px/1.02 var(--display);letter-spacing:-.02em;text-align:left;-webkit-tap-highlight-color:transparent}
+.hear-btn:focus-visible,.hp button:focus-visible,.hp a:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:12px}
+.hear-btn svg{display:block;overflow:visible}
+.hear-btn .ol{stroke:#1B1B2F;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.hear-btn .sh{fill:var(--shadow)}
+#mapView > header > .hear-btn{position:absolute;right:0;bottom:6px;z-index:9}
+body.about-on .hear-btn{display:none}
+
+/* A · the talking pin */
+.hear-a{display:inline-flex;align-items:center;gap:12px}
+.hear-a .ic{width:76px;height:88px;flex:none;transform:rotate(-6deg);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.hear-a:hover .ic{transform:rotate(4deg) translateY(-4px)}
+.hear-a .tx{display:block;position:relative;white-space:nowrap}
+.hear-a .tx b{font-weight:600;display:block}
+.hear-a .tx b + b{margin-top:5px}
+.hear-a .tx::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:5px;border-radius:9px;background:var(--coral);transform:rotate(-1deg)}
+.hear-btn .bar{transform-box:fill-box;transform-origin:center;animation:hearBar 1.1s ease-in-out infinite alternate}
+.hear-btn .bar:nth-of-type(2n){animation-duration:.8s;animation-delay:-.4s}.hear-btn .bar:nth-of-type(3n){animation-duration:.95s;animation-delay:-.7s}
+@keyframes hearBar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+
+/* B · the road sticker */
+.hear-b{width:132px;height:132px}
+.hear-b .spin{transform-origin:66px 66px;animation:hearSpin 11s cubic-bezier(.5,0,.3,1) infinite}
+.hear-b text{font:700 14.6px var(--display);fill:#1B1B2F;letter-spacing:.2px}
+.hear-b .mid{transform-origin:66px 66px;transition:transform .2s}.hear-b:hover .mid{transform:scale(1.08)}
+@keyframes hearSpin{0%,62%{transform:none}100%{transform:rotate(360deg)}}   /* rests upright so the words can be read, then takes a lap */
+
+/* C · the reply */
+.hear-c{width:226px;height:104px}
+.hear-c text{font:600 21px var(--display);letter-spacing:-.4px}
+.hear-c .b1,.hear-c .b2{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.hear-c:hover .b1{transform:rotate(-4deg) translateX(-4px)}.hear-c:hover .b2{transform:rotate(3deg) translateX(4px)}
+
+@media (max-width:1239px){
+  #mapView > header > .hear-btn{position:relative;right:auto;bottom:auto;margin:4px 6px 4px auto}
+}
+@media (max-width:600px){
+  #mapView > header > .hear-btn{display:flex;margin:14px 4px 0 auto}
+  .hear-a .ic{width:50px;height:58px}.hear-btn.hear-a{font-size:16px;gap:9px}.hear-a .tx::after{bottom:-7px;height:4px}
+  .hear-btn.hear-b{width:104px;height:104px;margin-top:4px !important}
+  .hear-btn.hear-c{width:174px;height:80px}
+}
+
+/* ---------- shared player parts ---------- */
+.hp,.hp *{box-sizing:border-box}
+.hp{color:var(--text);font:500 16px/1.5 var(--sans)}
+.hp[hidden]{display:none}
+.hp h2{font:600 24px/1.12 var(--display);letter-spacing:-.02em;margin:0;text-transform:none}
+.hp .why{margin:0;font-weight:700;font-size:14px;line-height:1.35}
+.hp .cap{margin:0;font-weight:700;font-size:20px;line-height:1.52}
+.hp .cap .w{border-radius:5px;padding:1px 3px;margin:0 -3px;color:var(--text-muted);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hp .cap .w.done{color:var(--text)}
+.hp .cap .w.cur{background:var(--chartreuse);color:#1B1B2F}
+.hp .ctl{display:flex;align-items:center;gap:12px}
+.hp .pp{flex:none;width:56px;height:56px;border-radius:50%;border:2.5px solid #1B1B2F;background:var(--cobalt);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:2px 3px 0 #1B1B2F;padding:0}
+.hp .pp:active{transform:translate(2px,3px);box-shadow:none}
+.hp .pp svg{width:24px;height:24px;fill:currentColor}
+.hp .pp .pa{display:none}.hp.playing .pp .pa{display:block}.hp.playing .pp .pl{display:none}
+.hp .wave{flex:1;min-width:0;height:44px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none}
+.hp .wave i{flex:1;min-width:1px;border-radius:2px;background:var(--text-subtle);opacity:.45}
+.hp .wave i.on{background:var(--cobalt);opacity:1}
+[data-theme="dark"] .hp .wave i.on{background:var(--chartreuse)}
+.hp .time{flex:none;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.hp .row{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.hp .nx{border:2px solid var(--border);background:var(--chartreuse);color:#1B1B2F;border-radius:12px;font:700 15px/1.2 var(--sans);min-height:44px;padding:0 16px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.hp .nx:active{transform:translate(3px,3px);box-shadow:none}
+.hp .go{background:none;border:0;padding:0;min-height:44px;font:700 15px/1.2 var(--sans);color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.hp .cl{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0;z-index:2}
+.hp .cl svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
+.hp .smp{margin:0;font-size:13px;line-height:1.4;color:var(--text-muted)}
+.hp-scrim{position:fixed;inset:0;z-index:108;background:rgba(19,18,29,.5)}
+.hp-scrim[hidden]{display:none}
+
+/* the spot on the map that's talking */
+.hear-spot{pointer-events:none}
+.hear-spot .r{fill:none;stroke:var(--cobalt);stroke-width:3;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+[data-theme="dark"] .hear-spot .r{stroke:var(--chartreuse)}
+.hear-spot.live .r{animation:hearRing 1.8s ease-out infinite}.hear-spot .r:nth-child(2){animation-delay:.6s !important}.hear-spot .r:nth-child(3){animation-delay:1.2s !important}
+.hear-spot .d{fill:#fff;stroke:#1B1B2F;stroke-width:2.5;vector-effect:non-scaling-stroke}.hear-spot .e{fill:var(--cobalt)}
+body.hear-a-on .peek,body.hear-a-on .cpeek{display:none !important}
+@keyframes hearRing{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1)}}
+
+/* ---------- A player: the bubble grows out of the pin ---------- */
+.hp-a{position:absolute;z-index:22;width:400px;background:var(--surface);border:2.5px solid var(--border);border-radius:24px;box-shadow:5px 5px 0 var(--shadow);padding:20px 20px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;animation:hearPop .38s cubic-bezier(.3,1.5,.5,1) both}
+.hp-a h2{padding-right:40px}
+.hp-a .tail{position:absolute;width:26px;height:26px;background:var(--surface);border:2.5px solid var(--border);transform:rotate(45deg)}
+.hp-a.right .tail{left:-14.5px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.hp-a.left .tail{right:-14.5px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+@keyframes hearPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+
+/* ---------- B player: road radio ---------- */
+.hp-b{grid-template-columns:minmax(0,1fr);position:absolute;z-index:22;top:-104px;right:0;width:470px;background:var(--coral);color:#1B1B2F;border:2.5px solid #1B1B2F;border-radius:26px;box-shadow:5px 5px 0 var(--shadow);padding:16px;display:grid;gap:14px;animation:hearDrop .35s cubic-bezier(.3,1.3,.5,1) both}
+[data-theme="dark"] .hp-b{border-color:#1B1B2F}
+@keyframes hearDrop{from{opacity:0;transform:translateY(-30px) rotate(2deg)}to{opacity:1;transform:none}}
+.hp-b .top{font:600 17px/1.2 var(--display);letter-spacing:-.02em;min-height:26px;display:flex;align-items:center;padding:0 44px 0 6px}
+.hp-b .cl{top:5px}
+.hp-b .dial{position:relative;height:62px;border:2.5px solid #1B1B2F;border-radius:14px;overflow:hidden;background:#FFFFFF}
+.hp-b .strip{position:absolute;top:0;left:50%;height:100%;display:flex;transition:transform .85s cubic-bezier(.35,1.25,.5,1)}
+.hp-b .strip::after{content:"";position:absolute;bottom:0;left:-520px;right:-520px;height:11px;background:repeating-linear-gradient(90deg,#1B1B2F 0 1.5px,transparent 1.5px 13px)}
+.hp-b .strip span{width:130px;flex:none;text-align:center;font:700 14px/44px var(--sans);color:#4A4A5E;white-space:nowrap}
+.hp-b .strip span.on{color:#1B1B2F;font-weight:800}
+.hp-b .needle{position:absolute;left:50%;top:38px;bottom:0;width:4px;margin-left:-2px;background:var(--cobalt)}
+.hp-b .needle::before{content:"";position:absolute;bottom:0;left:-5px;border:7px solid transparent;border-bottom-color:var(--cobalt);border-top:0}
+.hp-b .scr{background:var(--surface);color:var(--text);border:2.5px solid #1B1B2F;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.hp-b .cap{height:92px;overflow:hidden;position:relative}
+.hp-b .cap .in{display:block;transition:transform .3s}
+.hp-b .wave i{background:#1B1B2F;opacity:.35}.hp-b .wave i.on,[data-theme="dark"] .hp-b .wave i.on{background:#1B1B2F;opacity:1}
+.hp-b .sk{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid #1B1B2F;background:#fff;color:#1B1B2F;padding:0;display:grid;place-items:center;cursor:pointer}
+.hp-b .sk svg{width:18px;height:18px;fill:currentColor}
+.hp-b .smp{color:#1B1B2F}.hp-b .row{justify-content:space-between}
+.hp-b .go{text-decoration-color:#1B1B2F}
+.hp-b.tuning .scr > *{opacity:.25}
+
+/* ---------- C player: big words take over ---------- */
+.hp-c{position:fixed;inset:0;z-index:110;background:#2F4BFF;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:26px clamp(18px,5vw,72px) 26px;overflow:hidden;animation:hearFade .25s both}
+[data-theme="dark"] .hp-c{background:#13121D;color:#F5F1E8}
+@keyframes hearFade{from{opacity:0}to{opacity:1}}
+.hp-c .shape{position:absolute;right:-4%;top:50%;height:96%;width:62%;transform:translateY(-50%);overflow:visible;pointer-events:none}
+.hp-c .shape path{fill:#2440E0;stroke:none}[data-theme="dark"] .hp-c .shape path{fill:#1F2562}
+.hp-c .hd{position:relative;padding-right:60px;display:grid;gap:6px;align-content:start}
+.hp-c .cl{top:18px;right:clamp(10px,4vw,60px)}.hp-c .cl svg{width:26px;height:26px}
+.hp-c .cap{position:relative;align-self:center;font:600 clamp(30px,5vw,66px)/1.22 var(--display);letter-spacing:-.025em;max-width:19ch;text-transform:lowercase}
+.hp-c .cap .w{color:rgba(255,255,255,.72);padding:0 .12em;margin:0 -.12em;border-radius:.16em}
+.hp-c .cap .w.done{color:#fff}.hp-c .cap .w.cur{color:#1B1B2F;background:var(--chartreuse)}
+.hp-c .cap .ph{display:none}.hp-c .cap .ph.on{display:block;animation:hearLine .28s ease-out both}
+@keyframes hearLine{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hp-c .ft{position:relative;display:grid;gap:10px;max-width:760px}
+.hp-c .pp{background:var(--coral);color:#1B1B2F;width:64px;height:64px}
+.hp-c .wave i{background:#fff;opacity:.4}.hp-c .wave i.on,[data-theme="dark"] .hp-c .wave i.on{background:var(--chartreuse);opacity:1}
+.hp-c .smp{color:inherit}.hp-c .nx{border-color:#1B1B2F;box-shadow:3px 3px 0 #1B1B2F}
+
+/* phones + small tablets: A and B open as popups */
+@media (max-width:959px){
+  .hp-a,.hp-b{position:fixed;z-index:110;left:10px !important;right:10px !important;top:auto !important;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:520px;margin:0 auto;max-height:calc(100dvh - 20px);overflow-y:auto;animation:hearUp .32s cubic-bezier(.3,1.2,.5,1) both}
+  .hp-a .tail{display:none}
+  .hp-a .hs{display:block !important}
+  .hp-b{padding:14px;border-radius:24px}
+  .hp-b .strip span{width:112px}
+}
+@keyframes hearUp{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.hp-a .hs{display:none;height:96px;width:100%}
+.hp-a .hs path{fill:var(--cobalt);stroke:var(--border);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.hp-a .hs circle{fill:var(--chartreuse);stroke:#1B1B2F;stroke-width:2.5;vector-effect:non-scaling-stroke}
+@media (max-width:600px){
+  .hp .cap{font-size:19px}.hp h2{font-size:21px}
+  .hp-c .cap{font-size:clamp(30px,9.2vw,44px)}.hp-c .shape{width:130%;right:-15%;height:60%}
+  .hp-b .cap{height:88px}.hp-b .wave{gap:1px}.hp-b .ctl{gap:9px}
+}
+
+/* ---------- preview bar (mockup only) ---------- */
+.hear-pv{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:8px 24px;background:#1B1B2F;color:#fff;font:700 14px/1.3 var(--sans);position:relative;z-index:30}
+.hear-pv .seg{display:flex;gap:6px}
+.hear-pv button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #7F7F88;background:none;color:#fff;font:inherit;cursor:pointer}
+.hear-pv button[aria-pressed="true"]{background:#D4F25A;border-color:#D4F25A;color:#1B1B2F}
+.hear-pv label{display:flex;align-items:center;gap:8px}
+.hear-pv select{min-height:44px;max-width:100%;border-radius:10px;border:2px solid #7F7F88;background:#32323C;color:#fff;font:700 16px var(--sans);padding:0 10px}
+.hear-pv :focus-visible{outline:3px solid #9AA7FF;outline-offset:2px}
+@media (max-width:600px){ .hear-pv{padding:8px 12px}.hear-pv .t{display:none}.hear-pv .seg{width:100%}.hear-pv .seg button{flex:1;padding:0 4px;font-size:13px}.hear-pv label{width:100%}.hear-pv select{flex:1;min-width:0} }
+@media (prefers-reduced-motion:reduce){ .hear-btn *,.hp,.hp *,.hear-spot .r{animation:none !important;transition:none !important}.hear-spot.live .r:first-child{opacity:.8} }
+@media (min-width:960px){ body.hear-b-on .hear-btn{visibility:hidden} }   /* the sticker opens into the radio */
+
+/* ---------- tunes from there: big words + the YouTube player ---------- */
+.hp-c .tn{position:relative;align-self:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,46%);gap:clamp(24px,4vw,64px);align-items:center}
+.hp-c .tn .cap{font-size:clamp(30px,4vw,58px);max-width:none;overflow-wrap:break-word}
+.hp-c .tn-l{margin:18px 0 0;font-size:19px;font-weight:600;line-height:1.45;max-width:34ch}
+.hp-c .tn-v{aspect-ratio:16/9;min-height:200px;border:3px solid #1B1B2F;border-radius:20px;overflow:hidden;background:#070610;box-shadow:6px 6px 0 #1B1B2F}
+[data-theme="dark"] .hp-c .tn-v{border-color:#F5F1E8;box-shadow:6px 6px 0 #2F4BFF}
+.hp-c .tn-v iframe{display:block;width:100%;height:100%;border:0}
+.hp-c .tn-x{display:grid;align-content:center;gap:10px;height:100%;padding:24px;color:#F5F1E8;text-decoration:none;font-size:16px;line-height:1.45}
+.hp-c .tn-x b{font:600 26px/1.15 var(--display);letter-spacing:-.02em}
+.hp a.go{display:inline-flex;align-items:center}
+@media (max-width:959px){ .hp-c .tn{grid-template-columns:minmax(0,1fr);gap:22px;align-self:center} .hp-c .tn-v{width:100%;max-width:640px} .hp-c .tn-l{font-size:17px;margin-top:10px} }
+@media (max-width:600px){ .hp-c .tn .cap{font-size:clamp(26px,8vw,36px)} .hp-c .tn-x{padding:16px;font-size:14px}.hp-c .tn-x b{font-size:20px} }
+@media (max-width:600px) and (max-height:740px){ .hp-c{padding-top:16px;padding-bottom:14px}.hp-c .tn{gap:14px}.hp-c .tn .cap{font-size:23px}.hp-c .tn-l{font-size:15px;margin-top:6px}.hp-c .ft{gap:4px} }
+@media (max-height:560px){ .hp-c{overflow:hidden auto} }
+.hp-c .lk{border:2px solid #fff;background:none;color:#fff;border-radius:12px;font:700 15px/1.2 var(--sans);min-height:44px;padding:0 16px;cursor:pointer}
+[data-theme="dark"] .hp-c .lk{border-color:#F5F1E8;color:#F5F1E8}
+@media (max-width:600px){ .hp-c .ft .row{gap:6px 12px}.hp-c .ft .nx,.hp-c .ft .lk{padding:0 13px;font-size:14.5px}.hp-c .ft .go{font-size:14px} }
+@media (max-width:374px){ .hp-c .ft .nx,.hp-c .ft .lk{padding:0 10px;font-size:13px} }
+@media (hover:hover){ .hp-c .lk:hover{background:#fff;color:#1B1B2F}[data-theme="dark"] .hp-c .lk:hover{background:#F5F1E8;color:#1B1B2F} }
