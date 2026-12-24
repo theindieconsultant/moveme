@@ -1,2 +1,11 @@
-singles pull failed: 2025 states: Expecting value: line 1 column 1 (char 0); 2024 states: Expecting value: line 1 column 1 (char 0); 2023 states: Expecting value: line 1 column 1 (char 0)
+singles pull failed: 2025 states: not JSON: <html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>; 2024 states: not JSON: <html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>; 2023 states: not JSON: <html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
 wrote data/monie-feed.json
