@@ -5699,6 +5699,7 @@ function addMsg(who, html, opts = {}){
   d.insertAdjacentHTML("afterbegin", `<span class="sr-only">${who === "m" ? "Monie" : "You"}: </span>`);
   log.appendChild(d); showMsg(d, follow);
   if (CH && CH.log) { CH.log.push((who === "m" ? "Monie: " : "You: ") + (opts.redact ? "[message removed]" : who === "u" ? scrub(said) : said)); if (who === "u") CH.said++; }
+  if (who === "u" && !opts.redact && !(CH && CH.noLog) && window.HEAR) HEAR.heard(said);   // places + topics they bring up steer "hear it from them"
   return d;
 }
 function say(lines){
@@ -6721,5 +6722,9 @@ document.getElementById("about").addEventListener("click", e => {
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(SEL)) felt(n); run(n); } }))).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<!-- hear it from them (mockup: 3 options, sample clips) -->
+<link rel="stylesheet" href="hear/hear.css">
+<script src="hear/clips.js"></script>
+<script src="hear/hear.js"></script>
 </body>
 </html>
