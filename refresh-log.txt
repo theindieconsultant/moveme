@@ -1,2 +1,1 @@
-singles pull failed: states: only 0 age columns
 wrote data/monie-feed.json
