@@ -1519,6 +1519,33 @@
       ]
      ]
     },
+    "us": [
+     [
+      80.8,
+      112,
+      1
+     ],
+     [
+      46.0,
+      116,
+      13
+     ],
+     [
+      34.3,
+      101,
+      35
+     ],
+     [
+      33.9,
+      85,
+      51
+     ],
+     [
+      42.6,
+      48,
+      36
+     ]
+    ],
     "asOf": "2024",
     "release": "ACS 2024 1-year",
     "metros": [
@@ -4750,14 +4777,14 @@
       "divorceRate": 2.9
      },
      {
-      "state": "Florida",
-      "marriageRate": 7.0,
-      "divorceRate": 2.8
-     },
-     {
       "state": "Alabama",
       "marriageRate": 7.0,
       "divorceRate": 2.9
+     },
+     {
+      "state": "Florida",
+      "marriageRate": 7.0,
+      "divorceRate": 2.8
      },
      {
       "state": "Connecticut",
@@ -6827,5 +6854,5 @@
    "status": "ok"
   }
  ],
- "generatedAt": "2026-12-24T01:30:00Z"
+ "generatedAt": "2026-12-24T01:31:11Z"
 }
