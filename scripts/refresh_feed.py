@@ -248,21 +248,16 @@ def singles_age_live():
         if "tables" not in d:
             raise RuntimeError(str(d)[:160])
         meta = d["tables"]["B12002"]["columns"]
-        def path(cid):
-            out = []
-            while cid:
-                c = meta[cid]
-                out.insert(0, c["name"].rstrip(":"))
-                cid = c.get("parent_column_id")
-            return out
-        cols = {}
-        for cid in meta:
-            parts = path(cid)
+        cols, stack = {}, []
+        for cid in sorted(meta):   # rebuild each column's path from its indent (Total > Male > Never married > 20 to 24 years)
+            ind = int(meta[cid].get("indent") or 0)
+            stack = stack[:ind] + [meta[cid]["name"].strip().rstrip(":")]
+            parts = stack[:]
             b = _band_of(parts[-1]) if len(parts) >= 4 else None
             if b is not None:
                 cols[cid] = (parts[1], parts[2], b)
         if len(cols) < 50:
-            raise RuntimeError("only %d age columns" % len(cols))
+            raise RuntimeError("only %d age columns; sample: %s" % (len(cols), [(k, meta[k].get("name"), meta[k].get("indent")) for k in sorted(meta)[:6]]))
         rows = [(d["geography"][g]["name"], *_b12002_bands(cols, v["B12002"]["estimate"])) for g, v in d["data"].items()]
         return rows, d.get("release", {})
     errors, out = [], {}
