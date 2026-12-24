@@ -4621,7 +4621,7 @@ buildBadges(); resize();
 function tryAutoOpen(){
   const mc = document.getElementById("mcPanel");
   if (!qz.hidden || mqIsOpen || getRes("love") || getRes("jobs") || (mc && !mc.hidden)) return;   // already chatting with Monie: no welcome pop-up
-  if (location.hash === "#about" || sheet.classList.contains("open")) { setTimeout(tryAutoOpen, 1500); return; }
+  if (location.hash === "#about" || sheet.classList.contains("open") || document.querySelector(".hp")) { setTimeout(tryAutoOpen, 1500); return; }   // .hp: a tune is playing
   openQuiz();
 }
 if (!LS.get("mm-quiz-seen") && !getRes("love") && !getRes("jobs")) setTimeout(tryAutoOpen, 6000);
@@ -4631,7 +4631,7 @@ function nudgeNewQuiz(){
   const saved = [getRes("love"), getRes("jobs")].filter(Boolean);
   if (LS.get("mm-quiz-v") || !(LS.get("mm-quiz-seen") || saved.length) || saved.some(r => "lived" in r)) return;
   const mc = document.getElementById("mcPanel");
-  if (location.hash === "#about" || sheet.classList.contains("open") || !qz.hidden || mqIsOpen || (mc && !mc.hidden)) { setTimeout(nudgeNewQuiz, 1500); return; }
+  if (location.hash === "#about" || sheet.classList.contains("open") || document.querySelector(".hp") || !qz.hidden || mqIsOpen || (mc && !mc.hidden)) { setTimeout(nudgeNewQuiz, 1500); return; }
   LS.set("mm-quiz-v", 2);
   const back = document.activeElement, box = document.createElement("div");
   box.className = "nq";
