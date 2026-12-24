@@ -9,8 +9,8 @@
 // Nothing repeats until every note has been heard. What they tell Monie is boiled down to place + topic words and stays in this browser.
 window.HEAR = (() => {
   // The test bar shows on the test branch and Claude's preview only, never on the live site.
-  const PREVIEW = /githack/.test(location.hostname) || /Hear it test/.test((document.querySelector('meta[name="mm-source"]') || {}).content || "");
   const CLIPS = typeof HEAR_CLIPS === "undefined" ? [] : HEAR_CLIPS;   // the sample voice notes aren't shipped to the live site
+  const PREVIEW = CLIPS.length > 0 && (/githack/.test(location.hostname) || /Hear it test/.test((document.querySelector('meta[name="mm-source"]') || {}).content || ""));
   const $ = (s, r = document) => r.querySelector(s), esc2 = t => String(t).replace(/'/g, "’").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ss = { get(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => innerWidth < 960;
@@ -173,7 +173,7 @@ window.HEAR = (() => {
   // ---------- tunes from there ----------
   const NOEMBED = /Hear it test/.test(($('meta[name="mm-source"]') || {}).content || "");   // Claude's preview can't load YouTube, so it shows a stand-in
   function showTune(c, first){
-    cur = c; played.add(c.id); if (first || !box) build();
+    cur = c; played.add(c.id); if (first || !box) build(); box.classList.add("hp-c");
     const s = LOCAL ? c.local : c, url = "https://www.youtube.com/watch?v=" + s.id, title = `${s.artist}, ${s.song}`;
     box.setAttribute("aria-label", `A song from ${c.city}, ${stName(c.st)}: ${title}`);
     box.innerHTML = `${shapeSVG(c, "shape")}${CL}<div class="hd"><h2>${place(c)}</h2><p class="why">${esc2(c.why)}</p></div>
