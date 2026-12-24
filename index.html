@@ -3348,7 +3348,7 @@ function getRes(reason){
   if (!r) { const old = LS.get("mm-quiz"); if (old && old.reason === reason) r = old; }
   return r;
 }
-function setRes(reason, r){ LS.set("mm-quiz-" + reason, r); const old = LS.get("mm-quiz"); if (old && old.reason === reason) LS.del("mm-quiz"); }
+function setRes(reason, r){ LS.set("mm-quiz-" + reason, r); const old = LS.get("mm-quiz"); if (old && old.reason === reason) LS.del("mm-quiz"); if (window.HEAR) HEAR.refresh(); }
 function delRes(reason){ LS.del("mm-quiz-" + reason); const old = LS.get("mm-quiz"); if (old && old.reason === reason) LS.del("mm-quiz"); }
 const modeReason = () => MODE === "career" ? "jobs" : "love";
 const otherReason = r => r === "jobs" ? "love" : "jobs";
@@ -3795,7 +3795,7 @@ function mqOpen(o){
 }
 function mqClose(o = {}){
   if (!mqIsOpen) return;
-  mqIsOpen = false; mq.classList.remove("show"); document.body.classList.remove("qz-open");
+  mqIsOpen = false; mq.classList.remove("show"); document.body.classList.remove("qz-open"); if (window.HEAR) HEAR.refresh();
   setTimeout(() => { if (!mqIsOpen) mq.hidden = true; }, 380);
   if (o.finish) { replayMapIntro(); scrollToMap(); }
   const f = mqReturn; if (f && f.focus && document.contains(f)) setTimeout(() => f.focus({ preventScroll: true }), 50);
@@ -3819,7 +3819,7 @@ function mqSave(a, isNew){
     home: a.home || "", dist: a.dist || null, mode: a.mode || null, places: prev.places || [], lived: a.lived || [], age: a.age || "", matters: a.matters || [], mattersOwn: a.mattersOwn || "", mattersText: a.mattersText || [], landmarks: a.land || {}, bucket: a.bucket || [], been: a.been || [], comment: prev.comment || "", at: new Date().toISOString() });
   if (!isNew && from !== reason) { delRes(from); mqEditReason = reason; }
   if (result.animal) LS.set("mm-animal", result.animal);
-  setRes(reason, result);
+  setRes(reason, result); LS.del("mm-quiz-draft");
   if (isNew) sendAnswers(result);
   showResult(result);
   if (isNew || modeReason() !== (jobs ? "jobs" : "love")) setMode(jobs ? "career" : "love", { quiet: true });
@@ -3827,7 +3827,10 @@ function mqSave(a, isNew){
 addEventListener("message", e => {
   if (e.origin !== location.origin || e.source !== mqFrame.contentWindow) return;
   const m = e.data || {};
-  if (m.mm === "ready") { mqReady = true; if (mqQueue) { mqSend(mqQueue); mqQueue = null; setTimeout(() => { try { mqFrame.focus(); mqFrame.contentWindow.focus(); } catch (er) {} }, 60); } }
+  if (m.mm === "draft") {   // answered at least one question: enough to surface "tunes from there"
+    const a = m.answers || {}; if (a.goal) { LS.set("mm-quiz-draft", { goal: a.goal, scene: a.set || null, home: m.guess ? "" : a.home || "", lived: a.lived || [], landmarks: a.land || {} }); if (window.HEAR) HEAR.refresh(); }
+  }
+  else if (m.mm === "ready") { mqReady = true; if (mqQueue) { mqSend(mqQueue); mqQueue = null; setTimeout(() => { try { mqFrame.focus(); mqFrame.contentWindow.focus(); } catch (er) {} }, 60); } }
   else if (m.mm === "done") {
     mqSave(m.answers, true);
     // the optional audio note about where they live goes the same way as every other audio note

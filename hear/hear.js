@@ -41,17 +41,23 @@ window.HEAR = (() => {
   }
   const NICK = { "philadelphia": "philly", "minneapolis": "twin cities", "atlanta": "atl" };
   const hits = (t, name) => { const n = name.toLowerCase(); return [n, NICK[n]].some(x => x && new RegExp("\\b" + x.replace(/\./g, "\\.") + "\\b").test(String(t).toLowerCase())); };
+  // landmarks on their quiz bucket list lead to a city (when there's a tune for it) or a state
+  const LANDS = { canyon: ["the Grand Canyon", "AZ"], liberty: ["the Statue of Liberty", "NY", "New York"], goldengate: ["the Golden Gate Bridge", "CA", "San Francisco"], yellowstone: ["Yellowstone", "WY"], rushmore: ["Mount Rushmore", "SD"], niagara: ["Niagara Falls", "NY"], frenchq: ["the French Quarter", "LA"], needle: ["the Space Needle", "WA", "Seattle"], arch: ["the Gateway Arch", "MO", "St. Louis"], everglades: ["the Everglades", "FL"], crater: ["Crater Lake", "OR"], maroon: ["Maroon Bells", "CO"], alamo: ["the Alamo", "TX"], bean: ["the Bean", "IL", "Chicago"], bell: ["the Liberty Bell", "PA", "Philadelphia"], lincoln: ["the Lincoln Memorial", "DC", "Washington"], hollywood: ["the Hollywood Sign", "CA", "Los Angeles"], vegas: ["the Las Vegas Strip", "NV", "Las Vegas"], smoky: ["the Great Smoky Mountains", "TN"] };
+  const saved = () => ["love", "jobs"].map(k => getRes(k)).concat(LS.get("mm-quiz-draft")).filter(Boolean);   // finished quizzes, plus one they started and left
   function visitor(){
     if (PERSONAS[WHO]) return PERSONAS[WHO];
-    const rs = ["love", "jobs"].map(k => getRes(k)).filter(Boolean), m = LS.get(KEY) || {}, mm = LS.get("mm-monie-mem") || {};
+    const rs = saved(), m = LS.get(KEY) || {}, mm = LS.get("mm-monie-mem") || {};
     return { homes: rs.map(r => r.home).filter(Boolean), places: rs.flatMap(r => (r.places || []).map(p => typeof p === "string" ? p : p.label || p.value || "")),
-      said: (m.said || []).concat(mm.pull && mm.pull.place ? [mm.pull.place] : []), topics: m.topics || [], scene: (rs.find(r => r.scene) || {}).scene, love: rs.some(r => r.reason === "love") };
+      said: (m.said || []).concat(mm.pull && mm.pull.place ? [mm.pull.place] : []), topics: m.topics || [], lived: rs.flatMap(r => r.lived || []), bucket: rs.flatMap(r => Object.entries(r.landmarks || {}).filter(e => e[1] === "bucket").map(e => LANDS[e[0]])).filter(Boolean), scene: (rs.find(r => r.scene) || {}).scene, love: rs.some(r => r.reason === "love") };
   }
   function match(c, v){
-    const homes = v.homes || (v.home ? [v.home] : []), src = [[homes, "because you live in "], [v.places, "because you’re curious about "], [v.said, "because you told Monie about "]];
+    const homes = v.homes || (v.home ? [v.home] : []), src = [[homes, "because you live in "], [v.places, "because you’re curious about "], [v.said, "because you told Monie about "], [v.lived || [], "because you’ve lived in "]], lands = v.bucket || [];
     for (const [list, why] of src) if (list.some(p => hits(p, c.city) && !(/, *([A-Z]{2})$/.test(p) && RegExp.$1 !== c.st))) return [3, why + c.city];
+    const here = lands.find(l => l[2] === c.city); if (here) return [3, `because ${here[0]} is on your bucket list`];
     const inState = p => { const m = /, *([A-Z]{2})$/.exec(p); return m ? m[1] === c.st : hits(p, stName(c.st)); };
     for (const [list, why] of src) if (list.some(inState)) return [2, why + stName(c.st)];
+    const near = lands.find(l => l[1] === c.st && !(l[2] && HEAR_TUNES.some(t => t.city === l[2]))); if (near) return [2, `because ${near[0]} ${/(Bells|Falls|Mountains|Everglades)$/.test(near[0]) ? "are" : "is"} on your bucket list`];
+    if (OPT === "t" && v.scene && strongSets(c.city, c.st).includes(v.scene)) return [1, "because you picked " + SET_LABEL[v.scene]];
     if (v.scene && c.tags.includes(SCENE[v.scene])) return [1, "because you picked " + SAY[SCENE[v.scene]]];
     const t = v.topics.find(k => c.tags.includes(k)); if (t) return [1, "because you told Monie about " + SAY[t]];
     if (v.love && c.tags.includes("love")) return [1, "because you’re moving for love"];
@@ -240,5 +246,11 @@ window.HEAR = (() => {
     mark();
   }
   drawBtn();
-  return { open, close, heard, pick, _reset(){ played.clear(); past = []; } };
+  // Hidden on a first visit. It appears once they've answered at least one quiz question (or finished the quiz, there or with Monie).
+  function refresh(){
+    const on = PREVIEW || saved().length > 0; if (mqIsOpen || btn.hidden === !on) return;   // while the quiz is up it waits, then pops in when it closes
+    btn.hidden = !on; btn.classList.toggle("in", on); resize();   // the map refits around it
+  }
+  btn.hidden = !(PREVIEW || saved().length > 0); if (!btn.hidden) resize();
+  return { refresh, open, close, heard, pick, _reset(){ played.clear(); past = []; } };
 })();

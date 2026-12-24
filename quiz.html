@@ -534,7 +534,7 @@ addEventListener('pointermove',e=>{if(sb){e.preventDefault();sbMove(e)}},{passiv
 addEventListener('pointerup',()=>sb=null);addEventListener('pointercancel',()=>sb=null);
 function stamp(id,kind,force){const m=S.a.land=Object.assign({},S.a.land);if(!force&&m[id]==kind)delete m[id];else m[id]=kind;
   const el=document.querySelector(`[data-land="${id}"]`);if(el){el.outerHTML=landTile(LAND.find(l=>l[0]==id))}
-  if(S.view=='ans')POST('update',{answers:clean(S.a)})}
+  if(S.view=='ans')POST('update',{answers:clean(S.a)});else draft()}
 function holdSticker(k){S.stk=k;document.querySelectorAll('.stk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stk==k))}
 /* tap a place to stamp the held sticker, or drag a sticker onto it */
 let drag=null,dragged=false;
@@ -600,7 +600,7 @@ function reply(q){if(S.ty)return`<div class="say">${mon('b')}<div class="card"><
 function optHtml(q,o,i,on,cl){const k=o[3],pill=(k=='Z'||k=='A')&&!/\brow\b/.test(q.cls||'');let top='';
  if(k=='Z')top=zi(o[0]);else if(k=='A')top=`<img class="av" src="${X.AV[o[0]]}" alt="">`;else if(o[4])top=ico(o[4]);else if(k)top=well(k);
  return`<button class="opt ${pill?'pill':''} ${on?'on':''}" onclick="${cl||`pk(${i})`}">${top}<span class="tx"><b>${o[1]}</b>${o[2]?`<small>${o[2]}</small>`:''}</span>${on&&q.id=='matters'?badge('been'):''}</button>`}
-function render(){
+function render(){draft();
  qc.classList.toggle('ansv',S.view=='ans');if(S.view=='ans')return ansScreen();
  if(S.view=='card')return cardScreen();
  if(S.view=='lived')return livedScreen();
@@ -632,6 +632,8 @@ function done(){
 
 const qc=document.getElementById('qcard');
 const POST=(t,d)=>{try{parent.postMessage(Object.assign({mm:t},d||{}),location.origin)}catch(e){}};
+/* answers so far, so the map can use them if someone leaves early (kept in their browser, not sent) */
+const draft=()=>{if(S.view!='ans'&&S.a.goal&&S.i<steps().length)POST('draft',{answers:clean(S.a),guess:!!S.a.homeSrc&&!/typed|location/.test(S.a.homeSrc)})};
 const clean=a=>({goal:a.goal,dist:a.dist,set:a.set,ind:(a.ind||[]).slice(),other:a.other||'',mode:a.mode,sign:a.sign,animal:a.animal,home:a.home||'',lived:/^young one/.test(a.age||'')?[]:(a.lived||[]).map(x=>x.trim()).filter(Boolean),age:a.age||'',matters:(a.matters||[]).slice(),mattersOwn:a.mattersOwn||'',mattersText:matterNames(a.matters),land:Object.assign({},a.land),bucket:LAND.filter(l=>(a.land||{})[l[0]]=='bucket').map(l=>l[1]),been:LAND.filter(l=>(a.land||{})[l[0]]=='been').map(l=>l[1])});
 function closeQ(){clearTimeout(S.tm);S.ty=false;leaveCard();POST('close',{finished:S.view!='ans'&&S.i>=steps().length})}
 function finishQ(){POST('finish')}

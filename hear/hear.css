@@ -179,3 +179,7 @@ body.hear-a-on .peek,body.hear-a-on .cpeek{display:none !important}
 @media (max-width:600px){ .hp-c .ft .row{gap:6px 12px}.hp-c .ft .nx,.hp-c .ft .lk{padding:0 13px;font-size:14.5px}.hp-c .ft .go{font-size:14px} }
 @media (max-width:374px){ .hp-c .ft .nx,.hp-c .ft .lk{padding:0 10px;font-size:13px} }
 @media (hover:hover){ .hp-c .lk:hover{background:#fff;color:#1B1B2F}[data-theme="dark"] .hp-c .lk:hover{background:#F5F1E8;color:#1B1B2F} }
+.hear-btn[hidden]{display:none !important}
+.hear-btn.in{animation:hearPopIn .55s cubic-bezier(.3,1.5,.5,1) .35s both}
+@keyframes hearPopIn{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .hear-btn.in{animation:none} }
