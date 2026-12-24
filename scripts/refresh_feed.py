@@ -6,7 +6,7 @@ Merges the static facts in data/monie-base.json with live pulls (weekly):
   - Census Business Formation Statistics, business applications by state
   - BEA Regional Price Parities by state (all items, U.S. = 100), read through FRED's public CSVs
   - Zillow Observed Rent Index (ZORI), typical rent in the 100 largest metros (credit: Zillow Research)
-  - Census ACS table B12002 (sex by marital status by age): who's single at each age, by state and in the 100 largest metros
+  - Census ACS table B12002 (sex by marital status by age), via Census Reporter: who's single at each age, by state and in the 100 largest metros
 and a watcher over the article sources (WalletHub, SmartAsset, The Knot ...)
 that flags when a page publishes a new edition, so a person can update the Sheet.
 
@@ -201,7 +201,6 @@ def cost_live():
     return out
 
 
-CENSUS = "https://api.census.gov/data/{y}/acs/acs1"
 AGE_BANDS = [("20s", (20, 29)), ("30s", (30, 39)), ("40s", (40, 49)), ("50-64", (50, 64)), ("65+", (65, 200))]
 
 
@@ -213,97 +212,86 @@ def _age_range(txt):
     return lo, int(m.group(2)) if m.lastindex == 2 else 200
 
 
+CENSUS_REPORTER = "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B12002&geo_ids="
+
+
+def _b12002_bands(cols, est):
+    """cols: {col_id: (sex, status, band)}; est: {col_id: value} -> [[% single, men per 100 women, % divorced] per band], total"""
+    tot = [[0, 0] for _ in AGE_BANDS]
+    sm, sw, dv = [0] * len(AGE_BANDS), [0] * len(AGE_BANDS), [0] * len(AGE_BANDS)
+    for cid, (sex, status, b) in cols.items():
+        v = int(float(est.get(cid) or 0))
+        tot[b][0] += v
+        if status in ("Never married", "Divorced", "Widowed"):
+            tot[b][1] += v
+            (sm if sex == "Male" else sw)[b] += v
+            if status == "Divorced":
+                dv[b] += v
+    bands = [[round(100 * t[1] / t[0], 1) if t[0] else None,
+              round(100 * sm[i] / sw[i]) if sw[i] else None,
+              round(100 * dv[i] / t[1]) if t[1] else None] for i, t in enumerate(tot)]
+    return bands, sum(t[0] for t in tot)
+
+
+def _band_of(age_label):
+    ar = _age_range(age_label)
+    return next((i for i, (_, (lo, hi)) in enumerate(AGE_BANDS) if ar and ar[0] >= lo and ar[1] <= hi), None)
+
+
 def singles_age_live():
-    """Census ACS 1-year B12002: share of people who are single (never married, divorced or widowed) in each age band,
-    single men per 100 single women, and the share of singles who are divorced. By state and the 100 largest metros."""
-    errors = []
-    for y in range(date.today().year - 1, date.today().year - 4, -1):
-        base = CENSUS.format(y=y)
-        try:
-            labels = json.loads(get(base + "/groups/B12002.json", 60)[0])["variables"]
-        except Exception as e:
-            errors.append("%s labels: %s" % (y, str(e)[:80]))
-            continue
-        cols = {}   # variable -> (sex, status, band index)
-        for var, meta in labels.items():
-            if not re.match(r"B12002_\d+E$", var):
-                continue
-            parts = [x.rstrip(":") for x in meta["label"].split("!!")]
-            if len(parts) < 5:
-                continue
-            ar = _age_range(parts[-1])
-            band = next((i for i, (_, (lo, hi)) in enumerate(AGE_BANDS) if ar and ar[0] >= lo and ar[1] <= hi), None)
-            if band is None:
-                continue
-            cols[var] = (parts[2], parts[3], band)
-        if len(cols) < 50:
-            errors.append("%s: only %d age columns" % (y, len(cols)))
-            continue
-
-        def table(geo):
-            # the API takes at most 50 variables per call, so ask in chunks and merge by geography
-            need = sorted(cols) + ["B12002_001E"]
-            merged = {}
-            for k in range(0, len(need), 45):
-                raw = get(base + "?get=NAME," + ",".join(need[k:k + 45]) + "&for=" + geo, 120)[0]
-                try:
-                    rows = json.loads(raw)
-                except ValueError:
-                    raise RuntimeError("not JSON: " + raw[:160].decode("utf-8", "replace"))
-                head = rows[0]
-                for r in rows[1:]:
-                    d = dict(zip(head, r))
-                    merged.setdefault(d["NAME"], {}).update(d)
+    """Census ACS 1-year table B12002 (sex by marital status by age), read through Census Reporter's free API
+    (the Census API itself now needs a key): share of people who are single (never married, divorced or widowed)
+    in each age band, single men per 100 single women, and the share of singles who are divorced.
+    By state, the U.S., and the 100 largest metros."""
+    def pull(geo):
+        d = json.loads(get(CENSUS_REPORTER + geo, 180)[0])
+        if "tables" not in d:
+            raise RuntimeError(str(d)[:160])
+        meta = d["tables"]["B12002"]["columns"]
+        def path(cid):
             out = []
-            for row in merged.values():
-                tot = [[0, 0] for _ in AGE_BANDS]   # [all, single] per band
-                sm = [0] * len(AGE_BANDS)
-                sw = [0] * len(AGE_BANDS)
-                dv = [0] * len(AGE_BANDS)
-                for var, (sex, status, b) in cols.items():
-                    v = int(float(row.get(var) or 0))
-                    tot[b][0] += v
-                    if status in ("Never married", "Divorced", "Widowed"):
-                        tot[b][1] += v
-                        (sm if sex == "Male" else sw)[b] += v
-                        if status == "Divorced":
-                            dv[b] += v
-                bands = [[round(100 * t[1] / t[0], 1) if t[0] else None,
-                          round(100 * sm[i] / sw[i]) if sw[i] else None,
-                          round(100 * dv[i] / t[1]) if t[1] else None] for i, t in enumerate(tot)]
-                out.append((row, bands, int(float(row.get("B12002_001E") or 0))))
+            while cid:
+                c = meta[cid]
+                out.insert(0, c["name"].rstrip(":"))
+                cid = c.get("parent_column_id")
             return out
-
-        try:
-            st = table("state:*")
-        except Exception as e:
-            errors.append("%s states: %s" % (y, str(e)[:80]))
-            continue
-        abbr = {v: k.upper() for k, v in NAMES.items()}
-        states = {abbr[r["NAME"]]: b for r, b, _ in st if r["NAME"] in abbr}
-        if len(states) < 45:
-            errors.append("%s: %d states" % (y, len(states)))
-            continue
-        out = {"asOf": str(y), "bands": [b for b, _ in AGE_BANDS],
-               "fields": ["% single", "single men per 100 single women", "% of singles who are divorced"],
-               "source": ["U.S. Census Bureau, American Community Survey 1-year, table B12002", "https://data.census.gov/table/ACSDT1Y%s.B12002" % y],
-               "states": states}
-        try:
-            us = table("us:1")
-            out["us"] = us[0][1]
-        except Exception as e:
-            errors.append("%s US: %s" % (y, str(e)[:80]))
-        try:
-            m = [x for x in table("metropolitan%20statistical%20area/micropolitan%20statistical%20area:*") if "Metro Area" in x[0]["NAME"]]
-            m.sort(key=lambda x: -x[2])
-            out["metros"] = [{"name": r["NAME"].replace(" Metro Area", ""), "bands": b} for r, b, _ in m[:100]]
-        except Exception as e:
-            errors.append("%s metros: %s" % (y, str(e)[:80]))
-        if errors:
-            out["errors"] = errors[:6]
-        return out
-    raise RuntimeError("; ".join(errors[:3]) or "no ACS data")
-
+        cols = {}
+        for cid in meta:
+            parts = path(cid)
+            b = _band_of(parts[-1]) if len(parts) >= 4 else None
+            if b is not None:
+                cols[cid] = (parts[1], parts[2], b)
+        if len(cols) < 50:
+            raise RuntimeError("only %d age columns" % len(cols))
+        rows = [(d["geography"][g]["name"], *_b12002_bands(cols, v["B12002"]["estimate"])) for g, v in d["data"].items()]
+        return rows, d.get("release", {})
+    errors, out = [], {}
+    abbr = {v: k.upper() for k, v in NAMES.items()}
+    try:
+        st, rel = pull("040|01000US")
+        out["states"] = {abbr[n]: b for n, b, _ in st if n in abbr}
+        us = [b for n, b, _ in st if n == "United States"]
+        if us:
+            out["us"] = us[0]
+        year = re.search(r"(20\d\d)", rel.get("years") or rel.get("name") or "")
+        out.update(asOf=year.group(1) if year else rel.get("name", ""), release=rel.get("name", ""))
+    except Exception as e:
+        raise RuntimeError("states: " + str(e)[:200])
+    if len(out["states"]) < 45:
+        raise RuntimeError("only %d states" % len(out["states"]))
+    try:
+        m, _ = pull("310|01000US")
+        m = [x for x in m if "Metro Area" in x[0]]
+        m.sort(key=lambda x: -x[2])
+        out["metros"] = [{"name": n.replace(" Metro Area", ""), "bands": b} for n, b, _ in m[:100]]
+    except Exception as e:
+        errors.append("metros: " + str(e)[:160])
+    out.update(bands=[b for b, _ in AGE_BANDS],
+               fields=["% single", "single men per 100 single women", "% of singles who are divorced"],
+               source=["U.S. Census Bureau: ACS %s, table B12002 (via Census Reporter)" % out["asOf"], "https://censusreporter.org/tables/B12002/"])
+    if errors:
+        out["errors"] = errors
+    return out
 
 def page_signature(html):
     t = html.decode("utf-8", "replace")
