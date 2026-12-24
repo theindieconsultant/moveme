@@ -265,9 +265,10 @@ def singles_age_live():
     try:
         st, rel = pull("040|01000US")
         out["states"] = {abbr[n]: b for n, b, _ in st if n in abbr}
-        us = [b for n, b, _ in st if n == "United States"]
-        if us:
-            out["us"] = us[0]
+        try:
+            out["us"] = pull("01000US")[0][0][1]
+        except Exception as e:
+            errors.append("US: " + str(e)[:120])
         year = re.search(r"(20\d\d)", rel.get("years") or rel.get("name") or "")
         out.update(asOf=year.group(1) if year else rel.get("name", ""), release=rel.get("name", ""))
     except Exception as e:
