@@ -139,7 +139,8 @@
    ],
    "refresh": "Yearly: Census ACS (Sept, pulled weekly), Singles in America (spring), WalletHub singles (Dec)",
    "asOf": "Feb 2026",
-   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2."
+   "live": null,
+   "saysNow": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). That count leaves out divorced and widowed people, so it isn't everyone who's single. For the best dating scene overall, WalletHub's December 2026 ranking puts Las Vegas #1 for singles and Atlanta #2."
   },
   "family": {
    "question": "Which cities are best for starting a family?",
@@ -2311,7 +2312,8 @@
     ]
    ],
    "refresh": "Check Pew's marriage & divorce topic page each fall",
-   "asOf": "Oct 2025"
+   "asOf": "Oct 2025",
+   "saysNow": "Starting over is more common than it feels. Across the US, about two in three people who divorce go on to remarry (Pew Research Center, 2025), and 36% of divorced, separated or widowed adults have tried a dating site or app (Pew, 2022). There's no rush, either: in Pew's survey, 56% of divorced singles weren't looking to date yet (2019)."
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only.",
@@ -2320,7 +2322,7 @@
    "topic": "dates",
    "label": "WalletHub: Best Places for Valentine's Day 2026",
    "url": "https://wallethub.com/edu/best-and-worst-cities-for-valentines-day/10056",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Best Places for Valentine’s Day in 2026",
    "modified": "",
    "sig": "20e3a38c41c77e26",
@@ -2332,7 +2334,7 @@
    "topic": "singles",
    "label": "SmartAsset: Where Most People Are Single or Married, 2026",
    "url": "https://smartasset.com/data-studies/single-married-2026",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Where Most People Are Single or Married – 2026 Study",
    "modified": "2026-02-04T16:14:02.000Z",
    "sig": "ed415ee7d881f0f5",
@@ -2344,7 +2346,7 @@
    "topic": "singles",
    "label": "WalletHub: Best & Worst Cities for Singles 2026",
    "url": "https://wallethub.com/edu/best-worst-cities-for-singles/9015",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Best &amp; Worst Cities for Singles in 2025",
    "modified": "",
    "sig": "b211e7ac0b611e71",
@@ -2356,7 +2358,7 @@
    "topic": "married",
    "label": "The Knot: average wedding cost",
    "url": "https://www.theknot.com/content/most-expensive-weddings-and-cheapest-weddings",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "This Is the Average Wedding Cost, Backed By Data",
    "modified": "2026-11-04",
    "sig": "6b1aa90b52bc8d71",
@@ -2368,7 +2370,7 @@
    "topic": "married",
    "label": "Self: wedding costs by state",
    "url": "https://www.self.inc/info/average-wedding-costs/",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Average Cost of Weddings: How Couples Pay For It | Self Financial",
    "modified": "2026-10-23",
    "sig": "099184297b6ef1f4",
@@ -2380,7 +2382,7 @@
    "topic": "hiring",
    "label": "BLS: job openings rates by state, 2025",
    "url": "https://www.bls.gov/opub/ted/2026/job-openings-rate-5-5-percent-in-georgia-5-4-percent-in-alaska-during-2025.htm",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": null,
    "modified": null,
    "sig": null,
@@ -2392,7 +2394,7 @@
    "topic": "business",
    "label": "WalletHub: Best Large Cities to Start a Business 2026",
    "url": "https://wallethub.com/edu/best-cities-to-start-a-business/2281",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Best Large Cities to Start a Business (2026)",
    "modified": "",
    "sig": "a8660423aa10b904",
@@ -2404,7 +2406,7 @@
    "topic": "fortune500",
    "label": "Fortune: Texas leads Fortune 500 HQs, 2026",
    "url": "https://fortune.com/2026/06/03/which-state-has-the-most-fortune-500-companies-texas-2026/",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Texas is the new capital of the Fortune 500—taking California’s crown | Fortune",
    "modified": "2026-06-03T13:38:53-00:00",
    "sig": "8f2acd4a820032d3",
@@ -2416,7 +2418,7 @@
    "topic": "business",
    "label": "LendingTree: business applications study",
    "url": "https://www.lendingtree.com/business/small/starting-business-study/",
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "title": "Gen Z Fuels Startup Interest | LendingTree",
    "modified": "2026-05-26T11:24:20Z",
    "sig": "5d13a31768f375a9",
@@ -2425,5 +2427,5 @@
    "status": "ok"
   }
  ],
- "generatedAt": "2026-12-23T05:19:27Z"
+ "generatedAt": "2026-12-24T01:24:49Z"
 }
