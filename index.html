@@ -5325,7 +5325,7 @@ ftmSend.addEventListener("click", () => {
     <input id="mcIn" maxlength="300" placeholder="Ask about dates, singles, pay, jobs…">
     <button type="submit">send</button>
   </form>
-  <p class="mc-fine">Chats are kept for 12 months, with personal details removed, so Monie can keep learning. <button type="button" class="mc-optout" id="mcOptOut">Opt out of saving this chat</button>.</p>
+  <p class="mc-fine">Chats are kept for 12 months (with personal details removed) for research purposes only, and to make the chat and map stronger for all visitors. <button type="button" class="mc-optout" id="mcOptOut">Opt out of saving this chat</button>.</p>
   </div>
   <aside class="mc-topics" id="mcTopics" aria-label="Questions for Monie"></aside>
   </div>
@@ -5381,8 +5381,10 @@ const MONIE_SAYS = {
     `i lit up the map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
     `the map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot.`],
-  afterChips: () => [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
-  afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
+  // after the chat and on every return: three questions they'd likely ask next, guessed from their quiz answers.
+  // Always additive (more to explore), never about the quiz itself: answers are edited on the card outside the chat.
+  afterChips: () => suggestChips(),
+  get afterBoth(){ return suggestChips(); },
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people", "Lakes & Rivers": "lake-and-river people", "Deserts & Canyons": "desert people" },
   // every return visit opens the same simple way. there is one map: never "your love map", "career map" or "both maps"
   // returning visitors: a rotating hello (never "again", never the same one twice in a row), then the one question
@@ -5867,6 +5869,22 @@ async function ageFor(b){
     `${topList(rows)}${us}<br><br>${esc(MONIE_SAYS.ageNote)}${srcLine([A.source], "Census ACS " + A.asOf)}${rateRow("age: " + BANDS[b].chip)}`]);
   chips(BANDS.map((x, i) => i === b ? null : [x.chip, "__tage:" + i]).filter(Boolean).concat([["show me the map", "__map"]]), {}, true);
 }
+function suggestChips(){
+  const L = getRes("love") || {}, J = getRes("jobs") || {}, out = [], seen = new Set();
+  const add = (label, val) => { if (out.length < 3 && !seen.has(val)) { seen.add(val); out.push([label, val]); } };
+  const pl = (L.places || J.places || [])[0], b = bandFrom(String(L.age || J.age || ""));
+  if (L.reason && b != null) add(`singles ${BANDS[b].in}`, "__tage:" + b);
+  if (pl) add(`what’s ${pl.label.split(", ")[0]} like?`, "__place:" + pl.label);
+  const ind = (J.industries || [])[0], pay = feed && feed.topics.pay.byIndustry;
+  if (J.reason && ind) add(`top pay in ${ind.toLowerCase()}`, pay && pay[ind] ? "__tind:" + ind : "__topic:pay");
+  if ((L.matters || []).concat(J.matters || []).includes("cost")) add("what things cost", "__topic:cost");
+  if (J.reason) add("who’s hiring right now?", "__topic:hiring");
+  if (L.reason) add("best cities for dates", "__topic:dates");
+  if (L.reason) add("newly single? start here", "__topic:startover");
+  if ((L.matters || []).includes("kids") || (L.matters || []).includes("family")) add("best cities for families", "__topic:family");
+  add("best cities for dates", "__topic:dates"); add("who’s hiring right now?", "__topic:hiring"); add("what things cost", "__topic:cost");
+  return out;
+}
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
   await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}${rateRow("pay: other")}`
@@ -6297,6 +6315,7 @@ function answerNow(text, val, shown){
   if (!val && text && HUMAN.test(text) && !careFor(text)) { addMsg("u", esc(text)); clearChips(); offerSend(text, "asked for a person", true); return logAfterNow(); }
   // quick-answer buttons (industry or sign for a quick answer)
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
+  if (val && val.startsWith("__place:")) { addMsg("u", esc(shown)); clearChips(); const label = val.slice(8), pl = parsePlaces(label)[0] || { type: "city", value: label, label }; aboutPlace(pl); return logAfterNow(); }
   if (val && val.startsWith("__tage:")) { addMsg("u", esc(shown)); clearChips(); ageFor(+val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
   if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }

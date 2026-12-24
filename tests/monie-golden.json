@@ -353,8 +353,8 @@
     "lit up the map"
    ],
    "chips": [
-    "show me the map",
-    "change an answer"
+    "best cities for dates",
+    "newly single"
    ],
    "not": [
     "love map",
@@ -389,7 +389,7 @@
    ]
   },
   {
-   "name": "change an answer redoes one step",
+   "name": "typing 'change an answer' still redoes one step",
    "steps": [
     {
      "chip": "take me through it"
@@ -413,9 +413,7 @@
     {
      "chip": "skip"
     },
-    {
-     "chip": "change an answer"
-    },
+    "change an answer",
     {
      "chip": "backdrop"
     },
