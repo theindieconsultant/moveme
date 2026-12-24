@@ -1775,7 +1775,7 @@
           <p class="you-vibe" id="resVibe"></p>
           <p class="you-row" id="resLove"><span class="you-chip"><span class="you-chip-ico" id="resSignIco" aria-hidden="true"></span><b id="resSign">Virgo</b></span><b id="resPairs" hidden></b></p>
           <p class="you-row" id="resJobs" hidden><span id="resIndChips" class="you-chips"></span><b id="resInd" hidden></b></p>
-          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">retake quiz</a><button class="cthumb" id="cardThumb" type="button" hidden aria-label="See my card"><img alt="" width="46" height="56"><span class="cthumb-tip" aria-hidden="true">see my card</span></button></p>
+          <p class="you-links" id="youLinks"><a href="#quiz" id="cardRetake">edit my answers</a><button class="cthumb" id="cardThumb" type="button" hidden aria-label="See my card"><img alt="" width="46" height="56"><span class="cthumb-tip" aria-hidden="true">see my card</span></button></p>
           <button class="you-li-add" id="youLiAdd" type="button" aria-controls="youBack" aria-label="Add your LinkedIn profile"><span class="li-add-ico" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-plus">+</span></span><span class="li-add-txt">+ LinkedIn profile</span></button>
           <button class="you-li-on" id="youLiOn" type="button" hidden aria-label="LinkedIn connected. Change your LinkedIn link"><span class="li-badge" aria-hidden="true"><svg class="li-ico" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path d="M6.6 9.6h2.6V18H6.6zM7.9 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.8 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z" fill="#fff"/></svg><span class="li-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>LinkedIn connected</span></button>
           <span class="sr-only" id="youLiStatus" role="status"></span>
@@ -5238,6 +5238,23 @@ ftmSend.addEventListener("click", () => {
     .mc-chips{padding-left:var(--mc-left)}
   }
   .m-menu-btn,.m-menu,.foot-est,.ph-only{display:none}
+
+  /* ===== desktop: neon results banner like phones; card on the left, Retake Quiz on the right ===== */
+  @media (min-width:601px){
+    body:not(.has-card) .m-strip{display:none}
+    body.has-card .m-strip{display:block;position:relative;z-index:6;border-bottom:2px solid var(--border)}
+    .m-strip .ms-cta{display:none !important}
+    .m-strip .ms-res{display:flex;align-items:center;gap:24px;min-height:84px;padding:0 clamp(20px,3vw,40px) 0 calc(clamp(20px,3vw,40px) + 236px + 36px);background:var(--chartreuse);color:#1B1B2F}
+    .m-strip .ms-res[hidden]{display:none}
+    .m-strip .ms-me{display:block;flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:#1B1B2F}
+    .m-strip .ms-me img{display:none !important}
+    .m-strip .ms-me b{display:block;font:600 22px/1.15 var(--display);letter-spacing:-.01em;color:#1B1B2F}
+    .m-strip .ms-me small{display:block;margin-top:3px;font:500 15px/1.3 var(--sans);color:#1B1B2F}
+    .m-strip .ms-retake{flex:none;font:800 17px/1 var(--sans);color:var(--cobalt,#2F4BFF);text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2.5px;text-underline-offset:6px;padding:14px 2px}
+    .m-strip .ms-retake:hover{color:#1B1B2F}
+    #mStrip > #youCard{position:absolute !important;left:clamp(20px,3vw,40px) !important;right:auto !important;top:12px !important;margin:0 !important;z-index:7}
+    body.has-card #mapView header{margin-top:64px}
+  }
   /* ===== phones, round 2: the card is just a small thumbnail with a "retake quiz" bubble; map gets the space ===== */
   @media (max-width:600px){
     body.has-card #youCard{display:none !important}
@@ -6630,12 +6647,14 @@ document.getElementById("about").addEventListener("click", e => {
 <script>
 // results card: line its right edge up with the "dark mode" label and its top with the header line
 (function(){
+  // desktop: the results card now sits on the left of the neon banner (phones hide it and use the banner's thumbnail)
+  { const ms = document.getElementById("mStrip"), yc = document.getElementById("youCard"); if (ms && yc) ms.appendChild(yc); }
   const card = document.getElementById("youCard"), label = document.getElementById("themeLabel"), site = document.querySelector("header.site");
   const texts = ["lede", "quizResult"].map(id => document.getElementById(id)).filter(Boolean);
   if (!card || !label || !site) return;
   function align(){
     const box = card.offsetParent;
-    if (innerWidth < 960 || !box || card.hidden) { card.style.removeProperty("--you-right"); card.style.removeProperty("--you-top"); texts.forEach(el => el.style.maxWidth = ""); return; }
+    if (card.closest("#mStrip") || innerWidth < 960 || !box || card.hidden) { card.style.removeProperty("--you-right"); card.style.removeProperty("--you-top"); texts.forEach(el => el.style.maxWidth = ""); return; }
     const b = box.getBoundingClientRect();
     card.style.setProperty("--you-right", Math.round(b.right - (document.documentElement.clientWidth - 18)) + "px");
     card.style.setProperty("--you-top", Math.ceil(site.getBoundingClientRect().bottom - b.top + 22) + "px");
