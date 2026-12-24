@@ -908,6 +908,112 @@
     "vs. the U.S. average of 100",
     "typical rent \\$[0-9,]+/mo"
    ]
+  },
+  {
+   "name": "singles: WalletHub Dec 2026 order and never-married wording",
+   "steps": [
+    "which cities have the most singles?"
+   ],
+   "expect": [
+    "never married",
+    "Las Vegas #1 for singles and Atlanta #2",
+    "By age: people in their 30s"
+   ],
+   "not": [
+    "Atlanta #1"
+   ]
+  },
+  {
+   "name": "age: typed age band answers with Census numbers",
+   "steps": [
+    "who's single in their 30s?"
+   ],
+   "expect": [
+    "who’s single in their 30s",
+    "single men per 100 single women",
+    "Across the US",
+    "Census ACS"
+   ],
+   "chips": [
+    "40s"
+   ]
+  },
+  {
+   "name": "age: no band asks which one",
+   "steps": [
+    "how many singles are my age?"
+   ],
+   "expect": [
+    "what age range are you dating in"
+   ],
+   "chips": [
+    "20s",
+    "65\\+"
+   ]
+  },
+  {
+   "name": "age: band chip gives a state list",
+   "steps": [
+    "how many singles are my age?",
+    {
+     "chip": "50–64"
+    }
+   ],
+   "expect": [
+    "aged 50–64",
+    "% single"
+   ]
+  },
+  {
+   "name": "starting over: kind, national, sourced",
+   "steps": [
+    "i'm newly single, where do i start?"
+   ],
+   "expect": [
+    "starting over takes guts",
+    "Across the US",
+    "two in three",
+    "56%",
+    "Pew",
+    "sources:"
+   ],
+   "chips": [
+    "20s"
+   ]
+  },
+  {
+   "name": "starting over typed after the chat doesn't restart",
+   "steps": [
+    {
+     "chip": "take me through it"
+    },
+    {
+     "chip": "for love"
+    },
+    {
+     "chip": "Mountains"
+    },
+    "idk",
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "Leo"
+    },
+    {
+     "chip": "skip"
+    },
+    {
+     "chip": "skip"
+    },
+    "starting over after my divorce"
+   ],
+   "expect": [
+    "starting over takes guts"
+   ],
+   "not": [
+    "what are you moving for"
+   ]
   }
  ]
 }

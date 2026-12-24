@@ -3063,6 +3063,7 @@ function buildSheet(abbr){
   let html = "";
   if (!d) {
     html += acc("a1", "the singles scene", `<p>The Washington, DC numbers aren't in this research set yet, which covers the 50 states. The city lists below still count it, and it shows up a lot.</p>`, true);
+    html += acc("a1a", "who’s single at your age", `<div id="sAge"><p class="note">Loading the Census numbers…</p></div>`);
   } else {
     const m = Math.max(d.nm, d.div, d.wid);
     html += acc("a1", "the singles scene", `
@@ -3071,6 +3072,8 @@ function buildSheet(abbr){
       <div class="kpi"><div class="v">${d.singlePct >= R.us.singlePct ? "+" : ""}${(d.singlePct - R.us.singlePct).toFixed(1)}</div><div class="k">pts vs US ${R.us.singlePct}%</div></div></div>
       <div class="bars">${bar("Never married", d.nm, m)}${bar("Divorced", d.div, m, "cor")}${bar("Widowed", d.wid, m, "chr")}</div>
       <p class="note">“Single” means never married, divorced or widowed. Unmarried couples who live together still count, since the Census goes by legal status.</p>`, true);
+
+    html += acc("a1a", "who’s single at your age", `<div id="sAge"><p class="note">Loading the Census numbers…</p></div>`);
 
     const mx = Math.max(d.men, d.women);
     html += acc("a2", "who's out there", `
@@ -3112,6 +3115,30 @@ function buildSheet(abbr){
 
   document.getElementById("sAcc").innerHTML = html;
   animateBars();
+  fillAge(abbr, s.name);
+}
+
+// who's single at each age (Census ACS B12002, refreshed weekly into data/monie-feed.json)
+let AGE_DATA = null;
+const ageData = () => AGE_DATA || (AGE_DATA = fetch("data/monie-feed.json").then(r => r.json()).then(f => f.topics.singles.live || null).catch(() => (AGE_DATA = null)));
+const AGE_BAND_LABEL = ["20s", "30s", "40s", "50–64", "65+"];
+function myAgeBand(){
+  let a = ""; try { const r = JSON.parse(localStorage.getItem("mm-quiz-love") || localStorage.getItem("mm-quiz-jobs") || "null"); a = String((r && r.age) || ""); } catch (e) {}
+  const r = a.match(/(\d{2})\s*[–-]\s*(\d{2})/), p = a.match(/(\d{2})\+/), n = r ? (+r[1] + +r[2]) / 2 : p ? +p[1] + 5 : +(a.match(/\d{2}/) || [])[0];
+  return !n ? null : n < 30 ? 0 : n < 40 ? 1 : n < 50 ? 2 : n < 65 ? 3 : 4;
+}
+function fillAge(abbr, name){
+  ageData().then(D => {
+    const el = document.getElementById("sAge"); if (!el) return;
+    const v = D && D.states && D.states[abbr];
+    if (!v) { el.innerHTML = `<p>No age breakdown for ${name} right now. Ask Monie and she’ll flag it.</p>`; return; }
+    const me = myAgeBand(), us = D.us || [];
+    el.innerHTML = `<div class="bars">${v.map((b, i) => b[0] == null ? "" : bar(`${AGE_BAND_LABEL[i]}${i === me ? " · your age" : ""}`, b[0], 100, i === me ? "cor" : "", us[i] ? us[i][0] : null,
+        `${b[0]}% single · ${b[1]} men per 100 women`)).join("")}</div>
+      <p class="legend">Dashed line = US average. “Men per 100 women” compares single men with single women in that age group.</p>
+      <p class="note">“Single” means never married, divorced or widowed. It’s legal status, so it can’t tell who’s actually looking. Census American Community Survey ${String(D.asOf).replace(/[^0-9a-z -]/gi, "")}, table B12002.</p>`;
+    animateBars();
+  });
 }
 
 // hot-spot cities in this state and what's around them (City Settings research)
@@ -5341,7 +5368,11 @@ const MONIE_SAYS = {
   afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people", "Lakes & Rivers": "lake-and-river people", "Deserts & Canyons": "desert people" },
   // every return visit opens the same simple way. there is one map: never "your love map", "career map" or "both maps"
-  helloAgain: "hello again 👋🏽 what do you want to ask the map today?",
+  // returning visitors: a rotating hello (never "again", never the same one twice in a row), then the one question
+  hellos: () => { const h = new Date().getHours(), part = h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening";
+    return ["hi! 👋🏽", "hello there 👋🏽", "hey 👋🏽", "hi blue jay 👋🏽", "greetings owl 👋🏽", `${part} eagle 👋🏽`, "hi there 👋🏽"]; },
+  helloAgain: () => { const all = MONIE_SAYS.hellos(), last = mem().greet; let i = Math.floor(Math.random() * all.length);
+    if (i === last) i = (i + 1) % all.length; remember({ greet: i }); return `${all[i]} what do you want to ask the map today?`; },
   idle: "i’m still here whenever you’re ready.",
   // repair: going back, making it easier, skipping, editing
   back: "sure, let’s go back.",
@@ -5492,7 +5523,7 @@ const STEPS = {
   reason: {
     ask(again){
       if (again) { say(again === "start" ? MONIE_SAYS.reasonAsk : MONIE_SAYS.reasonAgain); return chips(MONIE_SAYS.reasonChips); }
-      say(mem().seen ? MONIE_SAYS.helloAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.startChips);
+      say(mem().seen ? MONIE_SAYS.helloAgain() : MONIE_SAYS.hello); chips(MONIE_SAYS.startChips);
     },
     take(text, val){
       const r = val || parseReason(norm(text));
@@ -5758,7 +5789,7 @@ const reviewNote = k => (feed.sourceWatch || []).some(w => w.topic === k && w.ne
 async function topicAnswer(k){
   await load();
   if (!feed) return feedDown();
-  const T = feed.topics[k];
+  const T = feed.topics[k === "age" ? "singles" : k];
   if (k === "pay") { say(MONIE_SAYS.payAsk); return chips([...Object.keys(T.byIndustry), "Something else"].map(i => [i, "__tind:" + i]), {}, true); }
   if (k === "age") { if (!(T.live && T.live.states)) { await say(MONIE_SAYS.ageNone); return topicAnswer("singles"); } if (CH.A.age && bandFrom(String(CH.A.age)) != null) return ageFor(bandFrom(String(CH.A.age))); say(MONIE_SAYS.ageAsk); return chips(BANDS.map((b, i) => [b.chip, "__tage:" + i]), {}, true); }
   if (k === "horoscope") { say(MONIE_SAYS.starsAsk); return chips(SIGN_INFO.map(([n]) => [n, "__tsign:" + n, ZI(n)]), {}, true); }
@@ -5784,6 +5815,8 @@ async function topicAnswer(k){
 const BANDS = [{ chip: "20s", in: "in their 20s" }, { chip: "30s", in: "in their 30s" }, { chip: "40s", in: "in their 40s" },
   { chip: "50–64", in: "aged 50–64" }, { chip: "65+", in: "65 and up" }];
 function bandFrom(s){
+  const r = s.match(/\b(\d{2})\s*[–-]\s*(\d{2})\b/), plus = s.match(/\b(\d{2})\+/);
+  if (r || plus) { const n = r ? (+r[1] + +r[2]) / 2 : +plus[1] + 5; return n < 30 ? 0 : n < 40 ? 1 : n < 50 ? 2 : n < 65 ? 3 : 4; }
   const m = s.match(/\b(20|30|40|50|60|70|80)s\b/) || s.match(/\b(2|3|4|5|6|7|8)\d\b/);
   if (m) { const d = +String(m[1])[0]; return d <= 4 ? d - 2 : d === 5 || (d === 6 && /\b6[0-4]\b|60s/.test(s)) ? 3 : 4; }
   return /retire|senior/.test(s) ? 4 : null;
@@ -5852,6 +5885,13 @@ function placeHits(place, keys){
       if (i > -1) out.push({ k, rank: i + 1, text: `prices at ${sts[i].rpp} vs. the U.S. average of 100 (#${i + 1} most affordable of ${sts.length})`, src: `BEA, ${L.asOf}` });
       const m = city && (L.metros || []).find(x => norm(x.name) === city || norm(x.name).startsWith(city.split(",")[0] + "-") || norm(x.name).startsWith(city.split(",")[0] + ","));
       if (m) out.push({ k, rank: 0, text: `typical rent ${money(m.rent)}/mo in the ${m.name} metro`, src: `Zillow Research, ${monthName(L.rentAsOf)}` });
+      continue;
+    }
+    if (k === "age") {
+      const A = feed.topics.singles.live, b = myBand() != null ? myBand() : 1;
+      if (!(A && A.states)) continue;
+      const m = city ? metroFor(place.label) : null, code = st || (place.label.split(", ")[1] || ""), v = m ? m.bands[b] : A.states[code] && A.states[code][b];
+      if (v && v[0] != null) out.push({ k, rank: 0, text: `${v[0]}% of people ${BANDS[b].in} are single${m ? ` in the ${m.name} metro` : ""} (${v[1]} single men per 100 single women)`, src: `Census ACS ${A.asOf}` });
       continue;
     }
     if (k === "hiring") {
@@ -6189,7 +6229,7 @@ function greetBack(){
   CH = { A: Object.assign(blank(), r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut() };
   lastFlowChips = [MONIE_SAYS.afterBoth, {}];
   remember({ seen: new Date().toISOString() });
-  say(MONIE_SAYS.helloAgain); chips(MONIE_SAYS.afterBoth);
+  say(MONIE_SAYS.helloAgain()); chips(MONIE_SAYS.afterBoth);
 }
 function answer(text, val, shown){ if (!CH) return; const c = CH; queue = queue.then(() => { if (CH === c) answerNow(text, val, shown); }); }
 function answerNow(text, val, shown){
@@ -6254,6 +6294,7 @@ function answerNow(text, val, shown){
   const care = !val && careFor(text);
   if (care) {
     addMsg("u", esc(text)); clearChips(); say(care[1]); logQuestion("[care] " + text);
+    if (CH.done && ((ROUTES.find(([, re]) => re.test(lc(text))) || [])[0] === "startover")) { topicAnswer("startover"); return logAfterNow(); }   // a breakup after the chat: kind line, then the starting-over notes
     if (care[2] || CH.done) { chips(CH.done ? MONIE_SAYS.afterChips(otherReason(CH.A.reason)) : (lastFlowChips || [[]])[0], CH.done ? {} : (lastFlowChips || [0, {}])[1]); return logAfterNow(); }
     const sn = stepName(), st = STEPS[sn]; CH.hush = true;
     const ok = (sn === "home" ? findCities(text).cities.length > 0 : sn === "comment" || parsesFor(sn, text)) && st.take(text, val); CH.hush = false;
