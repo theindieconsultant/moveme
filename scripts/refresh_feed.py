@@ -241,11 +241,21 @@ def singles_age_live():
             continue
 
         def table(geo):
-            rows = json.loads(get(base + "?get=NAME,group(B12002)&for=" + geo, 120)[0])
-            head = rows[0]
+            # the API takes at most 50 variables per call, so ask in chunks and merge by geography
+            need = sorted(cols) + ["B12002_001E"]
+            merged = {}
+            for k in range(0, len(need), 45):
+                raw = get(base + "?get=NAME," + ",".join(need[k:k + 45]) + "&for=" + geo, 120)[0]
+                try:
+                    rows = json.loads(raw)
+                except ValueError:
+                    raise RuntimeError("not JSON: " + raw[:160].decode("utf-8", "replace"))
+                head = rows[0]
+                for r in rows[1:]:
+                    d = dict(zip(head, r))
+                    merged.setdefault(d["NAME"], {}).update(d)
             out = []
-            for r in rows[1:]:
-                row = dict(zip(head, r))
+            for row in merged.values():
                 tot = [[0, 0] for _ in AGE_BANDS]   # [all, single] per band
                 sm = [0] * len(AGE_BANDS)
                 sw = [0] * len(AGE_BANDS)
