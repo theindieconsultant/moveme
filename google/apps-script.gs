@@ -44,11 +44,22 @@ function doGet(e) {
     emailFeed({ place: 'Chicago, IL', duration: '3–5 years', industry: 'Tech & software', map: 'career', source: 'GitHub' }, 'This is a test comment. There are so many tech jobs here!', true);
     return ContentService.createTextOutput('test email sent to ' + FEEDBACK_TO);
   }
+  // ?newUser=1 → the next visitor number, counted in this script's properties. The owner is 001, so visitors start at 002.
+  if (e && e.parameter && e.parameter.newUser) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const props = PropertiesService.getScriptProperties();
+      const n = Math.max(1, Number(props.getProperty('userCount')) || 1) + 1;
+      props.setProperty('userCount', String(n));
+      return ContentService.createTextOutput(JSON.stringify({ user: n })).setMimeType(ContentService.MimeType.JSON);
+    } finally { lock.releaseLock(); }
+  }
   if (e && e.parameter && e.parameter.audio)
     return ContentService.createTextOutput(JSON.stringify(audioNotes_(e.parameter.place, e.parameter.state))).setMimeType(ContentService.MimeType.JSON);
   // the site looks for the word "audio" here before it sends any audio notes
   // the site looks for "chats version" before it saves chats, and "monie v3" before it sends owner questions, ratings and error reports
-  return ContentService.createTextOutput('Move ♥ Me script: chats version 3 + monie v3 + contacts + feed the map + comment type + copies + audio notes (Dec 10 2026)');
+  return ContentService.createTextOutput('Move ♥ Me script: chats version 3 + monie v3 + contacts + feed the map + comment type + copies + audio notes + visitor numbers (Dec 23 2026)');
 }
 
 function doPost(e) {
@@ -163,6 +174,7 @@ function saveQuiz(ss, d) {
   ensureHeading(sheet, 'bucket', 'Bucket list');
   ensureHeading(sheet, 'been there', 'Been there');
   ensureHeading(sheet, 'past cities', 'Past cities');
+  ensureHeading(sheet, 'visitor #', 'Visitor #');
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
   const valueFor = (heading) => {
     const h = String(heading).toLowerCase();
@@ -172,6 +184,7 @@ function saveQuiz(ss, d) {
     if (h.includes('been there')) return (d.been || []).join('; ');
     if (h.includes('past cities')) return (d.lived || []).join('; ');
     if (h.includes('source')) return sourceOf(d);
+    if (h.startsWith('visitor')) return d.user ? "'" + d.user : '';   // the ' keeps 002 from turning into 2
     if (h === 'via' || h.startsWith('via ')) return d.via === 'Chat' ? 'Chat' : 'Quiz';
     if (h.includes('love')) return d.reason || '';
     if (h.includes('mountain') || h.includes('beach') || h.includes('skyline')) return d.scene || '';
