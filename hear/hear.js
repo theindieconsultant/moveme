@@ -8,11 +8,13 @@
 //   0 · anywhere on the map
 // Nothing repeats until every note has been heard. What they tell Monie is boiled down to place + topic words and stays in this browser.
 window.HEAR = (() => {
-  const PREVIEW = true;   // shows the option switcher. Set to false (and pick OPT) before this goes live.
+  // The test bar shows on the test branch and Claude's preview only, never on the live site.
+  const PREVIEW = /githack/.test(location.hostname) || /Hear it test/.test((document.querySelector('meta[name="mm-source"]') || {}).content || "");
+  const CLIPS = typeof HEAR_CLIPS === "undefined" ? [] : HEAR_CLIPS;   // the sample voice notes aren't shipped to the live site
   const $ = (s, r = document) => r.querySelector(s), esc2 = t => String(t).replace(/'/g, "’").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ss = { get(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => innerWidth < 960;
-  let OPT = ["t", "c"].includes(ss.get("hear-opt")) ? ss.get("hear-opt") : "t", WHO = ss.get("hear-who") || "me";
+  let OPT = PREVIEW && ["t", "c"].includes(ss.get("hear-opt")) ? ss.get("hear-opt") : "t", WHO = (PREVIEW && ss.get("hear-who")) || "me", LOCAL = false;
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---------- who's listening ----------
@@ -32,7 +34,7 @@ window.HEAR = (() => {
   const KEY = "mm-hear-said";
   function heard(text){   // called for each message a visitor types to Monie
     const t = " " + String(text || "").toLowerCase() + " ", m = LS.get(KEY) || { said: [], topics: [] };
-    HEAR_CLIPS.concat(HEAR_TUNES).forEach(c => { if (hits(t, c.city) && !m.said.includes(c.city)) m.said.push(c.city); });
+    CLIPS.concat(HEAR_TUNES).forEach(c => { if (hits(t, c.city) && !m.said.includes(c.city)) m.said.push(c.city); });
     Object.values(byAbbr).forEach(({ s }) => { if (hits(t, s.name) && !m.said.includes(s.name)) m.said.push(s.name); });
     for (const k in TOPICS) if (TOPICS[k].test(t) && !m.topics.includes(k)) m.topics.push(k);
     if (m.said.length || m.topics.length) LS.set(KEY, { said: m.said.slice(-12), topics: m.topics.slice(-8) });
@@ -58,7 +60,7 @@ window.HEAR = (() => {
   }
   const played = new Set(); let past = [];
   function pick(){
-    const ALL = OPT === "t" ? HEAR_TUNES : HEAR_CLIPS; let pool = ALL.filter(c => !played.has(c.id));
+    const ALL = OPT === "t" ? HEAR_TUNES : CLIPS; let pool = ALL.filter(c => !played.has(c.id));
     if (!pool.length) { played.clear(); pool = ALL.filter(c => !cur || c.id !== cur.id); }
     const v = visitor(), r = shuffle(pool.map(c => ({ c, m: match(c, v) }))).sort((a, b) => b.m[0] - a.m[0])[0];
     return Object.assign({}, r.c, { why: r.m[1] });
@@ -147,7 +149,7 @@ window.HEAR = (() => {
     b: c => `${CL}<div class="top">move me road radio</div><div class="dial" aria-hidden="true"><div class="strip">${DIAL.map(d => `<span data-id="${d.id}">${esc2(d.city)}</span>`).join("")}</div><div class="needle"></div></div><div class="scr"><div><h2>${place(c)}</h2><p class="why" style="margin-top:6px">${esc2(c.why)}</p></div><p class="cap">${capHTML(c)}</p></div><div class="ctl"><button class="sk pv" type="button" aria-label="Previous note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3.5v16H4zM21 4v16L8.5 12z"/></svg></button>${PP}<button class="sk nx2" type="button" aria-label="Next note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 4H20v16h-3.5zM3 4v16l12.5-8z"/></svg></button>${waveH(c)}</div><div class="row">${SMP}${goB(c)}</div>`,
     c: c => `${shapeSVG(c, "shape")}${CL}<div class="hd"><h2>${place(c)}</h2><p class="why">${esc2(c.why)}</p></div><p class="cap">${capHTML(c)}</p><div class="ft"><div class="ctl">${PP}${waveH(c)}</div><div class="row"><button class="nx" type="button">hear another</button>${goB(c)}</div>${SMP}</div>`
   };
-  const DIAL = HEAR_CLIPS.slice().sort((a, b) => a.x - b.x);   // stations run west to east
+  const DIAL = CLIPS.slice().sort((a, b) => a.x - b.x);   // stations run west to east
 
   function markSpot(c){
     if (spot) spot.remove(); const NS = "http://www.w3.org/2000/svg", R = 46 / lastScale, S = byAbbr[c.st].s, X = c.x + S.dx * lastSpread, Y = c.y + S.dy * lastSpread;   // states sit slightly apart, so pins shift with them
@@ -171,14 +173,15 @@ window.HEAR = (() => {
   // ---------- tunes from there ----------
   const NOEMBED = /Hear it test/.test(($('meta[name="mm-source"]') || {}).content || "");   // Claude's preview can't load YouTube, so it shows a stand-in
   function showTune(c, first){
-    const same = box && box._id; cur = c; played.add(c.id); if (first || !box) build(); box._id = c.id; box.classList.add("hp-c");
-    const url = "https://www.youtube.com/watch?v=" + c.id, title = `${c.artist}, ${c.song}`;
+    cur = c; played.add(c.id); if (first || !box) build();
+    const s = LOCAL ? c.local : c, url = "https://www.youtube.com/watch?v=" + s.id, title = `${s.artist}, ${s.song}`;
     box.setAttribute("aria-label", `A song from ${c.city}, ${stName(c.st)}: ${title}`);
     box.innerHTML = `${shapeSVG(c, "shape")}${CL}<div class="hd"><h2>${place(c)}</h2><p class="why">${esc2(c.why)}</p></div>
-      <div class="tn"><div class="tn-w"><p class="cap"><span class="w done">${c.st === "DC" ? "DC" : esc2(c.city)} sounds like</span> <span class="w cur">${esc2(c.artist)}</span></p><p class="tn-l">${esc2(c.line)}</p></div>
-      <div class="tn-v">${NOEMBED ? `<a class="tn-x" href="${url}" target="_blank" rel="noopener"><b>${esc2(c.song)}</b><span>The YouTube player sits here on the real site. Claude’s preview can’t load it, so tap to play this one on YouTube.</span></a>`
-        : `<iframe src="https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&playsinline=1&rel=0" title="${esc2(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}</div></div>
-      <div class="ft"><div class="row"><button class="nx" type="button">next town</button>${goB(c)}<a class="go" href="${url}" target="_blank" rel="noopener">open on YouTube</a></div><p class="smp">${esc2(c.song)} by ${esc2(c.artist)}, played by YouTube.</p></div>`;
+      <div class="tn"><div class="tn-w"><p class="cap"><span class="w done">${c.st === "DC" ? "DC" : esc2(c.city)} ${LOCAL ? "also sounds" : "sounds"} like</span> <span class="w cur">${esc2(s.artist)}</span></p><p class="tn-l">${esc2(s.line)}</p></div>
+      <div class="tn-v">${NOEMBED ? `<a class="tn-x" href="${url}" target="_blank" rel="noopener"><b>${esc2(s.song)}</b><span>The YouTube player sits here on the real site. Claude’s preview can’t load it, so tap to play this one on YouTube.</span></a>`
+        : `<iframe src="https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&playsinline=1&rel=0" title="${esc2(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}</div></div>
+      <div class="ft"><div class="row"><button class="nx" type="button">next city</button><button class="lk" type="button">${LOCAL ? "show me the big names" : "show me lesser known artists"}</button></div>
+      <div class="row">${goB(c)}<a class="go yt" href="${url}" target="_blank" rel="noopener">${esc2(s.song)} on YouTube</a></div></div>`;
     $(".nx", box).focus({ preventScroll: true });
   }
   function show(c, first){
@@ -199,6 +202,7 @@ window.HEAR = (() => {
     } else { au.muted = false; play(); }
     sync(); $(".pp", box).focus({ preventScroll: true });
   }
+  function swap(){ showTune(cur); $(".lk", box).focus({ preventScroll: true }); }   // same city, other artist. "next city" stays in the chosen mode
   function next(){ if (cur) past.push(cur); show(pick()); }
   function build(){
     kill(); box = document.createElement("div"); box.className = "hp hp-" + OPT; box.setAttribute("role", "dialog");
@@ -207,7 +211,7 @@ window.HEAR = (() => {
     (modal ? document.body : document.getElementById("stage")).appendChild(box); if (modal) document.body.classList.add("locked"); box._modal = modal; document.body.classList.toggle("hear-a-on", OPT === "a"); document.body.classList.toggle("hear-b-on", OPT === "b");
     box.addEventListener("click", e => {
       const q = s => e.target.closest(s);
-      if (q(".cl")) close(); else if (q(".pp")) running() ? pause() : play(); else if (q(".nx,.nx2")) next();
+      if (q(".cl")) close(); else if (q(".lk")) { LOCAL = !LOCAL; swap(); } else if (q(".pp")) running() ? pause() : play(); else if (q(".nx,.nx2")) next();
       else if (q(".pv")) { if (now() > 3 || !past.length) { seek(0); play(); } else show(past.pop()); }
       else if (q("button.go")) { const c = cur, p = pinEls.find(p => p.c.name === c.city && p.c.st === c.st), g = p ? p.g : document.createElementNS("http://www.w3.org/2000/svg", "g"); close(); openCity({ name: c.city, st: c.st, x: c.x, y: c.y }, g); }
       else if (q(".wave")) { const r = q(".wave").getBoundingClientRect(); seek((e.clientX - r.left) / r.width * cur.sec); }
