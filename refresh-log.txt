@@ -1,11 +1,2 @@
-singles pull failed: 2025 states: not JSON: <html style="font-size: 14px;">
-
-<head>
-    <title>Missing Key</title>; 2024 states: not JSON: <html style="font-size: 14px;">
-
-<head>
-    <title>Missing Key</title>; 2023 states: not JSON: <html style="font-size: 14px;">
-
-<head>
-    <title>Missing Key</title>
+singles pull failed: states: only 0 age columns
 wrote data/monie-feed.json
