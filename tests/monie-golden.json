@@ -350,11 +350,15 @@
    ],
    "expect": [
     "pair nicely with .*just for fun",
-    "lit up the love map"
+    "lit up the map"
    ],
    "chips": [
     "show me the map",
     "change an answer"
+   ],
+   "not": [
+    "love map",
+    "now do"
    ]
   },
   {
@@ -616,7 +620,8 @@
     "I can't reach",
     "Which industry are you in",
     "Just for fun:"
-   ]
+   ],
+   "expect": []
   },
   {
    "name": "start button asks what they're moving for",
@@ -721,7 +726,8 @@
    "chips": [
     "take the quick quiz",
     "message the site’s owner"
-   ]
+   ],
+   "expect": []
   },
   {
    "name": "abuse gets a calm boundary",
@@ -753,7 +759,8 @@
    ],
    "not": [
     "don’t respond to messages like that"
-   ]
+   ],
+   "expect": []
   },
   {
    "name": "hard moments beat the abuse filter",
@@ -877,7 +884,8 @@
   {
    "name": "screen readers: log, labels and hidden dots",
    "steps": [],
-   "a11y": true
+   "a11y": true,
+   "expect": []
   },
   {
    "name": "cost of living has numbers with sources",

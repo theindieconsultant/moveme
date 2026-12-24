@@ -5334,13 +5334,14 @@ const MONIE_SAYS = {
     : "last one, and totally optional: what’s dating like where you live?",
   commentThanks: "thank you for sharing that 💛",
   doneLove: (sign, pairs, scene) => [`you’re a ${sign}, and you pair nicely with <b>${pairs}</b>. <span class="mc-fun">✨ just for fun</span>`,
-    `i lit up the love map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its love snapshot, or tap a hot spot for local facts.`],
+    `i lit up the map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
-    `the career map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its career snapshot.`],
-  afterChips: other => [["show me the map", "map"], [other === "jobs" ? "now do work 💼" : "now do love ♥", "other"], ["change an answer", "__edit"], ["start over", "restart"]],
+    `the map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot.`],
+  afterChips: () => [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
   afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people", "Lakes & Rivers": "lake-and-river people", "Deserts & Canyons": "desert people" },
-  hiAgain: (reason, both) => [`hey again 👋🏽 your ${reason === "jobs" ? "career" : "love"} map is all set.`, both ? "want to see it, or start fresh?" : `want to see it, do the ${reason === "jobs" ? "love" : "work"} side too, or start fresh?`],
+  // every return visit opens the same simple way. there is one map: never "your love map", "career map" or "both maps"
+  helloAgain: "hello again 👋🏽 what do you want to ask the map today?",
   idle: "i’m still here whenever you’re ready.",
   // repair: going back, making it easier, skipping, editing
   back: "sure, let’s go back.",
@@ -5486,7 +5487,7 @@ const STEPS = {
   reason: {
     ask(again){
       if (again) { say(again === "start" ? MONIE_SAYS.reasonAsk : MONIE_SAYS.reasonAgain); return chips(MONIE_SAYS.reasonChips); }
-      say(MONIE_SAYS.hello); chips(MONIE_SAYS.startChips);
+      say(mem().seen ? MONIE_SAYS.helloAgain : MONIE_SAYS.hello); chips(MONIE_SAYS.startChips);
     },
     take(text, val){
       const r = val || parseReason(norm(text));
@@ -5894,6 +5895,7 @@ function startChat(opts = {}){
     if (p.reason) say(MONIE_SAYS.welcomeBack(p.reason, reason));
   }
   STEPS[stepName()].ask();
+  remember({ seen: new Date().toISOString() });
 }
 
 // ================= Monie's openers (returning visitors) =================
@@ -5964,7 +5966,7 @@ const OPENERS = [
       fq("family friendly", "rm-family", /family|kid|school/), fq("safe neighborhoods", "rm-safe", /safe|crime/), fq("most singles", "rm-singles", /single|dating/),
       fq("highest paying areas", "rm-pay", /pay|salary|money|wage/), fq("reasonable cost of living", "rm-cost", /cost|cheap|afford|rent|living/), fq("community & diversity", "rm-comm", /communit|divers|inclusiv|culture/)] },
   { id: "both", w: 70, when: c => c.both,
-    say: c => `you’ve done both maps: ${esc(SCENE_SAY[c.love.scene] || "your love picks")} for love, ${esc(listText(industryLabels(c.jobs)) || "your field")} for work. if they pointed to different cities, which wins?`,
+    say: c => `you told me about ${esc(SCENE_SAY[c.love.scene] || "your love picks")} for love, ${esc(listText(industryLabels(c.jobs)) || "your field")} for work. if they pointed to different cities, which wins?`,
     opts: () => [fq("love wins 💘", "bt-love", /love|heart|person/), fq("work wins 💼", "bt-work", /work|job|career|money/), fq("find me both", "bt-both", /both|either|all/)] },
   { id: "plain", w: 1, when: () => true, say: () => "what should we dig into today?", opts: () => [] }
 ];
@@ -6039,7 +6041,7 @@ async function bothCities(){
   const ranks = keys => { const m = {}; keys.forEach(k => (T[k].top || []).slice(0, 10).forEach(([n], i) => { (m[n] = m[n] || []).push(`#${i + 1} ${PEEK_WHAT[k].replace("on my list of ", "for ").replace("best ", "")}`); })); return m; };
   const L = ranks(LOVE), W = ranks(WORK), hits = Object.keys(L).filter(n => W[n]).slice(0, 4);
   if (!hits.length) return say("no city tops both sides of my notes yet. the map’s overlap is your best bet 🗺️").then(() => chips([["show me my map", "__map"]], {}, true));
-  await say(["these show up on both sides of my notes 👇", "<ul class=\"mc-jobs\">" + hits.map(n => `<li><b>${esc(n)}</b>: ${esc(L[n][0])}, and ${esc(W[n][0])}</li>`).join("") + "</ul>" + srcLine(T.dates.sources.concat(T.business.sources), "rankings as of 2026") + rateRow("both maps")]);
+  await say(["these show up on both sides of my notes 👇", "<ul class=\"mc-jobs\">" + hits.map(n => `<li><b>${esc(n)}</b>: ${esc(L[n][0])}, and ${esc(W[n][0])}</li>`).join("") + "</ul>" + srcLine(T.dates.sources.concat(T.business.sources), "rankings as of 2026") + rateRow("love & work")]);
   restoreFlowChips();
 }
 const FOLLOW = {
@@ -6131,16 +6133,11 @@ const FOLLOW = {
 };
 function greetBack(){
   gen++; log.innerHTML = ""; clearChips(); queue = Promise.resolve();
-  const c = openerCtx(), o = pickOpener(c);
-  c.place = (c.r.places || [])[0];
-  CH = { A: Object.assign(blank(), c.r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut(), ctx: c };
-  lastFlowChips = [afterOpen(c), {}];   // where things land once a follow-up is done
-  const recent = (c.m.recent || []).concat(o.id).slice(-6);
-  remember({ seen: new Date().toISOString(), last: o.id, recent });
-  if (o.seen) o.seen(c);
-  const opts = o.opts(c);
-  if (!opts.length) { say([helloLine(c), o.say(c)]); return chips(afterOpen(c)); }
-  askFollow([helloLine(c), o.say(c)], opts);
+  const r = getRes(modeReason()) || getRes(otherReason(modeReason()));
+  CH = { A: Object.assign(blank(), r), flow: [], i: 0, pick: [], done: true, ...newLog(), noLog: optedOut() };
+  lastFlowChips = [MONIE_SAYS.afterBoth, {}];
+  remember({ seen: new Date().toISOString() });
+  say(MONIE_SAYS.helloAgain); chips(MONIE_SAYS.afterBoth);
 }
 function answer(text, val, shown){ if (!CH) return; const c = CH; queue = queue.then(() => { if (CH === c) answerNow(text, val, shown); }); }
 function answerNow(text, val, shown){
@@ -6384,7 +6381,7 @@ function backToTop(){ if (window.scrollY > 0) setTimeout(() => window.scrollTo({
 function open(){
   if (wide.matches) { document.body.classList.add("chatting"); holdHovers(); fitMapAbove(); }
   panel.hidden = false; fab.setAttribute("aria-expanded", "true"); fab.classList.add("seen"); load(); renderTopics(); setZen();
-  if (!CH || !log.children.length) { if (getRes(modeReason())) greetBack(); else startChat(); }
+  if (!CH || !log.children.length) { if (getRes("love") || getRes("jobs")) greetBack(); else startChat(); }
   setTimeout(() => inp.focus(), 50);
 }
 function setFull(on){
