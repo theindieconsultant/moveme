@@ -3509,6 +3509,7 @@ document.getElementById("signPick").addEventListener("click", e => {
 // from the web address. Sent with every quiz answer, question, comment and feedback ("Source" column in the Sheet).
 const SITE_SOURCE = (() => {
   const h = location.hostname.toLowerCase();
+  if (h.includes("githack")) return "Test branch";
   if (h.includes("lovable")) return "Lovable";   // any *.lovable.app address, whatever the tag says
   const meta = document.querySelector('meta[name="mm-source"]');
   if (meta && meta.content.trim()) return meta.content.trim();
@@ -6751,6 +6752,7 @@ document.getElementById("about").addEventListener("click", e => {
 <!-- hear it from them (mockup: 3 options, sample clips) -->
 <link rel="stylesheet" href="hear/hear.css">
 <script src="hear/clips.js"></script>
+<script src="hear/tunes.js"></script>
 <script src="hear/hear.js"></script>
 </body>
 </html>

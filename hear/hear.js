@@ -1,4 +1,6 @@
-// ===== hear it from them (mockup) =====
+// ===== tunes from there (for now) + hear it from them (once ~30 real notes are in) =====
+// OPT "t" = tunes from there, a YouTube song from an artist tied to the city. OPT "c" = hear it from them, big words (the chosen design).
+// "a" and "b" are the two designs that weren't picked.
 // The button above the map plays a short note about a real place. Notes that match this visitor come first, then the rest at random:
 //   3 · same city as "where are you now?", a place they're curious about, or a place they brought up with Monie
 //   2 · same state as any of those
@@ -10,7 +12,7 @@ window.HEAR = (() => {
   const $ = (s, r = document) => r.querySelector(s), esc2 = t => String(t).replace(/'/g, "’").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ss = { get(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => innerWidth < 960;
-  let OPT = ss.get("hear-opt") || "a", WHO = ss.get("hear-who") || "me";
+  let OPT = ["t", "c"].includes(ss.get("hear-opt")) ? ss.get("hear-opt") : "t", WHO = ss.get("hear-who") || "me";
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---------- who's listening ----------
@@ -22,15 +24,15 @@ window.HEAR = (() => {
   const stName = st => (byAbbr[st] ? byAbbr[st].s.name : st);
   const PERSONAS = {
     me: null, fresh: { home: "", places: [], said: [], topics: [] },
-    home: { home: "Chicago, IL", places: [], said: [], topics: [] },
+    home: { home: "Denver, CO", places: [], said: [], topics: [] },
     curious: { home: "Austin, TX", places: ["Seattle, WA", "Colorado"], said: [], topics: [] },
-    monie: { home: "", places: [], said: ["philly"], topics: ["food"] },
+    monie: { home: "", places: [], said: ["atlanta"], topics: ["food"] },
     beach: { home: "", places: [], said: [], topics: [], scene: "Beach fronts" }
   };
   const KEY = "mm-hear-said";
   function heard(text){   // called for each message a visitor types to Monie
     const t = " " + String(text || "").toLowerCase() + " ", m = LS.get(KEY) || { said: [], topics: [] };
-    HEAR_CLIPS.forEach(c => { if (hits(t, c.city) && !m.said.includes(c.city)) m.said.push(c.city); });
+    HEAR_CLIPS.concat(HEAR_TUNES).forEach(c => { if (hits(t, c.city) && !m.said.includes(c.city)) m.said.push(c.city); });
     Object.values(byAbbr).forEach(({ s }) => { if (hits(t, s.name) && !m.said.includes(s.name)) m.said.push(s.name); });
     for (const k in TOPICS) if (TOPICS[k].test(t) && !m.topics.includes(k)) m.topics.push(k);
     if (m.said.length || m.topics.length) LS.set(KEY, { said: m.said.slice(-12), topics: m.topics.slice(-8) });
@@ -51,12 +53,13 @@ window.HEAR = (() => {
     if (v.scene && c.tags.includes(SCENE[v.scene])) return [1, "because you picked " + SAY[SCENE[v.scene]]];
     const t = v.topics.find(k => c.tags.includes(k)); if (t) return [1, "because you told Monie about " + SAY[t]];
     if (v.love && c.tags.includes("love")) return [1, "because you’re moving for love"];
+    if (OPT === "t" && pinEls.some(p => p.c.name === c.city && p.c.st === c.st)) return [.5, "on the map right now"];   // the 10 cities glowing on the current list
     return [0, "a random stop on the map"];
   }
   const played = new Set(); let past = [];
   function pick(){
-    let pool = HEAR_CLIPS.filter(c => !played.has(c.id));
-    if (!pool.length) { played.clear(); pool = HEAR_CLIPS.filter(c => !cur || c.id !== cur.id); }
+    const ALL = OPT === "t" ? HEAR_TUNES : HEAR_CLIPS; let pool = ALL.filter(c => !played.has(c.id));
+    if (!pool.length) { played.clear(); pool = ALL.filter(c => !cur || c.id !== cur.id); }
     const v = visitor(), r = shuffle(pool.map(c => ({ c, m: match(c, v) }))).sort((a, b) => b.m[0] - a.m[0])[0];
     return Object.assign({}, r.c, { why: r.m[1] });
   }
@@ -70,11 +73,14 @@ window.HEAR = (() => {
     b: `<svg viewBox="0 0 132 132" width="100%" height="100%" aria-hidden="true"><circle class="sh" cx="70" cy="70" r="61"/><circle class="ol" cx="66" cy="66" r="61" fill="#FF8A65"/><g class="spin"><path id="hearRingP" d="M66 66 m0 44.5 a44.5 44.5 0 1 1 .01 0" fill="none"/><text textLength="272" lengthAdjust="spacing"><textPath href="#hearRingP" startOffset="1.5">hear it from them  •  </textPath></text></g><g class="mid"><circle class="ol" cx="66" cy="66" r="31" fill="#2F4BFF"/><path d="${TRI}" transform="translate(66 66) scale(1.25)" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g></svg>`,
     c: `<svg viewBox="0 0 226 104" width="100%" height="100%" aria-hidden="true"><g class="b1"><path class="sh" d="M20 4 H124 a16 16 0 0 1 16 16 V34 a16 16 0 0 1 -16 16 H36 L18 64 L22 50 H20 a16 16 0 0 1 -16 -16 V20 a16 16 0 0 1 16 -16 Z" transform="translate(3.5 3.5)"/><path class="ol" d="M20 4 H124 a16 16 0 0 1 16 16 V34 a16 16 0 0 1 -16 16 H36 L18 64 L22 50 H20 a16 16 0 0 1 -16 -16 V20 a16 16 0 0 1 16 -16 Z" fill="#2F4BFF"/><text x="72" y="34.5" text-anchor="middle" fill="#fff">hear it</text></g>
       <g class="b2"><path class="sh" d="M60 42 H202 a16 16 0 0 1 16 16 V72 a16 16 0 0 1 -16 16 H200 L206 101 L186 88 H60 a16 16 0 0 1 -16 -16 V58 a16 16 0 0 1 16 -16 Z" transform="translate(3.5 3)"/><path class="ol" d="M60 42 H202 a16 16 0 0 1 16 16 V72 a16 16 0 0 1 -16 16 H200 L206 101 L186 88 H60 a16 16 0 0 1 -16 -16 V58 a16 16 0 0 1 16 -16 Z" fill="#D4F25A"/><text x="131" y="72.5" text-anchor="middle" fill="#1B1B2F" textLength="138" lengthAdjust="spacingAndGlyphs">from them</text></g>
-      <g><circle class="ol" cx="168" cy="24" r="18" fill="#FF8A65"/><path d="${TRI}" transform="translate(168 24) scale(.72)" fill="#1B1B2F" stroke="#1B1B2F" stroke-width="3" stroke-linejoin="round"/></g></svg>`
+      <g><circle class="ol" cx="168" cy="24" r="18" fill="#FF8A65"/><path d="${TRI}" transform="translate(168 24) scale(.72)" fill="#1B1B2F" stroke="#1B1B2F" stroke-width="3" stroke-linejoin="round"/></g></svg>`,
+    t: `<svg viewBox="0 0 226 104" width="100%" height="100%" aria-hidden="true"><g class="b1"><path class="sh" d="M20 4 H124 a16 16 0 0 1 16 16 V34 a16 16 0 0 1 -16 16 H36 L18 64 L22 50 H20 a16 16 0 0 1 -16 -16 V20 a16 16 0 0 1 16 -16 Z" transform="translate(3.5 3.5)"/><path class="ol" d="M20 4 H124 a16 16 0 0 1 16 16 V34 a16 16 0 0 1 -16 16 H36 L18 64 L22 50 H20 a16 16 0 0 1 -16 -16 V20 a16 16 0 0 1 16 -16 Z" fill="#2F4BFF"/><text x="72" y="34.5" text-anchor="middle" fill="#fff">tunes</text></g>
+      <g class="b2"><path class="sh" d="M60 42 H202 a16 16 0 0 1 16 16 V72 a16 16 0 0 1 -16 16 H200 L206 101 L186 88 H60 a16 16 0 0 1 -16 -16 V58 a16 16 0 0 1 16 -16 Z" transform="translate(3.5 3)"/><path class="ol" d="M60 42 H202 a16 16 0 0 1 16 16 V72 a16 16 0 0 1 -16 16 H200 L206 101 L186 88 H60 a16 16 0 0 1 -16 -16 V58 a16 16 0 0 1 16 -16 Z" fill="#D4F25A"/><text x="131" y="72.5" text-anchor="middle" fill="#1B1B2F" textLength="146" lengthAdjust="spacingAndGlyphs">from there</text></g>
+      <g><circle class="ol" cx="168" cy="24" r="18" fill="#FF8A65"/><path d="M163.5 31V16.5l10-2.5v14.5" fill="none" stroke="#1B1B2F" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="160.5" cy="31" rx="4" ry="3.2" fill="#1B1B2F"/><ellipse cx="170.5" cy="28.5" rx="4" ry="3.2" fill="#1B1B2F"/></g></svg>`
   };
   const btn = document.createElement("button"); btn.type = "button"; btn.id = "hearBtn"; btn.setAttribute("aria-label", "Hear it from them: play a short audio note about a place on the map"); btn.setAttribute("aria-haspopup", "dialog");
   document.querySelector("#mapView > header").appendChild(btn);
-  function drawBtn(){ btn.className = "hear-btn hear-" + OPT; btn.innerHTML = LOGO[OPT]; }
+  function drawBtn(){ btn.className = "hear-btn hear-" + (OPT === "t" ? "c" : OPT); btn.setAttribute("aria-label", OPT === "t" ? "Tunes from there: play a song from an artist tied to a city on the map" : "Hear it from them: play a short audio note about a place on the map"); btn.innerHTML = LOGO[OPT]; }
   btn.addEventListener("click", () => box ? close() : open());
 
   // ---------- sound ----------
@@ -162,7 +168,21 @@ window.HEAR = (() => {
     const h = box.offsetHeight, top = document.getElementById("stage").getBoundingClientRect().top - 104, dy = top + h - (innerHeight - 88);
     if (dy > 2) scrollBy({ top: Math.min(dy, Math.max(0, top - 12)), behavior: calm() ? "auto" : "smooth" });
   }
+  // ---------- tunes from there ----------
+  const NOEMBED = /Hear it test/.test(($('meta[name="mm-source"]') || {}).content || "");   // Claude's preview can't load YouTube, so it shows a stand-in
+  function showTune(c, first){
+    const same = box && box._id; cur = c; played.add(c.id); if (first || !box) build(); box._id = c.id; box.classList.add("hp-c");
+    const url = "https://www.youtube.com/watch?v=" + c.id, title = `${c.artist}, ${c.song}`;
+    box.setAttribute("aria-label", `A song from ${c.city}, ${stName(c.st)}: ${title}`);
+    box.innerHTML = `${shapeSVG(c, "shape")}${CL}<div class="hd"><h2>${place(c)}</h2><p class="why">${esc2(c.why)}</p></div>
+      <div class="tn"><div class="tn-w"><p class="cap"><span class="w done">${c.st === "DC" ? "DC" : esc2(c.city)} sounds like</span> <span class="w cur">${esc2(c.artist)}</span></p><p class="tn-l">${esc2(c.line)}</p></div>
+      <div class="tn-v">${NOEMBED ? `<a class="tn-x" href="${url}" target="_blank" rel="noopener"><b>${esc2(c.song)}</b><span>The YouTube player sits here on the real site. Claude’s preview can’t load it, so tap to play this one on YouTube.</span></a>`
+        : `<iframe src="https://www.youtube-nocookie.com/embed/${c.id}?autoplay=1&playsinline=1&rel=0" title="${esc2(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}</div></div>
+      <div class="ft"><div class="row"><button class="nx" type="button">next town</button>${goB(c)}<a class="go" href="${url}" target="_blank" rel="noopener">open on YouTube</a></div><p class="smp">${esc2(c.song)} by ${esc2(c.artist)}, played by YouTube.</p></div>`;
+    $(".nx", box).focus({ preventScroll: true });
+  }
   function show(c, first){
+    if (OPT === "t") return showTune(c, first);
     const prev = cur; cur = c; played.add(c.id); if (first || !box) { build(); first = true; }
     box.innerHTML = BODY[OPT](c); box.setAttribute("aria-label", `Audio note about ${c.city}, ${stName(c.st)}`);
     if (OPT === "a" && !first && !calm()) { box.style.animation = "none"; void box.offsetWidth; box.style.animation = ""; }
@@ -182,36 +202,36 @@ window.HEAR = (() => {
   function next(){ if (cur) past.push(cur); show(pick()); }
   function build(){
     kill(); box = document.createElement("div"); box.className = "hp hp-" + OPT; box.setAttribute("role", "dialog");
-    const modal = OPT === "c" || small(); if (modal) box.setAttribute("aria-modal", "true");
-    if (modal && OPT !== "c") { scrim = document.createElement("div"); scrim.className = "hp-scrim"; scrim.addEventListener("click", close); document.body.appendChild(scrim); }
+    const full = OPT === "c" || OPT === "t", modal = full || small(); if (modal) box.setAttribute("aria-modal", "true");
+    if (modal && !full) { scrim = document.createElement("div"); scrim.className = "hp-scrim"; scrim.addEventListener("click", close); document.body.appendChild(scrim); }
     (modal ? document.body : document.getElementById("stage")).appendChild(box); if (modal) document.body.classList.add("locked"); box._modal = modal; document.body.classList.toggle("hear-a-on", OPT === "a"); document.body.classList.toggle("hear-b-on", OPT === "b");
     box.addEventListener("click", e => {
       const q = s => e.target.closest(s);
       if (q(".cl")) close(); else if (q(".pp")) running() ? pause() : play(); else if (q(".nx,.nx2")) next();
       else if (q(".pv")) { if (now() > 3 || !past.length) { seek(0); play(); } else show(past.pop()); }
-      else if (q(".go")) { const c = cur, p = pinEls.find(p => p.c.name === c.city && p.c.st === c.st), g = p ? p.g : document.createElementNS("http://www.w3.org/2000/svg", "g"); close(); openCity({ name: c.city, st: c.st, x: c.x, y: c.y }, g); }
+      else if (q("button.go")) { const c = cur, p = pinEls.find(p => p.c.name === c.city && p.c.st === c.st), g = p ? p.g : document.createElementNS("http://www.w3.org/2000/svg", "g"); close(); openCity({ name: c.city, st: c.st, x: c.x, y: c.y }, g); }
       else if (q(".wave")) { const r = q(".wave").getBoundingClientRect(); seek((e.clientX - r.left) / r.width * cur.sec); }
     });
     box.addEventListener("keydown", e => {
       if (e.target.closest(".wave") && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); seek(now() + (e.key === "ArrowRight" ? 2 : -2)); }
-      if (e.key === "Tab" && box._modal) { const f = [...box.querySelectorAll("button,[tabindex='0']")], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      if (e.key === "Tab" && box._modal) { const f = [...box.querySelectorAll("button,a[href],iframe,[tabindex='0']")], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
     });
   }
   function kill(){ document.body.classList.remove("hear-a-on", "hear-b-on"); if (box) { if (box._modal) document.body.classList.remove("locked"); box.remove(); box = null; } if (scrim) { scrim.remove(); scrim = null; } if (spot) { spot.remove(); spot = null; } }
   function open(){ show(pick(), true); }
   function close(){ clearTimeout(tuneT); cancelAnimationFrame(raf); au.pause(); silent = null; if (cur) past.push(cur); kill(); btn.focus({ preventScroll: true }); }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && box) { e.stopPropagation(); close(); } }, true);
-  let rz = innerWidth; addEventListener("resize", () => { if (!box || innerWidth === rz) return; const flip = (rz < 960) !== small(); rz = innerWidth; if (flip) close(); else setTimeout(() => { if (box) { markSpot(cur); placeA(cur); sync(); } }, 200); });
+  let rz = innerWidth; addEventListener("resize", () => { if (!box || innerWidth === rz) return; const flip = (rz < 960) !== small(); rz = innerWidth; if (flip) close(); else if (OPT !== "t") setTimeout(() => { if (box) { markSpot(cur); placeA(cur); sync(); } }, 200); });
   ["navAbout", "mmAbout"].forEach(id => { const n = document.getElementById(id); if (n) n.addEventListener("click", () => { if (box) close(); }); });
 
   // ---------- preview bar ----------
   if (PREVIEW) {
     const bar = document.createElement("div"); bar.className = "hear-pv"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Test preview controls");
-    bar.innerHTML = `<span class="t">test preview</span><div class="seg">${[["a", "A · talking pin"], ["b", "B · road radio"], ["c", "C · big words"]].map(([k, t]) => `<button type="button" data-o="${k}">${t}</button>`).join("")}</div>
-      <label>visitor <select id="hearWho"><option value="me">me (my own quiz + Monie chat)</option><option value="fresh">brand new, no answers yet</option><option value="home">lives in Chicago</option><option value="curious">curious about Seattle + Colorado</option><option value="monie">told Monie about Philly + food</option><option value="beach">picked beach fronts</option></select></label>`;
+    bar.innerHTML = `<span class="t">test preview</span><div class="seg">${[["t", "for now: tunes from there"], ["c", "later: hear it from them"]].map(([k, t]) => `<button type="button" data-o="${k}">${t}</button>`).join("")}</div>
+      <label>visitor <select id="hearWho"><option value="me">me (my own quiz + Monie chat)</option><option value="fresh">brand new, no answers yet</option><option value="home">lives in Denver</option><option value="curious">curious about Seattle + Colorado</option><option value="monie">told Monie about Atlanta + food</option><option value="beach">picked beach fronts</option></select></label>`;
     document.body.insertBefore(bar, document.body.firstChild);
     const mark = () => bar.querySelectorAll("[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === OPT));
-    bar.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; if (box) close(); OPT = b.dataset.o; ss.set("hear-opt", OPT); mark(); drawBtn(); });
+    bar.addEventListener("click", e => { const b = e.target.closest("[data-o]"); if (!b) return; if (box) close(); played.clear(); past = []; OPT = b.dataset.o; ss.set("hear-opt", OPT); mark(); drawBtn(); });
     const sel = $("#hearWho", bar); sel.value = WHO; sel.addEventListener("change", () => { if (box) close(); WHO = sel.value; ss.set("hear-who", WHO); played.clear(); past = []; });
     mark();
   }
