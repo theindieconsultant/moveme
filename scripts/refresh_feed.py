@@ -6,6 +6,7 @@ Merges the static facts in data/monie-base.json with live pulls (weekly):
   - Census Business Formation Statistics, business applications by state
   - BEA Regional Price Parities by state (all items, U.S. = 100), read through FRED's public CSVs
   - Zillow Observed Rent Index (ZORI), typical rent in the 100 largest metros (credit: Zillow Research)
+  - Census ACS table B12002 (sex by marital status by age): who's single at each age, by state and in the 100 largest metros
 and a watcher over the article sources (WalletHub, SmartAsset, The Knot ...)
 that flags when a page publishes a new edition, so a person can update the Sheet.
 
@@ -200,6 +201,100 @@ def cost_live():
     return out
 
 
+CENSUS = "https://api.census.gov/data/{y}/acs/acs1"
+AGE_BANDS = [("20s", (20, 29)), ("30s", (30, 39)), ("40s", (40, 49)), ("50-64", (50, 64)), ("65+", (65, 200))]
+
+
+def _age_range(txt):
+    m = re.match(r"(\d+) (?:to|and) (\d+) years", txt) or re.match(r"(\d+) years and over", txt)
+    if not m:
+        return None
+    lo = int(m.group(1))
+    return lo, int(m.group(2)) if m.lastindex == 2 else 200
+
+
+def singles_age_live():
+    """Census ACS 1-year B12002: share of people who are single (never married, divorced or widowed) in each age band,
+    single men per 100 single women, and the share of singles who are divorced. By state and the 100 largest metros."""
+    errors = []
+    for y in range(date.today().year - 1, date.today().year - 4, -1):
+        base = CENSUS.format(y=y)
+        try:
+            labels = json.loads(get(base + "/groups/B12002.json", 60)[0])["variables"]
+        except Exception as e:
+            errors.append("%s labels: %s" % (y, str(e)[:80]))
+            continue
+        cols = {}   # variable -> (sex, status, band index)
+        for var, meta in labels.items():
+            if not re.match(r"B12002_\d+E$", var):
+                continue
+            parts = [x.rstrip(":") for x in meta["label"].split("!!")]
+            if len(parts) < 5:
+                continue
+            ar = _age_range(parts[-1])
+            band = next((i for i, (_, (lo, hi)) in enumerate(AGE_BANDS) if ar and ar[0] >= lo and ar[1] <= hi), None)
+            if band is None:
+                continue
+            cols[var] = (parts[2], parts[3], band)
+        if len(cols) < 50:
+            errors.append("%s: only %d age columns" % (y, len(cols)))
+            continue
+
+        def table(geo):
+            rows = json.loads(get(base + "?get=NAME,group(B12002)&for=" + geo, 120)[0])
+            head = rows[0]
+            out = []
+            for r in rows[1:]:
+                row = dict(zip(head, r))
+                tot = [[0, 0] for _ in AGE_BANDS]   # [all, single] per band
+                sm = [0] * len(AGE_BANDS)
+                sw = [0] * len(AGE_BANDS)
+                dv = [0] * len(AGE_BANDS)
+                for var, (sex, status, b) in cols.items():
+                    v = int(float(row.get(var) or 0))
+                    tot[b][0] += v
+                    if status in ("Never married", "Divorced", "Widowed"):
+                        tot[b][1] += v
+                        (sm if sex == "Male" else sw)[b] += v
+                        if status == "Divorced":
+                            dv[b] += v
+                bands = [[round(100 * t[1] / t[0], 1) if t[0] else None,
+                          round(100 * sm[i] / sw[i]) if sw[i] else None,
+                          round(100 * dv[i] / t[1]) if t[1] else None] for i, t in enumerate(tot)]
+                out.append((row, bands, int(float(row.get("B12002_001E") or 0))))
+            return out
+
+        try:
+            st = table("state:*")
+        except Exception as e:
+            errors.append("%s states: %s" % (y, str(e)[:80]))
+            continue
+        abbr = {v: k.upper() for k, v in NAMES.items()}
+        states = {abbr[r["NAME"]]: b for r, b, _ in st if r["NAME"] in abbr}
+        if len(states) < 45:
+            errors.append("%s: %d states" % (y, len(states)))
+            continue
+        out = {"asOf": str(y), "bands": [b for b, _ in AGE_BANDS],
+               "fields": ["% single", "single men per 100 single women", "% of singles who are divorced"],
+               "source": ["U.S. Census Bureau, American Community Survey 1-year, table B12002", "https://data.census.gov/table/ACSDT1Y%s.B12002" % y],
+               "states": states}
+        try:
+            us = table("us:1")
+            out["us"] = us[0][1]
+        except Exception as e:
+            errors.append("%s US: %s" % (y, str(e)[:80]))
+        try:
+            m = [x for x in table("metropolitan%20statistical%20area/micropolitan%20statistical%20area:*") if "Metro Area" in x[0]["NAME"]]
+            m.sort(key=lambda x: -x[2])
+            out["metros"] = [{"name": r["NAME"].replace(" Metro Area", ""), "bands": b} for r, b, _ in m[:100]]
+        except Exception as e:
+            errors.append("%s metros: %s" % (y, str(e)[:80]))
+        if errors:
+            out["errors"] = errors[:6]
+        return out
+    raise RuntimeError("; ".join(errors[:3]) or "no ACS data")
+
+
 def page_signature(html):
     t = html.decode("utf-8", "replace")
     pick = lambda pat: (re.search(pat, t, re.I | re.S) or [None, ""])[1].strip()
@@ -268,6 +363,19 @@ def says_now(feed):
             line += " Among the 100 largest metros, typical rent runs from $%s a month in %s to $%s in %s (Zillow, %s)." % (
                 format(a["rent"], ","), a["name"], format(z["rent"], ","), z["name"], datetime.strptime(c["rentAsOf"], "%Y-%m").strftime("%b %Y"))
         t["cost"]["saysNow"] = line
+    a = t.get("singles", {}).get("live")
+    if a and a.get("states"):
+        full = {k.lower(): v for k, v in NAMES.items()}
+        def top3(band, field):
+            rows = [(full.get(code.lower(), code), b[band][field]) for code, b in a["states"].items() if b[band][field] is not None]
+            return sorted(rows, key=lambda x: -x[1])[:3]
+        hi30 = top3(1, 0)
+        t["singles"]["saysNow"] = t["singles"]["says"] + " By age: people in their 30s are most often single in %s (Census, %s)." % (
+            fmt_list(["%s (%s%%)" % (n, v) for n, v in hi30]), a["asOf"])
+        if "startover" in t:
+            dv40 = top3(2, 2)
+            t["startover"]["saysNow"] = t["startover"]["says"] + " You'd have company here: among singles in their 40s, the share who are divorced is highest in %s (Census, %s)." % (
+                fmt_list(["%s (%s%%)" % (n, v) for n, v in dv40]), a["asOf"])
     for k, v in t.items():
         v.setdefault("saysNow", v.get("says"))
 
@@ -285,7 +393,7 @@ def main():
     old = ROOT / "data" / "monie-feed.json"
     if old.exists():
         old_feed = json.loads(old.read_text())
-    for topic, key, fn in [("married", "live", cdc_live), ("business", "live", bfs_live), ("cost", "live", cost_live)]:
+    for topic, key, fn in [("married", "live", cdc_live), ("business", "live", bfs_live), ("cost", "live", cost_live), ("singles", "live", singles_age_live)]:
         try:
             feed["topics"][topic][key] = fn()
         except Exception as e:

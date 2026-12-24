@@ -70,7 +70,7 @@
   },
   "singles": {
    "question": "Which cities have the most singles?",
-   "says": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). For the best odds overall, WalletHub ranks Atlanta #1 for singles and Las Vegas #2.",
+   "says": "These cities have the biggest share of adults who've never married: Detroit (57.4%), Boston (56.6%), Rochester (56.4%), Washington DC (55.1%), Milwaukee (55.1%). That count leaves out divorced and widowed people, so it isn't everyone who's single. For the best dating scene overall, WalletHub's December 2026 ranking puts Las Vegas #1 for singles and Atlanta #2.",
    "top": [
     [
      "Detroit, MI",
@@ -114,9 +114,9 @@
     ]
    ],
    "facts": [
-    "76% of U.S. singles believe romantic love can last forever, up from 73% (Singles in America 2026).",
-    "72% of Gen Z singles want to marry, the most of any generation.",
-    "Washington DC has 84.5 single men per 100 single women; Fremont, CA has 136.7."
+    "Across the US, 76% of singles believe romantic love can last forever, up from 73% (Singles in America 2026).",
+    "Across the US, 72% of Gen Z singles want to marry, the most of any generation (Singles in America 2026).",
+    "Washington DC has 84.5 single men per 100 single women; Fremont, CA has 136.7 (SmartAsset)."
    ],
    "sources": [
     [
@@ -124,15 +124,19 @@
      "https://smartasset.com/data-studies/single-married-2026"
     ],
     [
-     "Match & Kinsey Institute: Singles in America 2026",
-     "https://www.singlesinamerica.com"
+     "WalletHub: Best & Worst Cities for Singles, Dec 2026",
+     "https://wallethub.com/edu/best-worst-cities-for-singles/9015"
     ],
     [
-     "WalletHub: Best & Worst Cities for Singles 2026",
-     "https://wallethub.com/edu/best-worst-cities-for-singles/9015"
+     "U.S. Census Bureau: ACS table B12002 (marital status by age)",
+     "https://censusreporter.org/tables/B12002/"
+    ],
+    [
+     "Match & Kinsey Institute: Singles in America 2026",
+     "https://www.singlesinamerica.com"
     ]
    ],
-   "refresh": "Yearly: Census ACS (Sept), Singles in America (Sept), WalletHub singles (Dec)",
+   "refresh": "Yearly: Census ACS (Sept, pulled weekly), Singles in America (spring), WalletHub singles (Dec)",
    "asOf": "Feb 2026"
   },
   "family": {
@@ -614,6 +618,28 @@
     ]
    ],
    "top": []
+  },
+  "startover": {
+   "question": "I'm newly single. What should I know?",
+   "says": "Starting over is more common than it feels. Across the US, about two in three people who divorce go on to remarry (Pew Research Center, 2025), and 36% of divorced, separated or widowed adults have tried a dating site or app (Pew, 2022). There's no rush, either: in Pew's survey, 56% of divorced singles weren't looking to date yet (2019).",
+   "facts": [],
+   "national": true,
+   "sources": [
+    [
+     "Pew Research Center: 8 facts about divorce in the United States, 2025",
+     "https://www.pewresearch.org/short-reads/2025/10/16/8-facts-about-divorce-in-the-united-states/"
+    ],
+    [
+     "Pew Research Center: The never-been-married are biggest users of online dating, 2023",
+     "https://www.pewresearch.org/short-reads/2023/02/24/the-never-been-married-are-biggest-users-of-online-dating/"
+    ],
+    [
+     "Pew Research Center: A profile of single Americans, 2020",
+     "https://www.pewresearch.org/social-trends/2020/08/20/a-profile-of-single-americans/"
+    ]
+   ],
+   "refresh": "Check Pew's marriage & divorce topic page each fall",
+   "asOf": "Oct 2025"
   }
  },
  "chatGuide": "Answer with topics.<topic>.saysNow (fresh numbers merged in), then offer the top-10 hot spots. Name the original publisher (not a news repost) in plain words, with the edition date (topics.<topic>.asOf) (e.g. 'Indeed Hiring Lab', 'CDC', 'Census'); Indeed data must always be credited. If a sourceWatch entry for the topic has needsReview=true, the ranking may have a newer edition: say the list is from the date in the source label. Horoscopes are for fun only."
