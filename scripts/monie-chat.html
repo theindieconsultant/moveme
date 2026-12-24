@@ -1699,11 +1699,11 @@
 <header class="site">
   <div class="site-brand">
   <a class="logo" href="#" id="logoLink" aria-label="move ♥ me, home"><span>move</span><svg class="logo-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2c-.4 0-.8-.1-1.1-.4C5.6 16.4 2 13.2 2 8.9 2 5.9 4.3 3.6 7.2 3.6c1.9 0 3.6 1 4.8 2.5 1.2-1.5 2.9-2.5 4.8-2.5 2.9 0 5.2 2.3 5.2 5.3 0 4.3-3.6 7.5-8.9 11.9-.3.3-.7.4-1.1.4z"/></svg><span>me</span></a>
-  <button class="feed-btn" id="feedBtn" type="button" aria-haspopup="dialog"><span class="plus" aria-hidden="true">+</span> Feed the Map</button>
   </div>
   <p class="wip" aria-label="Work in progress"><span class="wip-d" aria-hidden="true">- - - - </span>WORK IN PROGRESS<span class="wip-d" aria-hidden="true"> - - - -</span></p>
   <nav class="site-nav" aria-label="Main">
     <a href="#" id="navMap" class="navlink">Map</a>
+    <button class="feed-btn" id="feedBtn" type="button" aria-haspopup="dialog"><span class="plus" aria-hidden="true">+</span> Feed the Map</button>
     <a href="#about" id="navAbout" class="navlink">About</a>
     <button class="toggle" id="theme" type="button" aria-label="Switch color mode"><span class="dot"></span><span id="themeLabel">dark mode</span></button>
     <button class="m-menu-btn" id="mMenuBtn" type="button" aria-expanded="false" aria-controls="mMenu">Menu <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -5325,7 +5325,7 @@ ftmSend.addEventListener("click", () => {
     <input id="mcIn" maxlength="300" placeholder="Ask about dates, singles, pay, jobs…">
     <button type="submit">send</button>
   </form>
-  <p class="mc-fine">Chats are kept for 12 months, with personal details removed, so Monie can keep learning. <button type="button" class="mc-optout" id="mcOptOut">Opt out of saving this chat</button>.</p>
+  <p class="mc-fine">Chats are kept for 12 months (with personal details removed) for research purposes only, and to make the chat and map stronger for all visitors. <button type="button" class="mc-optout" id="mcOptOut">Opt out of saving this chat</button>.</p>
   </div>
   <aside class="mc-topics" id="mcTopics" aria-label="Questions for Monie"></aside>
   </div>
@@ -5381,8 +5381,10 @@ const MONIE_SAYS = {
     `i lit up the map with hot spots${scene ? ` for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot, or tap a hot spot for local facts.`],
   doneJobs: (inds, scene) => [`you work in <b>${inds}</b>.`,
     `the map is all yours now${scene ? `, with hot spots for ${MONIE_SAYS.people[scene]}` : ""}. hover any state for its snapshot.`],
-  afterChips: () => [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
-  afterBoth: [["show me the map", "map"], ["change an answer", "__edit"], ["start over", "restart"]],
+  // after the chat and on every return: three questions they'd likely ask next, guessed from their quiz answers.
+  // Always additive (more to explore), never about the quiz itself: answers are edited on the card outside the chat.
+  afterChips: () => suggestChips(),
+  get afterBoth(){ return suggestChips(); },
   people: { "Mountains": "mountain people", "Beach fronts": "beach people", "City skylines": "city people", "Trees & Trails": "trees-and-trails people", "Lakes & Rivers": "lake-and-river people", "Deserts & Canyons": "desert people" },
   // every return visit opens the same simple way. there is one map: never "your love map", "career map" or "both maps"
   // returning visitors: a rotating hello (never "again", never the same one twice in a row), then the one question
@@ -5867,6 +5869,22 @@ async function ageFor(b){
     `${topList(rows)}${us}<br><br>${esc(MONIE_SAYS.ageNote)}${srcLine([A.source], "Census ACS " + A.asOf)}${rateRow("age: " + BANDS[b].chip)}`]);
   chips(BANDS.map((x, i) => i === b ? null : [x.chip, "__tage:" + i]).filter(Boolean).concat([["show me the map", "__map"]]), {}, true);
 }
+function suggestChips(){
+  const L = getRes("love") || {}, J = getRes("jobs") || {}, out = [], seen = new Set();
+  const add = (label, val) => { if (out.length < 3 && !seen.has(val)) { seen.add(val); out.push([label, val]); } };
+  const pl = (L.places || J.places || [])[0], b = bandFrom(String(L.age || J.age || ""));
+  if (L.reason && b != null) add(`singles ${BANDS[b].in}`, "__tage:" + b);
+  if (pl) add(`what’s ${pl.label.split(", ")[0]} like?`, "__place:" + pl.label);
+  const ind = (J.industries || [])[0], pay = feed && feed.topics.pay.byIndustry;
+  if (J.reason && ind) add(`top pay in ${ind.toLowerCase()}`, pay && pay[ind] ? "__tind:" + ind : "__topic:pay");
+  if ((L.matters || []).concat(J.matters || []).includes("cost")) add("what things cost", "__topic:cost");
+  if (J.reason) add("who’s hiring right now?", "__topic:hiring");
+  if (L.reason) add("best cities for dates", "__topic:dates");
+  if (L.reason) add("newly single? start here", "__topic:startover");
+  if ((L.matters || []).includes("kids") || (L.matters || []).includes("family")) add("best cities for families", "__topic:family");
+  add("best cities for dates", "__topic:dates"); add("who’s hiring right now?", "__topic:hiring"); add("what things cost", "__topic:cost");
+  return out;
+}
 async function payFor(ind){
   const P = feed.topics.pay, rows = P.byIndustry[ind];
   await say(!rows ? `${MONIE_SAYS.payOther}${srcLine(P.sources, "BLS data as of " + (P.asOf || "May 2025"))}${rateRow("pay: other")}`
@@ -6297,6 +6315,7 @@ function answerNow(text, val, shown){
   if (!val && text && HUMAN.test(text) && !careFor(text)) { addMsg("u", esc(text)); clearChips(); offerSend(text, "asked for a person", true); return logAfterNow(); }
   // quick-answer buttons (industry or sign for a quick answer)
   if (val && val.startsWith("__tind:")) { addMsg("u", esc(shown)); clearChips(); payFor(val.slice(7)); return logAfterNow(); }
+  if (val && val.startsWith("__place:")) { addMsg("u", esc(shown)); clearChips(); const label = val.slice(8), pl = parsePlaces(label)[0] || { type: "city", value: label, label }; aboutPlace(pl); return logAfterNow(); }
   if (val && val.startsWith("__tage:")) { addMsg("u", esc(shown)); clearChips(); ageFor(+val.slice(7)); return logAfterNow(); }
   if (val && val.startsWith("__tsign:")) { addMsg("u", esc(shown)); clearChips(); starsFor(val.slice(8)); return logAfterNow(); }
   if (val && val.startsWith("__topic:")) { addMsg("u", esc(shown)); clearChips(); topicAnswer(val.slice(8)); return logAfterNow(); }
